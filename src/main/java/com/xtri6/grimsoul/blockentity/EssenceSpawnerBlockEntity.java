@@ -6,6 +6,7 @@ import com.xtri6.grimsoul.Registration;
 import com.xtri6.grimsoul.block.MachineBlock;
 import com.xtri6.grimsoul.item.ReapersLanternItem;
 import com.xtri6.grimsoul.item.UpgradeType;
+import com.xtri6.grimsoul.link.MachineLink;
 import com.xtri6.grimsoul.machine.MachineControl;
 import com.xtri6.grimsoul.machine.NoAiMobs;
 import com.xtri6.grimsoul.machine.RedstoneMode;
@@ -49,7 +50,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvider {
+public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvider, MachineLink.Holder {
    public static final UpgradeType[] CARD_SLOTS = new UpgradeType[]{
       UpgradeType.SPEED,
       UpgradeType.COUNT,
@@ -98,7 +99,9 @@ public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvid
    public static final int DATA_SIZE_Z = 21;
    public static final int DATA_MAX_SIZE = 22;
    public static final int DATA_MAX_OFFSET = 23;
-   public static final int DATA_COUNT = 24;
+   public static final int DATA_LINKED = 24;
+   public static final int DATA_COUNT = 25;
+   private final MachineLink link = new MachineLink();
    private static final int CAP_MARGIN = 4;
    private final ItemStackHandler lantern = new ItemStackHandler(1) {
       public boolean isItemValid(int slot, ItemStack stack) {
@@ -158,6 +161,7 @@ public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvid
             case 21 -> EssenceSpawnerBlockEntity.this.areaSizeZ();
             case 22 -> EssenceSpawnerBlockEntity.this.getMaxSize();
             case 23 -> EssenceSpawnerBlockEntity.this.getMaxOffset();
+            case DATA_LINKED -> EssenceSpawnerBlockEntity.this.linkedArea() != null ? 1 : 0;
             default -> 0;
          };
       }
@@ -166,7 +170,7 @@ public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvid
       }
 
       public int getCount() {
-         return 24;
+         return DATA_COUNT;
       }
    };
    private int[] clientArea = new int[]{0, 0, 0, 9, 3, 9};
@@ -211,8 +215,24 @@ public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvid
       return this.sizeZ < 0 ? this.getMaxSize() : this.sizeZ;
    }
 
+   @Nullable
+   private AABB linkedArea() {
+      return this.link.area(this.level, this.worldPosition);
+   }
+
+   @Override
+   public MachineLink link() {
+      return this.link;
+   }
+
+   @Override
+   public void linkChanged() {
+      this.onAreaChanged();
+   }
+
    public AABB getSpawnArea() {
-      return areaBox(this.worldPosition, this.offX, this.offY, this.offZ, this.areaSizeX(), this.sizeY, this.areaSizeZ());
+      AABB linked = this.linkedArea();
+      return linked != null ? linked : areaBox(this.worldPosition, this.offX, this.offY, this.offZ, this.areaSizeX(), this.sizeY, this.areaSizeZ());
    }
 
    private static AABB areaBox(BlockPos pos, int ox, int oy, int oz, int sx, int sy, int sz) {
@@ -437,6 +457,10 @@ public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvid
    }
 
    public void handleButton(int id, Player player) {
+      if (id >= 3 && id < 15 && this.linkedArea() != null) {
+         return;
+      }
+
       if (id >= 3 && id < 9) {
          int axis = (id - 3) / 2;
          int delta = (id - 3) % 2 == 0 ? -1 : 1;
@@ -548,6 +572,7 @@ public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvid
    }
 
    private void writeClientData(CompoundTag tag) {
+      this.link.save(tag);
       tag.putBoolean("ShowArea", this.showArea);
       tag.putIntArray("Area", new int[]{this.offX, this.offY, this.offZ, this.areaSizeX(), this.sizeY, this.areaSizeZ()});
       this.getCapturedMob().ifPresent(type -> tag.putString("Mob", BuiltInRegistries.ENTITY_TYPE.getKey(type).toString()));
@@ -559,6 +584,7 @@ public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvid
       tag.put("Cards", this.cards.serializeNBT(registries));
       tag.putBoolean("ShowArea", this.showArea);
       tag.putInt("Energy", this.energy.getEnergyStored());
+      this.link.save(tag);
       tag.putIntArray("SpawnArea", new int[]{this.offX, this.offY, this.offZ, this.sizeX, this.sizeY, this.sizeZ});
       this.control.save(tag);
    }
@@ -574,6 +600,7 @@ public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvid
       }
 
       this.showArea = tag.getBoolean("ShowArea");
+      this.link.load(tag);
       if (tag.contains("Energy")) {
          this.energy.set(tag.getInt("Energy"));
       }
@@ -597,7 +624,8 @@ public class EssenceSpawnerBlockEntity extends BlockEntity implements MenuProvid
    }
 
    public AABB getClientSpawnArea() {
-      return areaBox(this.worldPosition, this.clientArea[0], this.clientArea[1], this.clientArea[2], this.clientArea[3], this.clientArea[4], this.clientArea[5]);
+      AABB linked = this.linkedArea();
+      return linked != null ? linked : areaBox(this.worldPosition, this.clientArea[0], this.clientArea[1], this.clientArea[2], this.clientArea[3], this.clientArea[4], this.clientArea[5]);
    }
 
    public CompoundTag getUpdateTag(Provider registries) {

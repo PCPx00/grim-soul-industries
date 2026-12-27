@@ -63,14 +63,11 @@ public final class GuideBook {
 
             for (JsonElement p : entry.getAsJsonArray("pages")) {
                if (p.isJsonPrimitive()) {
-                  pages.add(new GuideBook.Page(p.getAsString(), Optional.empty()));
+                  pages.add(new GuideBook.Page(p.getAsString(), Optional.empty(), Optional.empty()));
                } else {
                   JsonObject page = p.getAsJsonObject();
                   String text = page.has("text") ? page.get("text").getAsString() : "";
-                  Optional<ResourceLocation> recipe = page.has("recipe")
-                     ? Optional.ofNullable(ResourceLocation.tryParse(page.get("recipe").getAsString()))
-                     : Optional.empty();
-                  pages.add(new GuideBook.Page(text, recipe));
+                  pages.add(new GuideBook.Page(text, id(page, "recipe"), id(page, "image")));
                }
             }
 
@@ -83,6 +80,10 @@ public final class GuideBook {
       }
 
       return new GuideBook(root.get("title").getAsString(), root.has("intro") ? root.get("intro").getAsString() : "", categories);
+   }
+
+   private static Optional<ResourceLocation> id(JsonObject page, String key) {
+      return page.has(key) ? Optional.ofNullable(ResourceLocation.tryParse(page.get(key).getAsString())) : Optional.empty();
    }
 
    private static ItemStack icon(JsonObject object) {
@@ -105,6 +106,10 @@ public final class GuideBook {
    public static record Entry(String title, ItemStack icon, List<GuideBook.Page> pages) {
    }
 
-   public static record Page(String text, Optional<ResourceLocation> recipe) {
+   /**
+    * @param recipe a recipe to draw above the text
+    * @param image  a picture to draw above the text: a 16:9 texture, {@code <namespace>:textures/guide/<name>.png}
+    */
+   public static record Page(String text, Optional<ResourceLocation> recipe, Optional<ResourceLocation> image) {
    }
 }

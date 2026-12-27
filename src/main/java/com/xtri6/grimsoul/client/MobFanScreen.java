@@ -2,9 +2,12 @@ package com.xtri6.grimsoul.client;
 
 import com.xtri6.grimsoul.Registration;
 import com.xtri6.grimsoul.blockentity.CardMachineBlockEntity;
+import com.xtri6.grimsoul.blockentity.MobFanBlockEntity;
 import com.xtri6.grimsoul.item.UpgradeType;
 import com.xtri6.grimsoul.machine.RedstoneMode;
 import com.xtri6.grimsoul.menu.CardMachineMenu;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -18,6 +21,7 @@ import net.minecraft.world.level.ItemLike;
 public class MobFanScreen extends AbstractContainerScreen<CardMachineMenu> {
    private static final int[] ROW_Y = new int[]{48, 66, 84};
    private static final String[] ROW_KEYS = new String[]{"length", "width", "height"};
+   private final List<Button> areaControls = new ArrayList<>();
    private Button areaButton;
    private Button powerButton;
    private Button redstoneButton;
@@ -36,6 +40,7 @@ public class MobFanScreen extends AbstractContainerScreen<CardMachineMenu> {
       this.addRenderableWidget(GuiStyle.themeButton(this.leftPos + this.imageWidth - 26, this.topPos + 5));
       int x = this.leftPos;
       int y = this.topPos;
+      this.areaControls.clear();
 
       for (int row = 0; row < 3; row++) {
          Tooltip tip = Tooltip.create(Component.translatable("gui.grimsoul.fan_" + ROW_KEYS[row] + ".tooltip"));
@@ -45,6 +50,7 @@ public class MobFanScreen extends AbstractContainerScreen<CardMachineMenu> {
       }
 
       Button max = this.button(x + 12, y + 104, 120, 9, "fan_max");
+      this.areaControls.add(max);
       max.setMessage(Component.translatable("gui.grimsoul.fan_max"));
       this.areaButton = this.button(x + 158, y + 46, 80, 6, "fan_area");
       this.powerButton = this.button(x + 158, y + 66, 80, 7, "power");
@@ -62,7 +68,7 @@ public class MobFanScreen extends AbstractContainerScreen<CardMachineMenu> {
    }
 
    private void small(int x, int y, String label, int id, Tooltip tip) {
-      this.addRenderableWidget(Button.builder(Component.literal(label), b -> this.press(id)).bounds(x, y, 12, 12).tooltip(tip).build());
+      this.areaControls.add(this.addRenderableWidget(Button.builder(Component.literal(label), b -> this.press(id)).bounds(x, y, 12, 12).tooltip(tip).build()));
    }
 
    private void press(int id) {
@@ -76,8 +82,13 @@ public class MobFanScreen extends AbstractContainerScreen<CardMachineMenu> {
       this.updateLabels();
    }
 
+   private boolean linked() {
+      return this.menu.getData(MobFanBlockEntity.DATA_LINKED) != 0;
+   }
+
    private void updateLabels() {
       if (this.areaButton != null) {
+         this.areaControls.forEach(b -> b.active = !this.linked());
          this.areaButton.setMessage(ReaperScreen.onOff("show_area", ((CardMachineMenu)this.menu).getData(6) != 0));
          this.powerButton.setMessage(ReaperScreen.onOff("power", ((CardMachineMenu)this.menu).getData(7) != 0));
          RedstoneMode mode = RedstoneMode.byIndex(((CardMachineMenu)this.menu).getData(8));
@@ -122,20 +133,20 @@ public class MobFanScreen extends AbstractContainerScreen<CardMachineMenu> {
       );
       graphics.drawString(
          this.font,
-         Component.translatable(
+         this.linked() ? Component.translatable("gui.grimsoul.linked") : Component.translatable(
             "gui.grimsoul.fan_limits",
             new Object[]{((CardMachineMenu)this.menu).getData(3), ((CardMachineMenu)this.menu).getData(4), ((CardMachineMenu)this.menu).getData(5)}
          ),
          34,
          32,
-         GuiStyle.TEXT_DIM,
+         this.linked() ? GuiStyle.TEXT_OK : GuiStyle.TEXT_DIM,
          false
       );
       int[] values = new int[]{((CardMachineMenu)this.menu).getData(0), ((CardMachineMenu)this.menu).getData(1), ((CardMachineMenu)this.menu).getData(2)};
 
       for (int row = 0; row < 3; row++) {
          graphics.drawString(this.font, Component.translatable("gui.grimsoul." + ROW_KEYS[row]), 12, ROW_Y[row] + 2, GuiStyle.TEXT_DIM, false);
-         GuiStyle.centered(graphics, this.font, String.valueOf(values[row]), 104, ROW_Y[row] + 2, GuiStyle.TEXT);
+         GuiStyle.centered(graphics, this.font, this.linked() ? "-" : String.valueOf(values[row]), 104, ROW_Y[row] + 2, GuiStyle.TEXT);
       }
    }
 }

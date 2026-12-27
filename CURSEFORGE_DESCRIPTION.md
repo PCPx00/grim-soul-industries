@@ -21,6 +21,7 @@ The heart of the line. It fires visible purple lasers at every mob in its work a
 
 - **Targets:** Hostile, Friendly, Players or All, with a searchable mob filter, an item filter and a void list.
 - **Storage:** up to 54 slots, auto-eject on any side and a magnet you can switch on or off.
+- **Farm stats:** kills, items and XP per hour, and its most killed mobs.
 - **Safe to place:** it starts **off** and **hostile-only**, so it never zaps you.
 
 **Reaper's Lantern**  
@@ -48,6 +49,9 @@ Turns mob drops into FE, from rotten flesh all the way up to nether stars. It ha
 **Reaper Energy Cell**  
 **10,000,000 FE** of storage with per-side In / Out / Off and its own **charge slot**. It keeps its charge when you break it, so a picked-up cell doubles as a **portable battery**.
 
+**Soul Tether**  
+Links Spawners and Fans to a Reaper Block, so the whole farm shares one work area. Move the Reaper's area and they follow.
+
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_tier3.gif" width="900" alt="Tier III - Virtualization" />
 
 **Reaper Soul Card**  
@@ -66,7 +70,25 @@ Runs the mob's real death drops, including drops other mods add, with **no entit
 The **Loot Dossier** on the chamber shows a mob's average drops, success chance and XP per kill before you run it for real.
 
 **Soul Forge**  
-An endgame workshop built as a 3x3x3 cube of Soul Forge Casing, with a shaft above the forge. Forge spawn eggs from Soulforged Data Cores, make **Boss Core** cards from Soulforged boss cores, and make soulbound copies of any item that stay in your inventory when you die. It also forges rare materials like Echo Shards and Totems of Undying, takes pipes on every side, and lets modpacks add recipes with a data pack.
+An endgame workshop built as a 3x3x3 cube of Soul Forge Casing, with a shaft above the forge. Forge spawn eggs from Soulforged Soul Cards, make **Boss Core** cards from Soulforged boss cards, and make items soulbound so they stay in your inventory when you die. It also forges rare materials like Echo Shards and Totems of Undying, takes pipes on every side, and lets modpacks add recipes with a data pack.
+
+## Soul Essence, rituals and Soul gear
+
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/13_ritual.jpg" width="900" alt="A boss ritual at the Soul Forge" />
+
+**Soul Essence**  
+Every mob a Reaper Block kills leaves Soul Essence. Put the Reaper Block's back against the Soul Forge and it fills by itself, or use any fluid pipe. The strongest recipes and every ritual run on it.
+
+**Boss rituals**  
+Use a **Wither Sigil** or **Warden Sigil** on a finished Soul Forge. Ten seconds later a stronger Wither or Warden answers, with a soul pulse, its own drops and 5 times the XP. Reaper Blocks can't touch it, so bring good gear.
+
+**Soul Scythe**  
+Forged from a netherite sword and a Wither Heart. It hits every hostile mob around the target, heals you on kills and fills Soul Cards faster. A Warden Heart awakens it, and then it throws a **Soul Wave**.
+
+**Soul Steel armor**  
+Better than netherite, always soulbound, and the full set makes you immune to Wither and Darkness.
+
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/14_soul_gear.jpg" width="900" alt="Soul Steel armor and the Awakened Soul Scythe" />
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_cards.gif" width="900" alt="18 Upgrade Cards" />
 
@@ -81,11 +103,12 @@ Empty card slots show a grayed-out preview of the card they take.
 - **Layered 3D machines with animations:** floating soul crystals, spinning fan blades, soul rings, energy arcs and hologram scans. They look great with shaders.
 - **Three GUI styles:** *Reaper* (light gray and purple), *Vanilla* and *Dark*. Switch with one click from any machine screen.
 - **Grim Soul Codex:** an in-game guide book with every machine, card and recipe, from the basics to Virtualization. Every player gets one on first join.
-- **27 advancements:** a Grim Soul tab with counters for kills, placements, virtual kills and forge crafts, plus four legendary challenges: Wither Bane, Warden's Harvest, Dragon's Heir and Legendary Machinist.
+- **33 advancements:** a Grim Soul tab with counters for kills, placements, virtual kills, forge crafts and rituals, plus four legendary challenges: Wither Bane, Warden's Harvest, Dragon's Heir and Legendary Machinist.
 - **Its own sounds**, with subtitles.
-- **Five languages:** English, Spanish, Brazilian Portuguese, German and French (the guide book is in English).
+- **Five languages:** English, Spanish, Brazilian Portuguese, German and French, guide book included.
 - **Charge slots:** the Generator and Energy Cell charge any FE item from other mods.
 - **Works with your tech:** any Forge Energy mod, Mekanism, Pipez, AE2, Refined Storage and plain hoppers.
+- **FTB Quests chapter:** ready to drop into a modpack, on GitHub.
 - **Fully configurable:** `config/grimsoul-common.toml`. Generator fuels are data-driven, so pack makers can add their own with a datapack.
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_info.gif" width="900" alt="Requirements &amp; Modpacks" />

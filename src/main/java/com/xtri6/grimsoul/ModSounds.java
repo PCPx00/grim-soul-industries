@@ -21,6 +21,10 @@ public final class ModSounds {
    public static final Supplier<SoundEvent> LANTERN_RELEASE = register("lantern_release");
    public static final Supplier<SoundEvent> TANK_DRAIN = register("tank_drain");
 
+   public static final Supplier<SoundEvent> SOUL_WAVE = register("soul_wave");
+   public static final Supplier<SoundEvent> RITUAL_START = register("ritual_start");
+   public static final Supplier<SoundEvent> RITUAL_SUMMON = register("ritual_summon");
+
    private static Supplier<SoundEvent> register(String name) {
       return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("grimsoul", name)));
    }

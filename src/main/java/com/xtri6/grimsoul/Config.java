@@ -23,6 +23,10 @@ public final class Config {
       .defineInRange("reaper.baseDamage", 4.0, 0.0, 10000.0);
    public static final DoubleValue REAPER_DAMAGE_PER_CARD = BUILDER.comment("Extra damage per hit for each Damage card.")
       .defineInRange("reaper.damagePerCard", 2.0, 0.0, 10000.0);
+   public static final DoubleValue REAPER_ESSENCE_PER_HEALTH = BUILDER.comment(
+         "Soul Essence (mB) a Reaper Block gets for each point of a killed mob's maximum health. 0 turns it off."
+      )
+      .defineInRange("reaper.essencePerHealth", 2.0, 0.0, 1000.0);
    public static final IntValue REAPER_COLLECT_INTERVAL = BUILDER.comment("Ticks between item and XP collection sweeps.")
       .defineInRange("reaper.collectInterval", 10, 1, 200);
    public static final BooleanValue REAPER_KILL_NAMED = BUILDER.comment("If false, mobs with a name tag are never attacked. Players are not affected by this.")
@@ -157,6 +161,11 @@ public final class Config {
       .defineInRange("soulForge.soulboundEnergy", 20000, 0, Integer.MAX_VALUE);
    public static final IntValue FORGE_MAX_INPUT = BUILDER.comment("Most FE per tick the Soul Forge accepts from cables and generators.")
       .defineInRange("soulForge.maxInputPerTick", 10000, 1, Integer.MAX_VALUE);
+   public static final IntValue RITUAL_ESSENCE = BUILDER.comment("Soul Essence (mB) a boss ritual uses. The Soul Forge holds 16000.")
+      .defineInRange("ritual.essence", 4000, 0, 16000);
+   public static final IntValue RITUAL_ENERGY = BUILDER.comment("FE a boss ritual uses. Never more than the Soul Forge can hold.")
+      .defineInRange("ritual.energy", 150000, 0, Integer.MAX_VALUE);
+   public static final BooleanValue RITUALS_ENABLED = BUILDER.comment("If false, sigils do nothing.").define("ritual.enabled", true);
    public static final BooleanValue FORGE_EGG_ENABLED = BUILDER.comment("If false, the Soul Forge won't make spawn eggs from Soulforged cores.")
       .define("soulForge.eggEnabled", true);
    public static final BooleanValue FORGE_BOSS_ENABLED = BUILDER.comment("If false, the Soul Forge won't make Boss Core cards.")
@@ -205,7 +214,7 @@ public final class Config {
       BUILDER.pop();
       ITEM_NAMES = Stream.concat(
             Stream.concat(
-               Stream.of("settings_card", "soul_steel", "reapers_lantern", "data_core", "guide_book"),
+               Stream.of("settings_card", "soul_steel", "reapers_lantern", "data_core", "guide_book", "soul_plating", "wither_heart", "warden_heart", "wither_sigil", "warden_sigil"),
                Arrays.stream(UpgradeType.values()).map(UpgradeType::itemName)
             ),
             BLOCK_NAMES.stream()

@@ -53,9 +53,9 @@
           "title": "Advancements",
           "icon": "grimsoul:guide_book",
           "pages": [
-            "Grim Soul Industries has its own tab in the advancements screen, with 27 advancements. It starts with the guide book, then follows the machines: Soul Steel, the Data Core, the Soul Forge, the Reaper Block, the Essence Spawner, the Simulation Chamber, power, and the XP and loot machines.\n\nThere are also early ones for your first kill (§5First Blood§r), your first upgrade card, and a §5Full Deck§r of every card.",
+            "Grim Soul Industries has its own tab in the advancements screen, with 33 advancements. They follow the machines from the guide book to the Soul Forge, its rituals and the Soul gear.\n\nThere are also early ones for your first kill (§5First Blood§r), your first upgrade card, and a §5Full Deck§r of every card.",
             "§lCounters§r\n\nKills you make and Grim Soul blocks you place are counted for you. §5Hundred Hunts§r (100 kills) is a normal advancement. §5Thousand Hunts§r (1,000 kills) counts only kills you make yourself, not kills by Reaper Blocks or chambers. §5Machine Builder§r needs 25 Grim Soul blocks placed.\n\nChambers and Soul Forges count for the player who placed them, while that player is online.",
-            "§lChallenges§r\n\nThese are announced in chat, with big XP rewards:\n\n§5Thousand Hunts§r, §5Machine Builder§r, §5Wither Bane§r, §5Warden's Harvest§r, §5Dragon's Heir§r, §5Legendary Machinist§r (place every machine), §5Endless Harvest§r (25,000 virtual kills) and §5Master Soulsmith§r (50 Soul Forge crafts)."
+            "§lChallenges§r\n\nThese are announced in chat, with big XP rewards:\n\n§5Thousand Hunts§r, §5Machine Builder§r, §5Wither Bane§r, §5Warden's Harvest§r, §5Dragon's Heir§r, §5Legendary Machinist§r, §5Endless Harvest§r, §5Master Soulsmith§r, §5Ten Hearts§r, §5Reaper's Heir§r and §5Dressed in Souls§r."
           ]
         }
       ]
@@ -78,7 +78,8 @@
             "§lTargets§r\nCycle between §5Hostile§r, §5Friendly§r, §5Players§r and §5All§r. Named mobs and tamed pets are left alone by default. For finer control, see the mob filter page.\n\n§lStorage§r\n9 slots, plus 9 per Storage card (up to 54). §5Eject§r pushes items into chests or pipes next to it.",
             "§lMob filter§r\nClick §5Choose mobs§r under the inventory to pick mobs from a list, with a search box. The button at the top switches between attacking §5only§r the chosen mobs and attacking all §5except§r them.\n\nA mob has to pass both the filter and the Target button. With no mobs chosen, the filter does nothing.\n\n§8Tip: a Settings Card copies the filter to other Reaper Blocks.§r",
             "§lFilter§r\nPut items in the filter slots to §5whitelist§r or §5blacklist§r them. With a Void card, filtered items are deleted instead of kept.\n\n§lMagnet§r\nTurn it off to leave drops on the ground while the block keeps killing.",
-            "§lXP§r\nClick §5Take XP§r to collect it, or put an XP Tank next to the block.\n\n§8Tip: put a Reaper Soul Card in its card slot, and every kill of that mob levels the card up. See Tier III.§r"
+            "§lXP§r\nClick §5Take XP§r to collect it, or put an XP Tank next to the block.\n\n§8Tip: put a Reaper Soul Card in its card slot, and every kill of that mob levels the card up. See Tier III.§r",
+            "§lFarm stats§r\nClick §5Farm stats§r under the inventory to see what this Reaper Block collected: kills, items and XP, per hour and in total, plus the 5 mobs it killed most.\n\nThe hourly numbers cover the last 60 minutes. §5Reset§r starts the count again."
           ]
         },
         {
@@ -239,11 +240,31 @@
           ]
         },
         {
+          "title": "Soul Tether",
+          "icon": "grimsoul:soul_tether",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_tether",
+              "text": "Links machines to a Reaper Block."
+            },
+            {
+              "image": "grimsoul:textures/guide/linked.png",
+              "text": "Spawners and fans that share one Reaper Block's work area."
+            },
+            "§5Right-click a Reaper Block§r, then right-click a §5Reaper Spawner§r or §5Reaper Fan§r. It now works in the Reaper Block's area, and follows when that area moves or grows.\n\nThe tether remembers the Reaper Block, so you can link as many machines as you like.",
+            "§5Sneak-right-click§r a machine to unlink it.\n\nMachines have to be within 32 blocks of the Reaper Block. If it's gone, they use their own area again.\n\n§8Tip: a linked fan still blows the way it faces.§r"
+          ]
+        },
+        {
           "title": "Building a Mob Farm",
           "icon": "grimsoul:no_ai_card",
           "pages": [
+            {
+              "image": "grimsoul:textures/guide/farm.png",
+              "text": "Spawners on the left, fans on the right, a Reaper Block at the back."
+            },
             "A simple, safe farm:\n\n§l1.§r Place a §5Reaper Spawner§r with a filled lantern.\n\n§l2.§r Add a §5No AI§r card so the mobs stand still.",
-            "§l3.§r Use the §5Spawn area§r controls to put the area right in front of a §5Reaper Block§r.\n\n§l4.§r Turn on Show area on both and line the outlines up.",
+            "§l3.§r Use a §5Soul Tether§r to link the spawner to a §5Reaper Block§r, so mobs appear right in its work area.\n\n§l4.§r Turn on Show area to check it. You can also set the spawn area by hand.",
             "§l5.§r Put a §5Reaper Generator§r next to the spawner with Pass on, and send the Reaper Block's drops into it. The farm powers itself.",
             "§l6.§r Add Speed and Count cards to the spawner, and Damage cards to the Reaper Block, as you can afford them.\n\n§8Tip: an XP Tank next to the Reaper Block banks all the XP.§r"
           ]
@@ -316,6 +337,10 @@
           "title": "The Endgame Setup",
           "icon": "grimsoul:data_core",
           "pages": [
+            {
+              "image": "grimsoul:textures/guide/chambers.png",
+              "text": "A row of chambers, each running a different mob."
+            },
             "§l1.§r Level a Soul Card to §5Soulforged§r with a Reaper Block farm.\n\n§l2.§r Put it in a §5Virtualization Chamber§r with Speed, Efficiency and Player Kill cards.",
             "§l3.§r Place an §5Output Crate§r next to it, with Void Overflow on.\n\n§l4.§r Power it from §5Reaper Generators§r burning the chamber's own drops, through an §5Energy Cell§r.",
             "Build a row of chambers, one for each mob you need, and your whole mob-farming setup fits in one room.\n\n§8That's everything. Happy reaping!§r"
@@ -345,6 +370,10 @@
             {
               "recipe": "grimsoul:soul_steel",
               "text": "The metal of the endgame. Used at the Soul Forge."
+            },
+            {
+              "recipe": "grimsoul:forge/soul_steel",
+              "text": "With Soul Essence you can make it at the Soul Forge, without a Nether Star."
             }
           ]
         },
@@ -364,6 +393,74 @@
               "recipe": "grimsoul:soul_forge_casing",
               "text": "Soul Forge Casing. Each craft makes 4. A cube needs 24 of them, so 6 crafts make enough for one forge."
             }
+          ]
+        },
+        {
+          "title": "Soul Essence",
+          "icon": "grimsoul:soul_plating",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/essence.png",
+              "text": "A Reaper Block with its back against the Soul Forge fills it by itself."
+            },
+            "Every mob a §5Reaper Block§r kills leaves §5Soul Essence§r: 2 mB for each point of the mob's maximum health, so a zombie gives 40 mB.\n\nThe Reaper Block holds 16,000 mB and pushes it into a Soul Forge it touches. Any fluid pipe can move it too.",
+            "The Soul Forge also holds 16,000 mB: the §5cyan bar§r in its screen. Pipes can fill it through any casing.\n\nThe strongest forge recipes and every §5boss ritual§r use it up.\n\n§8Tip: mobs with a lot of health fill the tank fastest.§r"
+          ]
+        },
+        {
+          "title": "Boss Rituals",
+          "icon": "grimsoul:wither_sigil",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/ritual.png",
+              "text": "A finished Soul Forge can call a boss."
+            },
+            {
+              "recipe": "grimsoul:forge/wither_sigil",
+              "text": "Calls the Soulbound Wither."
+            },
+            {
+              "recipe": "grimsoul:forge/warden_sigil",
+              "text": "Calls the Soulbound Warden."
+            },
+            "Fill the forge with 4,000 mB of Soul Essence and 150,000 FE, then §5right-click it with a sigil§r.\n\nThe ritual takes 10 seconds and needs open space above the cube. If a casing breaks, you get the sigil back.\n\nBosses don't come in Peaceful.",
+            "§lThe fight§r\nThese bosses have much more health and hit harder. Every 8 seconds they send out a §5soul pulse§r that hurts everyone within 12 blocks.\n\nReaper Blocks can't hurt them, so you have to fight.",
+            "§lDrops§r\nThe Wither drops a §5Wither Heart§r and 2 extra Nether Stars. The Warden drops a §5Warden Heart§r and 6 Echo Shards. Both give 5 times the usual XP.\n\n§8Tip: the hearts are for the Soul Scythe.§r"
+          ]
+        },
+        {
+          "title": "Soul Scythe",
+          "icon": "grimsoul:soul_scythe",
+          "pages": [
+            {
+              "recipe": "grimsoul:forge/soul_scythe",
+              "text": "Keeps the sword's enchantments."
+            },
+            {
+              "recipe": "grimsoul:forge/awakened_soul_scythe",
+              "text": "The awakened form."
+            },
+            "Hits also hurt every hostile mob around the target. Each kill heals you and gives a Soul Card in your inventory §52 data§r instead of 1.\n\nThe §5awakened§r scythe reaches further, hits harder and gives §54 data§r. Right-click to throw a §5Soul Wave§r at everything in front of you, every 6 seconds.",
+            "Soul gear is always §5soulbound§r: you keep it when you die. It doesn't burn in lava, and Soul Steel repairs it."
+          ]
+        },
+        {
+          "title": "Soul Steel Armor",
+          "icon": "grimsoul:soul_chestplate",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/gear.png",
+              "text": "The full set, with an Awakened Soul Scythe."
+            },
+            {
+              "recipe": "grimsoul:soul_plating",
+              "text": "One for each armor piece."
+            },
+            {
+              "recipe": "grimsoul:forge/soul_chestplate",
+              "text": "All four netherite pieces work the same way and keep their enchantments."
+            },
+            "Better than netherite in every way.\n\nThe §5full set§r makes you immune to §5Wither§r and §5Darkness§r, which is just what you need against the two ritual bosses."
           ]
         },
         {

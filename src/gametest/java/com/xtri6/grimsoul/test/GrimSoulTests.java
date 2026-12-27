@@ -339,7 +339,7 @@ public class GrimSoulTests {
       var recipes = helper.getLevel().getRecipeManager();
       var registries = helper.getLevel().registryAccess();
       List<RecipeHolder<ForgeCraftingRecipe>> forge = recipes.getAllRecipesFor(Registration.FORGE_RECIPE_TYPE.get());
-      helper.assertTrue(forge.size() >= 9, "expected 9 Soul Forge recipes, found " + forge.size());
+      helper.assertTrue(forge.size() >= 18, "expected 18 Soul Forge recipes, found " + forge.size());
 
       for (UpgradeType type : UpgradeType.values()) {
          Item card = Registration.CARDS.get(type).get();
@@ -355,7 +355,7 @@ public class GrimSoulTests {
       long count = helper.getLevel().getServer().getAdvancements().getAllAdvancements().stream()
          .filter(a -> a.id().getNamespace().equals(GrimSoul.MODID) && a.value().display().isPresent())
          .count();
-      helper.assertTrue(count == 27, "expected 27 advancements, found " + count);
+      helper.assertTrue(count == 33, "expected 33 advancements, found " + count);
       helper.succeed();
    }
 

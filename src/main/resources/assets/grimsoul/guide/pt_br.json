@@ -1,0 +1,476 @@
+{
+  "title": "Códice Grim Soul",
+  "intro": "Tudo sobre Grim Soul Industries, na ordem em que você vai precisar: primeiro o básico, por último a virtualização.\n\n§8Vire as páginas com as setas da tela, a roda do mouse ou as teclas de seta.§r",
+  "categories": [
+    {
+      "title": "Primeiros Passos",
+      "icon": "grimsoul:guide_book",
+      "description": "O que este mod faz, como os níveis se encaixam e o que todas as máquinas têm em comum.\n\nLeia este capítulo primeiro.",
+      "entries": [
+        {
+          "title": "Boas-vindas",
+          "icon": "grimsoul:guide_book",
+          "pages": [
+            "Grim Soul Industries é uma §5linha tecnológica completa para fazendas de mobs§r.\n\nComeça com um triturador a laser que você constrói no primeiro dia e termina com fazendas §5sem nenhum mob§r: máquinas que usam a tabela de itens real de um mob sem nunca gerá-lo.\n\nTudo tem o mesmo visual, o mesmo caminho e usa §5Forge Energy (FE)§r comum, que funciona com qualquer mod de energia.",
+            "Este livro cobre todos os blocos, itens, cartões e receitas.\n\nAs receitas são lidas do seu jogo: se um modpack mudar uma, o livro mostra a nova.\n\n§8Dica: perdeu o livro? Crie outro com um livro e um osso.§r"
+          ]
+        },
+        {
+          "title": "O Caminho",
+          "icon": "grimsoul:reaper_block",
+          "pages": [
+            "§lNível I · Ceifa§r\nConstrua um §5Bloco Ceifador§r para matar mobs com lasers e coletar itens e XP.\n\nPrenda mobs em uma §5Lanterna do Ceifador§r, empurre-os com um §5Ventilador Ceifador§r e guarde XP em um §5Tanque de XP Ceifador§r.",
+            "§lNível II · Geração e Energia§r\nGere qualquer mob capturado com o §5Gerador de Mobs Ceifador§r.\n\nQueime os itens dele por FE no §5Gerador de Energia Ceifador§r e guarde em uma §5Célula de Energia Ceifadora§r.",
+            "§lNível III · Virtualização§r\nEvolua um §5Cartão de Alma Ceifador§r e deixe a §5Câmara de Virtualização§r transformar energia nos itens daquele mob, sem mobs no mundo e sem lag.\n\n§8Cada nível libera o próximo, então siga os capítulos em ordem.§r"
+          ]
+        },
+        {
+          "title": "Energia (FE)",
+          "icon": "grimsoul:reaper_generator",
+          "pages": [
+            "As máquinas dos níveis II e III usam §5Forge Energy (FE)§r.\n\nVocê pode produzi-la com um §5Gerador de Energia Ceifador§r (queima itens de mobs) ou com qualquer outro mod: Mekanism, Thermal, painéis solares, o que fornecer FE.\n\nLeve a energia com qualquer cabo de FE, ou ponha as máquinas ao lado de um gerador ou célula de energia.",
+            "Passe o mouse sobre um item para ver se serve de combustível e quanto FE rende.\n\nA §5Célula de Energia Ceifadora§r guarda 10.000.000 FE.\n\n§8Dica: os números deste livro são os padrões; um modpack pode mudá-los.§r"
+          ]
+        },
+        {
+          "title": "Telas das Máquinas",
+          "icon": "grimsoul:simulation_chamber",
+          "pages": [
+            "Todas as telas têm alguns controles em comum:\n\n§5Ligado§r: liga ou desliga a máquina.\n\n§5RS§r (redstone): ignorar redstone, funcionar só com sinal ou só sem sinal.\n\n§5Mapas de lados§r: os quadrados coloridos, dispostos como um bloco aberto, definem o que cada lado faz. Clique em um para mudar.",
+            "A amostra no canto superior direito troca o estilo entre §5Reaper§r (cinza claro e roxo), §5Vanilla§r e §5Escuro§r. Sua escolha fica salva.\n\nPasse o mouse sobre quase tudo para ver uma explicação.\n\n§8Dica: espaços vazios mostram uma imagem apagada do cartão que aceitam.§r",
+            "§lRitmos§r\n\nPasse o mouse sobre uma linha de ritmo para ver os números. O Bloco Ceifador mostra ataques por minuto, o gerador de mobs mostra mobs por minuto e a câmara mostra FE por ciclo e abates por minuto.\n\nAs telas são um pouco transparentes, para você ver os contornos das áreas atrás delas."
+          ]
+        },
+        {
+          "title": "Cartões de Melhoria",
+          "icon": "grimsoul:speed_card",
+          "pages": [
+            "As máquinas melhoram com §5cartões de melhoria§r.\n\nCada máquina tem um espaço por tipo de cartão que aceita, e cada tipo tem um §5limite por máquina§r (veja na descrição). Por exemplo, um Bloco Ceifador aceita até 30 cartões de velocidade, mas só 1 de abate por jogador.\n\nOs cartões se acumulam até 64 no inventário.",
+            "A faixa colorida embaixo mostra onde o cartão é usado:\n\n§5Cinza§r: compartilhado (ferro)\n§5Roxo§r: Bloco Ceifador (ametista)\n§5Dourado§r: gerador de mobs (ouro)\n§5Ciano§r: câmara de virtualização (prismarinho)\n\nO material entre parênteses vai na receita, acima e abaixo do centro. Cada capítulo traz os cartões das suas máquinas."
+          ]
+        },
+        {
+          "title": "Progressos",
+          "icon": "grimsoul:guide_book",
+          "pages": [
+            "Grim Soul Industries tem uma aba própria na tela de progressos, com 33 progressos. Eles seguem as máquinas do livro guia até a Forja de Almas, seus rituais e o equipamento de almas.\n\nTambém há alguns iniciais: seu primeiro abate (§5Primeiro Sangue§r), seu primeiro cartão de melhoria e um §5Baralho Completo§r com todos os cartões.",
+            "§lContadores§r\n\nSeus abates e os blocos de Grim Soul que você coloca são contados. §5Cem Caçadas§r (100 abates) é um progresso normal. §5Mil Caçadas§r (1.000 abates) conta só os seus, não os de Blocos Ceifadores ou câmaras. §5Construtor de Máquinas§r pede 25 blocos de Grim Soul colocados.\n\nCâmaras e forjas contam para quem as colocou, enquanto estiver online.",
+            "§lDesafios§r\n\nSão anunciados no chat e dão muito XP:\n\n§5Mil Caçadas§r, §5Construtor de Máquinas§r, §5Ruína do Wither§r, §5Colheita do Warden§r, §5Herdeiro do Dragão§r, §5Maquinista Lendário§r, §5Colheita Sem Fim§r, §5Mestre Ferreiro de Almas§r, §5Dez Corações§r, §5Herdeiro do Ceifador§r e §5Vestido de Almas§r."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nível I · Ceifa",
+      "icon": "grimsoul:reaper_block",
+      "description": "Sua primeira fazenda. Um Bloco Ceifador dispara lasers em cada mob da sua área de trabalho e coleta o que eles soltam.\n\nUse um ventilador para empurrar mobs, uma lanterna para carregá-los e um tanque para guardar a experiência.",
+      "entries": [
+        {
+          "title": "Bloco Ceifador",
+          "icon": "grimsoul:reaper_block",
+          "pages": [
+            {
+              "recipe": "grimsoul:reaper_block",
+              "text": "O coração de toda fazenda."
+            },
+            "Coloque, abra e §5ligue§r. Ele começa §5desligado§r e só ataca §5mobs hostis§r, para nunca acertar você de surpresa.\n\nEle dispara um laser roxo em cada mob da sua §5área de trabalho§r e puxa os itens e o XP para dentro.\n\nAtaca a cada 1,5 segundo por padrão, e até a cada 0,6 segundo com cartões de velocidade.",
+            "§lÁrea de trabalho§r\nCom §5Auto§r ligado, a área fica bem na frente do bloco (3x3x3) e cresce com cartões de alcance, até 20 blocos por lado.\n\nLigue §5Área§r para ver o contorno. Os botões Mover e Tamanho ajustam à mão (isso desliga o Auto).",
+            "§lAlvos§r\nEscolha entre mobs §5hostis§r, §5pacíficos§r, §5jogadores§r e §5tudo§r. Mobs com nome e bichos domados são poupados por padrão. Para mais controle, veja a página do filtro de mobs.\n\n§lArmazenamento§r\n9 espaços, mais 9 por cartão de armazenamento (até 54). §5Ejetar§r manda os itens para baús ou canos ao lado.",
+            "§lFiltro de mobs§r\nClique em §5Escolher mobs§r, abaixo do inventário, para escolher em uma lista com busca. O botão no topo alterna entre atacar §5só§r os escolhidos e atacar todos §5menos§r eles.\n\nUm mob precisa passar no filtro e no botão Alvo. Sem mobs escolhidos, o filtro não faz nada.\n\n§8Dica: um Cartão de Configurações copia o filtro para outros Blocos Ceifadores.§r",
+            "§lFiltro§r\nPonha itens nos espaços de filtro para §5permitir§r ou §5bloquear§r. Com um cartão do vazio, os itens filtrados são apagados em vez de guardados.\n\n§lÍmã§r\nDesligue para deixar os itens no chão enquanto o bloco continua matando.",
+            "§lXP§r\nClique em §5Pegar§r para coletar, ou ponha um tanque de XP ao lado do bloco.\n\n§8Dica: ponha um Cartão de Alma Ceifador no espaço dele e cada abate daquele mob evolui o cartão. Veja o Nível III.§r",
+            "§lEstatísticas§r\nClique em §5Estatísticas§r, abaixo do inventário, para ver o que este Bloco Ceifador coletou: mortes, itens e XP, por hora e no total, e os 5 mobs que mais matou.\n\nOs números por hora cobrem os últimos 60 minutos. §5Zerar§r recomeça a contagem."
+          ]
+        },
+        {
+          "title": "Lanterna do Ceifador",
+          "icon": "grimsoul:reapers_lantern",
+          "pages": [
+            {
+              "recipe": "grimsoul:reapers_lantern",
+              "text": "Carrega a alma de um mob."
+            },
+            "§5Clique com o botão direito em um mob§r para prendê-lo na lanterna.\n\n§5Clique com o botão direito em um bloco§r para soltá-lo.\n\nUma lanterna cheia também diz ao §5Gerador de Mobs Ceifador§r qual mob gerar.\n\nChefes (como o Dragão Ender e o Wither) não podem ser capturados."
+          ]
+        },
+        {
+          "title": "Ventilador Ceifador",
+          "icon": "grimsoul:mob_fan",
+          "pages": [
+            {
+              "recipe": "grimsoul:mob_fan",
+              "text": "Empurra os mobs para onde você quiser."
+            },
+            "O ventilador empurra todos os mobs à sua frente, a 4 blocos por padrão e mais 2 por cartão de alcance.\n\nUse para levar mobs à área de um Bloco Ceifador, derrubá-los de uma borda ou movê-los por um corredor.\n\nLigue §5Área§r para ver exatamente o que ele empurra."
+          ]
+        },
+        {
+          "title": "Tanque de XP Ceifador",
+          "icon": "grimsoul:xp_tank",
+          "pages": [
+            {
+              "recipe": "grimsoul:xp_tank",
+              "text": "Guarda sua experiência."
+            },
+            "Guarda a experiência como §5Experiência Líquida§r (20 mB = 1 ponto de XP), até 1.000.000 de XP.\n\nPuxa orbes de XP a até 3 blocos, mais 2 por cartão de alcance.",
+            "Ao lado de um Bloco Ceifador, enche sozinho.\n\nRetire o XP na tela dele, ou leve o líquido por canos a outros mods. Canos de fluido e AE2 funcionam."
+          ]
+        },
+        {
+          "title": "Cartões Compartilhados",
+          "icon": "grimsoul:speed_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:speed_card",
+              "text": "Bloco Ceifador: ataca mais rápido. Gerador de mobs e câmara: trabalham mais rápido. Máx. 30."
+            },
+            {
+              "recipe": "grimsoul:range_card",
+              "text": "Aumenta a área de trabalho (Bloco Ceifador), de empurrão (ventilador), do ímã (tanque) e de geração (gerador de mobs). Máx. 10."
+            }
+          ]
+        },
+        {
+          "title": "Cartões do Bloco Ceifador",
+          "icon": "grimsoul:damage_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:damage_card",
+              "text": "+2 de dano por golpe para cada cartão. Máx. 35."
+            },
+            {
+              "recipe": "grimsoul:storage_card",
+              "text": "+9 espaços por cartão, até 54. Máx. 5."
+            },
+            {
+              "recipe": "grimsoul:void_card",
+              "text": "Permite que o filtro apague itens indesejados em vez de guardá-los. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:fire_aspect_card",
+              "text": "Põe fogo nos mobs, 4 segundos por cartão. Mobs em chamas soltam comida assada. Máx. 10."
+            },
+            {
+              "recipe": "grimsoul:beheading_card",
+              "text": "Cada cartão dá uma chance de soltar a cabeça de um zumbi, esqueleto, creeper ou piglin ao matá-lo. Máx. 10."
+            },
+            {
+              "recipe": "grimsoul:harvest_card",
+              "text": "Coleta lã de ovelhas, leite de vacas e ovos de galinhas sem feri-las. Só adultos; vacas e galinhas descansam 2 minutos entre colheitas. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:player_kill_card",
+              "text": "Os abates contam como feitos por um jogador: os mobs soltam XP e itens exclusivos, como crânios de esqueleto do Wither. Também funciona na câmara. Com §5Apotheosis§r, mobs hostis também podem soltar equipamento com afixos. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:looting_card",
+              "text": "Pilhagem I a X, um nível por cartão. Precisa de um cartão de abate por jogador. Máx. 10."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nível II · Geração e Energia",
+      "icon": "grimsoul:essence_spawner",
+      "description": "Chega de esperar os mobs aparecerem. O gerador de mobs cria qualquer mob que você capturou, e o gerador de energia queima os itens deles.\n\nEste nível precisa de FE.",
+      "entries": [
+        {
+          "title": "Gerador de Mobs Ceifador",
+          "icon": "grimsoul:essence_spawner",
+          "pages": [
+            {
+              "recipe": "grimsoul:essence_spawner",
+              "text": "Gera qualquer mob que você capturou."
+            },
+            "Ponha uma §5Lanterna do Ceifador cheia§r no espaço dele e dê energia.\n\nEle carrega FE enquanto o tempo corre e então gera. Com pouca energia também funciona, só espera.\n\nPor padrão gera 1 mob a cada 15 segundos, precisa de um jogador a até 16 blocos e para ao chegar a 30 dos seus mobs.",
+            "§lÁrea de geração§r\nOs controles da §5área de geração§r escolhem onde os mobs aparecem.\n\n§5Mover§r afasta a área do gerador, e §5Tamanho§r define largura, altura e profundidade. Reduza um tamanho a §51§r para gerar em um bloco exato ou em uma única fila.",
+            "Ligue §5Área§r para ver o contorno dourado. Cartões de alcance aumentam e afastam a área, até 20 blocos.\n\nOs mobs só aparecem em chão sólido, nunca sobre ar, água ou lava.\n\nCusta 2.000 FE por geração, mais 400 FE por mob.\n\n§8Dica: aponte a área para o Bloco Ceifador e a fazenda nunca para.§r"
+          ]
+        },
+        {
+          "title": "Cartões do Gerador de Mobs",
+          "icon": "grimsoul:count_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:count_card",
+              "text": "+1 mob por geração, até 20 de uma vez. Cada mob extra custa mais FE. Máx. 19."
+            },
+            {
+              "recipe": "grimsoul:no_player_needed_card",
+              "text": "Funciona sem jogador por perto. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:ignore_light_card",
+              "text": "Gera em qualquer nível de luz. Os mobs ainda precisam de um bloco para pisar. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:ignore_spawn_conditions_card",
+              "text": "Ignora todas as regras de geração (tipo de bloco, luz, bioma, altura). Só precisa de espaço. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:no_ai_card",
+              "text": "Os mobs gerados não têm IA. Ficam parados e nunca atacam, então você anda pela fazenda sem perigo. Máx. 1."
+            }
+          ]
+        },
+        {
+          "title": "Gerador de Energia Ceifador",
+          "icon": "grimsoul:reaper_generator",
+          "pages": [
+            {
+              "recipe": "grimsoul:reaper_generator",
+              "text": "Transforma itens de mobs em energia."
+            },
+            "Ponha §5itens de mobs§r nos espaços de combustível: de carne podre, ossos e linha até varas de blaze, crânios de esqueleto do Wither e estrelas do Nether.\n\nGuarda 1.000.000 FE e envia até 10.000 FE/t por cada lado de energia. Quando está cheio, para sem gastar combustível.",
+            "§lPassar§r\nCom §5Passar§r ligado, itens que não são combustível vão para os espaços de saída e seguem adiante, então os itens da fazenda inteira podem passar por ele.\n\n§lLados§r\nOs dois mapas de lados definem por onde os itens entram e saem e por onde o FE sai.",
+            "§lEspaço de carga§r\nPonha qualquer item que guarde FE (ferramentas, baterias, jetpacks, armaduras) no espaço §5Carga§r. Ele carrega com a energia do gerador.\n\n§8Dica: os combustíveis são definidos por dados, então modpacks podem adicionar os seus.§r"
+          ]
+        },
+        {
+          "title": "Célula de Energia Ceifadora",
+          "icon": "grimsoul:energy_cell",
+          "pages": [
+            {
+              "recipe": "grimsoul:energy_cell",
+              "text": "Guarda 10.000.000 FE."
+            },
+            "Defina cada lado como §5Entrada§r (azul), §5Saída§r (laranja) ou §5Nada§r (cinza). Passam até 50.000 FE/t por lado.\n\nEla §5mantém a carga§r ao ser quebrada, então serve de §5bateria portátil§r: qualquer espaço de carga, deste mod ou de outro, pode enchê-la.",
+            "§lEspaço de carga§r\nComo o gerador, a célula tem um espaço §5Carga§r que recarrega qualquer item com FE.\n\nO medidor nos lados mostra quanto está cheia, e um comparador também lê a carga."
+          ]
+        },
+        {
+          "title": "Amarra de Almas",
+          "icon": "grimsoul:soul_tether",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_tether",
+              "text": "Vincula máquinas a um Bloco Ceifador."
+            },
+            {
+              "image": "grimsoul:textures/guide/linked.png",
+              "text": "Geradores e ventiladores dividindo a área de um Bloco Ceifador."
+            },
+            "§5Clique com o botão direito em um Bloco Ceifador§r e depois em um §5Gerador de Mobs§r ou §5Ventilador Ceifador§r. Ele passa a trabalhar na área do Bloco Ceifador, e acompanha quando ela se move ou cresce.\n\nVincule quantas máquinas quiser.",
+            "§5Agache e clique com o botão direito§r em uma máquina para desvincular.\n\nAs máquinas precisam estar a até 32 blocos do Bloco Ceifador. Se ele sumir, elas voltam a usar a própria área.\n\n§8Dica: um ventilador vinculado continua soprando para onde está virado.§r"
+          ]
+        },
+        {
+          "title": "Construindo uma Fazenda",
+          "icon": "grimsoul:no_ai_card",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/farm.png",
+              "text": "Geradores à esquerda, ventiladores à direita e um Bloco Ceifador ao fundo."
+            },
+            "Uma fazenda simples e segura:\n\n§l1.§r Coloque um §5Gerador de Mobs Ceifador§r com uma lanterna cheia.\n\n§l2.§r Adicione um cartão §5Sem IA§r para os mobs ficarem parados.",
+            "§l3.§r Use uma §5Amarra de Almas§r para vincular o gerador a um §5Bloco Ceifador§r: os mobs aparecem direto na área dele.\n\n§l4.§r Ligue Área para conferir. Você também pode ajustar a área de geração à mão.",
+            "§l5.§r Ponha um §5Gerador de Energia Ceifador§r ao lado do gerador de mobs com Passar ligado, e mande para ele os itens do Bloco Ceifador. A fazenda se alimenta sozinha.",
+            "§l6.§r Adicione cartões de velocidade e quantidade ao gerador de mobs, e de dano ao Bloco Ceifador, conforme puder.\n\n§8Dica: um tanque de XP ao lado do Bloco Ceifador guarda todo o XP.§r"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nível III · Virtualização",
+      "icon": "grimsoul:simulation_chamber",
+      "description": "O fim do jogo. Evolua um Cartão de Alma Ceifador com um mob e deixe a câmara transformar energia nos itens dele.\n\nSem mobs no mundo, sem lag, e com itens de outros mods incluídos.",
+      "entries": [
+        {
+          "title": "Cartão de Alma Ceifador",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            {
+              "recipe": "grimsoul:data_core",
+              "text": "Guarda os dados da alma de um mob."
+            },
+            "§5Clique com o botão direito em um mob§r com um cartão vazio para vinculá-lo àquele tipo.\n\nCada abate daquele mob soma §5dados§r, feito por você ou por um §5Bloco Ceifador§r com o cartão. Cada ciclo virtual bem-sucedido soma 2.\n\nO §5Dragão Ender§r e o §5Wither§r podem ser vinculados (clique em qualquer parte do dragão). Outros chefes, por padrão, não.",
+            "§lNíveis de alma§r\nMais dados dão um nível maior e mais chance de sucesso na câmara:\n\n§7Vazio§r · 0 dados · 10%\n§aSussurrante§r · 25 · 40%\n§9Inquieto§r · 150 · 65%\n§5Espectral§r · 600 · 85%\n§6Forjado em Almas§r · 2.500 · 100%",
+            "§lBônus por nível§r\nNíveis maiores também dão itens melhores na câmara, além dos cartões:\n\n§9Inquieto§r · Pilhagem +1\n§5Espectral§r · Pilhagem +2, 10% de itens em dobro\n§6Forjado em Almas§r · Pilhagem +3, 25% de itens em dobro\n\nPasse o mouse sobre um cartão de alma para ver os bônus. O dossiê de itens já os inclui."
+          ]
+        },
+        {
+          "title": "Câmara de Virtualização",
+          "icon": "grimsoul:simulation_chamber",
+          "pages": [
+            {
+              "recipe": "grimsoul:simulation_chamber",
+              "text": "Fazendas sem mobs."
+            },
+            "Ponha um §5Cartão de Alma Ceifador§r vinculado na câmara e dê energia. Cada ciclo sorteia os §5itens reais§r do mob, inclusive os de outros mods, §5sem gerar nada§r.\n\nUm ciclo leva 6 segundos por padrão, ou 0,3 segundo com todos os cartões de velocidade.",
+            "§lEnergia§r\nUm ciclo custa 10.000 FE para um mob com 20 de vida. Os mais fortes custam mais. Cartões de eficiência cortam o custo em até 75%.\n\n§lSaída§r\nOs itens vão para os 18 espaços de saída e seguem para o armazenamento ao lado: caixa de saída, baú, cano ou AE2. Se algo não couber, a câmara guarda e espera.",
+            "Adicione um cartão de §5abate por jogador§r para itens exclusivos, como crânios de esqueleto do Wither e varas de blaze (e XP). Um de §5pilhagem§r aumenta as quantidades.\n\n§8Dica: um ciclo que falha também gasta energia, então evolua o cartão antes.§r"
+          ]
+        },
+        {
+          "title": "Dossiê de Itens",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            "Clique no botão §5Dossiê§r da câmara para ver o que um mob solta antes de ligá-la.\n\nO dossiê roda 200 vezes a morte real do mob com seus cartões de pilhagem e abate por jogador. Mostra a média de itens e XP por abate e a chance de sucesso.",
+            "O dossiê se atualiza sozinho quando você põe um cartão de alma vinculado, troca o cartão ou muda os de pilhagem ou abate por jogador. Clique em §5Recalcular§r para repetir.\n\n§8Dica: se ele pedir para vincular um cartão, ponha antes um Cartão de Alma Ceifador vinculado na câmara.§r"
+          ]
+        },
+        {
+          "title": "Cartões da Câmara",
+          "icon": "grimsoul:efficiency_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:efficiency_card",
+              "text": "Gasta menos FE por ciclo. O conjunto completo corta o custo em 75%. Máx. 20."
+            },
+            "§lCartão Paralelo§r\nCada um soma 1 abate por ciclo, até §55 de uma vez§r com 4 cartões. Cada abate tem sua própria chance e seus itens, e o custo sobe junto: 5 abates custam 5 vezes mais.\n\nÉ feito na §5Forja de Almas§r com 8 cartões de velocidade e 1 Aço de Almas.",
+            "A câmara também aceita cartões de §5velocidade§r (ciclos mais rápidos), §5pilhagem§r (mais itens) e §5abate por jogador§r (itens exclusivos e XP). As receitas estão no capítulo do Nível I."
+          ]
+        },
+        {
+          "title": "Caixa de Saída Ceifadora",
+          "icon": "grimsoul:output_crate",
+          "pages": [
+            {
+              "recipe": "grimsoul:output_crate",
+              "text": "Pega tudo."
+            },
+            "54 espaços que canos, funis e AE2 acessam por qualquer lado.\n\nLigue §5Vazio§r e o que não couber será apagado em vez de entupir, então suas câmaras nunca param.\n\nPonha uma ao lado de uma câmara e ela enche sozinha."
+          ]
+        },
+        {
+          "title": "A Montagem Final",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/chambers.png",
+              "text": "Uma fila de câmaras, cada uma com um mob diferente."
+            },
+            "§l1.§r Evolua um cartão de alma até §5Forjado em Almas§r com uma fazenda de Bloco Ceifador.\n\n§l2.§r Ponha-o em uma §5Câmara de Virtualização§r com cartões de velocidade, eficiência e abate por jogador.",
+            "§l3.§r Ponha uma §5Caixa de Saída§r ao lado, com Vazio ligado.\n\n§l4.§r Dê energia com §5Geradores de Energia Ceifadores§r queimando os itens da própria câmara, passando por uma §5Célula de Energia§r.",
+            "Monte uma fila de câmaras, uma para cada mob de que precisar, e toda a sua fazenda cabe em uma sala.\n\n§8É isso. Boa ceifa!§r"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fim de Jogo e Utilidades",
+      "icon": "grimsoul:soul_forge",
+      "description": "Configurações, a Forja de Almas e o que se forja nela.",
+      "entries": [
+        {
+          "title": "Cartão de Configurações",
+          "icon": "grimsoul:settings_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:settings_card",
+              "text": "Clique com o botão direito em uma máquina para copiar as configurações (área, lista branca, filtros de itens e de mobs, ejeção, redstone e ligado). Clique em outra máquina igual para colar. Agache e clique para limpar o cartão. Itens, melhorias e energia nunca são copiados."
+            }
+          ]
+        },
+        {
+          "title": "Aço de Almas",
+          "icon": "grimsoul:soul_steel",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_steel",
+              "text": "O metal do fim do jogo. Usado na Forja de Almas."
+            },
+            {
+              "recipe": "grimsoul:forge/soul_steel",
+              "text": "Com Essência de Almas você o faz na Forja de Almas, sem estrela do Nether."
+            }
+          ]
+        },
+        {
+          "title": "Forja de Almas",
+          "icon": "grimsoul:soul_forge",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_forge",
+              "text": "A Forja de Almas é um multibloco. Construa um cubo 3x3x3:\n\n§l1.§r Faça um cubo 3x3x3, com três camadas.\n§l2.§r Ponha a Forja de Almas no centro de baixo.\n§l3.§r Preencha os outros 24 espaços com revestimentos. Deixe vazios os dois espaços logo acima da forja.\n§l4.§r Dê energia com um gerador ou qualquer cabo de FE.\n§l5.§r Clique com o botão direito para abrir.\n\nCom o cubo completo, os revestimentos viram uma só máquina, com som, partículas e uma mensagem. Se quebrar um, tudo se separa. Passe o mouse na primeira linha da tela para ver estes passos."
+            },
+            "§lConstruindo a jaula§r\n\nA forja é um cubo 3x3x3. Ponha-a no centro de baixo e preencha o resto com 24 revestimentos. Deixe livres os dois espaços logo acima dela.\n\nQuando fica completa, ela ganha vida. Clique em qualquer revestimento para abrir. Canos e geradores se conectam a qualquer face do cubo, e a energia passa por todos os revestimentos.\n\n§8Dica: agache para colocar blocos contra um revestimento em vez de abrir a forja.§r",
+            "Espaço de trabalho: o item a forjar. Espaço do aço: Aço de Almas, se a receita pedir. O resultado sai à direita.\n\n§5Cartão Forjado em Almas§r de um mob com ovo gerador: vira esse ovo (10 segundos).\n\n§5Cartão Forjado em Almas§r de um chefe: vira um Cartão de Núcleo de Chefe (60 segundos).\n\nQuase qualquer outro item: fica ligado à sua alma e continua com você ao morrer (5 segundos).\n\nCada um gasta 1 Aço de Almas.",
+            "§lReceitas da forja§r\nEstas só precisam de energia:\n\n8 areias: 8 areias das almas\n4 obsidianas: 4 obsidianas chorosas\n16 fragmentos de ametista: fragmento de eco\n4 frascos de experiência: 4 bafos do dragão\nCrânio de esqueleto: crânio de esqueleto do Wither\n8 conchas de náutilo: coração do mar\n4 blocos de esmeralda: totem da imortalidade",
+            "Estas também pedem 1 Aço de Almas:\n\n8 maçãs douradas: maçã dourada encantada\n8 cartões de velocidade: cartão paralelo\n\nCanos e funis podem pôr os itens e o aço por qualquer lado do cubo, e tirar o resultado.\n\n§8Dica: JEI e EMI listam todas as receitas. Modpacks podem adicionar as suas.§r",
+            {
+              "recipe": "grimsoul:soul_forge_casing",
+              "text": "Revestimento da Forja de Almas. Cada fabricação rende 4. Um cubo precisa de 24, então 6 fabricações bastam para uma forja."
+            }
+          ]
+        },
+        {
+          "title": "Essência de Almas",
+          "icon": "grimsoul:soul_plating",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/essence.png",
+              "text": "Um Bloco Ceifador com as costas na Forja de Almas a enche sozinho."
+            },
+            "Cada mob morto por um §5Bloco Ceifador§r deixa §5Essência de Almas§r: 2 mB por ponto de vida máxima, então um zumbi dá 40 mB.\n\nO Bloco Ceifador guarda 16.000 mB e passa para a Forja de Almas em que encosta. Qualquer cano de fluido também serve.",
+            "A Forja de Almas também guarda 16.000 mB: é a §5barra ciano§r da tela. Canos a enchem por qualquer revestimento.\n\nAs receitas mais fortes e todos os §5rituais de chefes§r a consomem.\n\n§8Dica: mobs com muita vida enchem o tanque mais rápido.§r"
+          ]
+        },
+        {
+          "title": "Rituais de Chefes",
+          "icon": "grimsoul:wither_sigil",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/ritual.png",
+              "text": "Uma Forja de Almas completa pode chamar um chefe."
+            },
+            {
+              "recipe": "grimsoul:forge/wither_sigil",
+              "text": "Chama o Wither das Almas."
+            },
+            {
+              "recipe": "grimsoul:forge/warden_sigil",
+              "text": "Chama o Warden das Almas."
+            },
+            "Encha a forja com 4.000 mB de Essência de Almas e 150.000 FE, e §5clique nela com um sigilo§r (botão direito).\n\nO ritual leva 10 segundos e precisa de espaço livre acima do cubo. Se um revestimento quebrar, o sigilo volta.\n\nNão funciona no Pacífico.",
+            "§lA luta§r\nEsses chefes têm muito mais vida e batem mais forte. A cada 8 segundos soltam um §5pulso de almas§r que fere todos a até 12 blocos.\n\nBlocos Ceifadores não conseguem feri-los, então você precisa lutar.",
+            "§lItens§r\nO Wither solta um §5Coração do Wither§r e 2 estrelas do Nether extras. O Warden solta um §5Coração do Warden§r e 6 fragmentos de eco. Os dois dão 5 vezes o XP normal.\n\n§8Dica: os corações são para a Foice de Almas.§r"
+          ]
+        },
+        {
+          "title": "Foice de Almas",
+          "icon": "grimsoul:soul_scythe",
+          "pages": [
+            {
+              "recipe": "grimsoul:forge/soul_scythe",
+              "text": "Mantém os encantamentos da espada."
+            },
+            {
+              "recipe": "grimsoul:forge/awakened_soul_scythe",
+              "text": "A forma desperta."
+            },
+            "Os golpes também ferem os mobs hostis ao redor do alvo. Cada morte cura você e dá §52 dados§r em vez de 1 a um cartão de alma do seu inventário.\n\nA foice §5desperta§r alcança mais longe, bate mais forte e dá §54 dados§r. Botão direito: lança uma §5Onda de Almas§r em tudo à sua frente, a cada 6 segundos.",
+            "O equipamento de almas é sempre §5ligado à sua alma§r: continua com você ao morrer. Não queima na lava e é reparado com Aço de Almas."
+          ]
+        },
+        {
+          "title": "Armadura de Aço de Almas",
+          "icon": "grimsoul:soul_chestplate",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/gear.png",
+              "text": "O conjunto completo, com uma Foice de Almas Desperta."
+            },
+            {
+              "recipe": "grimsoul:soul_plating",
+              "text": "Uma para cada peça de armadura."
+            },
+            {
+              "recipe": "grimsoul:forge/soul_chestplate",
+              "text": "As quatro peças de netherita funcionam igual e mantêm os encantamentos."
+            },
+            "Melhor que netherita em tudo.\n\nO §5conjunto completo§r deixa você imune a §5Decomposição§r e §5Escuridão§r, exatamente o que você precisa contra os dois chefes dos rituais."
+          ]
+        },
+        {
+          "title": "Cartão de Núcleo de Chefe",
+          "icon": "grimsoul:boss_core_card",
+          "pages": [
+            "Feito na Forja de Almas com um cartão Forjado em Almas de um chefe. Ponha no espaço de cartões da câmara: virtualizar um chefe custa metade da energia. Máx. 1."
+          ]
+        }
+      ]
+    }
+  ]
+}

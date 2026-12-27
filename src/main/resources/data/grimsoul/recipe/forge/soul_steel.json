@@ -1,0 +1,15 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "count": 1,
+  "soul_steel": 0,
+  "essence": 2000,
+  "result": {
+    "id": "grimsoul:soul_steel",
+    "count": 1
+  },
+  "time": 400,
+  "energy": 60000
+}

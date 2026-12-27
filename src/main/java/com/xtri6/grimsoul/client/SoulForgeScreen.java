@@ -1,6 +1,7 @@
 package com.xtri6.grimsoul.client;
 
 import com.xtri6.grimsoul.Config;
+import com.xtri6.grimsoul.blockentity.SoulForgeBlockEntity;
 import com.xtri6.grimsoul.menu.SoulForgeMenu;
 import java.util.List;
 import java.util.Optional;
@@ -19,6 +20,9 @@ public class SoulForgeScreen extends AbstractContainerScreen<SoulForgeMenu> {
    private static final int POWER_X2 = 184;
    private static final int POWER_Y1 = 40;
    private static final int POWER_Y2 = 88;
+   private static final int ESSENCE_X1 = 162;
+   private static final int ESSENCE_X2 = 170;
+   private static final int ESSENCE_COLOR = 0xFF2FD6C8;
    private static final int TEXT_X = 8;
    private static final int STRUCTURE_Y = 18;
    private static final int STATUS_Y = 28;
@@ -61,6 +65,12 @@ public class SoulForgeScreen extends AbstractContainerScreen<SoulForgeMenu> {
       g.fill(x1, y1, x2, y2, GuiStyle.a(GuiStyle.BAR_BG));
       int filled = y2 - Math.round((float)(y2 - y1) * this.powerFraction());
       g.fill(x1, filled, x2, y2, GuiStyle.a(GuiStyle.BAR_FILL));
+      x1 = this.leftPos + ESSENCE_X1;
+      x2 = this.leftPos + ESSENCE_X2;
+      g.fill(x1 - 1, y1 - 1, x2 + 1, y2 + 1, GuiStyle.a(GuiStyle.SLOT_DARK_EDGE));
+      g.fill(x1, y1, x2, y2, GuiStyle.a(GuiStyle.BAR_BG));
+      int essence = (y2 - y1) * this.essence() / SoulForgeBlockEntity.ESSENCE_CAPACITY;
+      g.fill(x1, y2 - essence, x2, y2, GuiStyle.a(ESSENCE_COLOR));
    }
 
    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
@@ -90,6 +100,13 @@ public class SoulForgeScreen extends AbstractContainerScreen<SoulForgeMenu> {
             Component.translatable(
                "gui.grimsoul.soul_forge.energy", new Object[]{GuiStyle.compact(this.energy()), GuiStyle.compact((Integer)Config.FORGE_ENERGY_CAPACITY.get())}
             ),
+            mouseX,
+            mouseY
+         );
+      } else if (mouseX >= this.leftPos + ESSENCE_X1 && mouseX <= this.leftPos + ESSENCE_X2 && mouseY >= y1 && mouseY <= y2) {
+         g.renderTooltip(
+            this.font,
+            Component.translatable("gui.grimsoul.soul_forge.essence", GuiStyle.compact(this.essence()), GuiStyle.compact(SoulForgeBlockEntity.ESSENCE_CAPACITY)),
             mouseX,
             mouseY
          );
@@ -123,6 +140,10 @@ public class SoulForgeScreen extends AbstractContainerScreen<SoulForgeMenu> {
       return ((SoulForgeMenu)this.menu).getSplit(5);
    }
 
+   private int essence() {
+      return this.menu.getData(SoulForgeBlockEntity.DATA_ESSENCE);
+   }
+
    private float powerFraction() {
       return Math.min(1.0F, (float)this.energy() / (float)((Integer)Config.FORGE_ENERGY_CAPACITY.get()).intValue());
    }
@@ -137,6 +158,8 @@ public class SoulForgeScreen extends AbstractContainerScreen<SoulForgeMenu> {
          case 5 -> "gui.grimsoul.soul_forge.status.output_full";
          case 6 -> "gui.grimsoul.soul_forge.status.no_recipe";
          case 8 -> "gui.grimsoul.soul_forge.status.need_more";
+         case SoulForgeBlockEntity.STATUS_NO_ESSENCE -> "gui.grimsoul.soul_forge.status.no_essence";
+         case SoulForgeBlockEntity.STATUS_RITUAL -> "gui.grimsoul.soul_forge.status.ritual";
          default -> "gui.grimsoul.soul_forge.status.idle";
       };
    }

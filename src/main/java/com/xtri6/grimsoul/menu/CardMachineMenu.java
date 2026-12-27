@@ -44,7 +44,7 @@ public class CardMachineMenu extends AbstractContainerMenu {
          inv,
          buf.readBlockPos(),
          CardMachineBlockEntity.clientCardHandler(),
-         new SimpleContainerData(10),
+         new SimpleContainerData(MobFanBlockEntity.DATA_COUNT),
          (Block)Registration.MOB_FAN.get(),
          22,
          132

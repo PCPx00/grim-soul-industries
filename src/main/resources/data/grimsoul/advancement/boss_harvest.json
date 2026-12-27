@@ -1,0 +1,30 @@
+{
+  "parent": "grimsoul:soul_boss",
+  "display": {
+    "icon": {
+      "id": "grimsoul:warden_sigil"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.boss_harvest.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.boss_harvest.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bosses": {
+      "trigger": "grimsoul:count",
+      "conditions": {
+        "stat": "soul_bosses",
+        "count": 10
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1000
+  }
+}

@@ -10,7 +10,11 @@ import com.xtri6.grimsoul.item.DataCoreItem;
 import com.xtri6.grimsoul.item.ItemTuning;
 import com.xtri6.grimsoul.item.ReapersLanternItem;
 import com.xtri6.grimsoul.item.SettingsCardItem;
+import com.xtri6.grimsoul.item.SoulArmorItem;
+import com.xtri6.grimsoul.item.SoulScytheItem;
+import com.xtri6.grimsoul.item.SoulTetherItem;
 import com.xtri6.grimsoul.machine.NoAiMobs;
+import com.xtri6.grimsoul.ritual.SoulBoss;
 import com.xtri6.grimsoul.stats.PlayerStats;
 import com.xtri6.grimsoul.trigger.CountTrigger;
 import java.util.List;
@@ -84,6 +88,11 @@ public class GrimSoul {
       // Last in line, so loot that other mods add or remove is already settled.
       NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ReaperBlockEntity::onDrops);
       NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ReaperBlockEntity::onExperience);
+      NeoForge.EVENT_BUS.addListener(SoulBoss::onTick);
+      NeoForge.EVENT_BUS.addListener(SoulBoss::onDrops);
+      NeoForge.EVENT_BUS.addListener(SoulBoss::onExperience);
+      NeoForge.EVENT_BUS.addListener(SoulBoss::onDeath);
+      NeoForge.EVENT_BUS.addListener(SoulArmorItem::onEffect);
       NoAiMobs.register();
       SimDrops.register();
       container.registerConfig(Type.COMMON, Config.SPEC);
@@ -92,6 +101,12 @@ public class GrimSoul {
    private void registerCapabilities(RegisterCapabilitiesEvent event) {
       event.registerBlockEntity(ItemHandler.BLOCK, Registration.REAPER_BLOCK_ENTITY.get(), (be, side) -> be.getOutputHandler(side));
       event.registerBlockEntity(FluidHandler.BLOCK, Registration.XP_TANK_ENTITY.get(), (be, side) -> be.getFluidHandler());
+      event.registerBlockEntity(FluidHandler.BLOCK, Registration.REAPER_BLOCK_ENTITY.get(), (be, side) -> be.getEssenceOutput());
+      event.registerBlockEntity(FluidHandler.BLOCK, Registration.SOUL_FORGE_ENTITY.get(), (be, side) -> be.getEssenceInput());
+      event.registerBlock(FluidHandler.BLOCK, (level, pos, state, be, side) -> {
+         BlockPos forge = SoulForgeCasingBlock.findFormedForge(level, pos);
+         return forge != null && level.getBlockEntity(forge) instanceof SoulForgeBlockEntity forgeBe ? forgeBe.getEssenceInput() : null;
+      }, Registration.SOUL_FORGE_CASING.get());
       event.registerBlockEntity(EnergyStorage.BLOCK, Registration.ESSENCE_SPAWNER_ENTITY.get(), (be, side) -> be.getEnergyHandler());
       event.registerBlockEntity(EnergyStorage.BLOCK, Registration.SIMULATION_CHAMBER_ENTITY.get(), (be, side) -> be.getEnergyHandler());
       event.registerBlockEntity(EnergyStorage.BLOCK, Registration.SOUL_FORGE_ENTITY.get(), (be, side) -> be.getEnergyHandler());
@@ -166,6 +181,9 @@ public class GrimSoul {
       if (stack.getItem() instanceof SettingsCardItem card) {
          event.setCanceled(true);
          event.setCancellationResult(card.useOnMachine(event.getLevel(), event.getEntity(), event.getHand(), stack, event.getPos()));
+      } else if (stack.getItem() instanceof SoulTetherItem tether && SoulTetherItem.isMachine(event.getLevel(), event.getPos())) {
+         event.setCanceled(true);
+         event.setCancellationResult(tether.useOnMachine(event.getLevel(), event.getEntity(), stack, event.getPos()));
       }
    }
 
@@ -195,6 +213,12 @@ public class GrimSoul {
 
       if (stack.is((Item)Registration.SOUL_STEEL.get())) {
          event.getToolTip().add(Component.translatable("tooltip.grimsoul.soul_steel").withStyle(ChatFormatting.GRAY));
+      }
+
+      for (Item part : List.of(Registration.SOUL_PLATING.get(), Registration.WITHER_HEART.get(), Registration.WARDEN_HEART.get())) {
+         if (stack.is(part)) {
+            event.getToolTip().add(Component.translatable("tooltip.grimsoul." + BuiltInRegistries.ITEM.getKey(part).getPath()).withStyle(ChatFormatting.GRAY));
+         }
       }
    }
 
@@ -234,10 +258,15 @@ public class GrimSoul {
       if (event.getSource().getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)) {
          EntityType<?> type = event.getEntity().getType();
          Inventory inventory = player.getInventory();
+         int data = 1;
+         if (player.getMainHandItem().getItem() instanceof SoulScytheItem scythe) {
+            data = scythe.cardData();
+            scythe.onKill(player);
+         }
 
          for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);
-            if (DataCoreItem.isBoundTo(stack, type) && DataCoreItem.addData(stack, 1)) {
+            if (DataCoreItem.isBoundTo(stack, type) && DataCoreItem.addData(stack, data)) {
                player.displayClientMessage(
                   Component.translatable(
                      "message.grimsoul.data_core.tier_up", new Object[]{type.getDescription(), DataCoreItem.tierName(DataCoreItem.getTier(stack))}

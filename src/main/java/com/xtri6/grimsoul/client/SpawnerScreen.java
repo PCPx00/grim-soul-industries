@@ -6,6 +6,7 @@ import com.xtri6.grimsoul.item.ReapersLanternItem;
 import com.xtri6.grimsoul.item.UpgradeType;
 import com.xtri6.grimsoul.machine.RedstoneMode;
 import com.xtri6.grimsoul.menu.SpawnerMenu;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
 public class SpawnerScreen extends AbstractContainerScreen<SpawnerMenu> {
+   private final List<Button> areaControls = new ArrayList<>();
    private Button areaButton;
    private Button powerButton;
    private Button redstoneButton;
@@ -48,6 +50,7 @@ public class SpawnerScreen extends AbstractContainerScreen<SpawnerMenu> {
       this.addRenderableWidget(GuiStyle.themeButton(this.leftPos + this.imageWidth - 26, this.topPos + 5));
       int x = this.leftPos;
       int y = this.topPos;
+      this.areaControls.clear();
       this.areaButton = this.button(x + 12, y + 102, 72, 0, "spawner_area");
       this.powerButton = this.button(x + 89, y + 102, 72, 1, "power");
       this.redstoneButton = this.button(x + 166, y + 102, 72, 2, "redstone");
@@ -76,7 +79,7 @@ public class SpawnerScreen extends AbstractContainerScreen<SpawnerMenu> {
    }
 
    private void smallButton(int x, int y, String label, int id, Tooltip tooltip) {
-      this.addRenderableWidget(Button.builder(Component.literal(label), b -> this.press(id)).bounds(x, y, 12, 12).tooltip(tooltip).build());
+      this.areaControls.add(this.addRenderableWidget(Button.builder(Component.literal(label), b -> this.press(id)).bounds(x, y, 12, 12).tooltip(tooltip).build()));
    }
 
    private void press(int id) {
@@ -90,8 +93,13 @@ public class SpawnerScreen extends AbstractContainerScreen<SpawnerMenu> {
       this.updateLabels();
    }
 
+   private boolean linked() {
+      return this.menu.getData(EssenceSpawnerBlockEntity.DATA_LINKED) != 0;
+   }
+
    private void updateLabels() {
       if (this.areaButton != null) {
+         this.areaControls.forEach(b -> b.active = !this.linked());
          this.areaButton.setMessage(ReaperScreen.onOff("show_area", ((SpawnerMenu)this.menu).getData(7) != 0));
          this.powerButton.setMessage(ReaperScreen.onOff("power", ((SpawnerMenu)this.menu).getData(8) != 0));
          RedstoneMode mode = RedstoneMode.byIndex(((SpawnerMenu)this.menu).getData(9));
@@ -252,6 +260,10 @@ public class SpawnerScreen extends AbstractContainerScreen<SpawnerMenu> {
          false
       );
       graphics.drawString(this.font, Component.translatable("gui.grimsoul.spawner.area"), 12, 138, GuiStyle.TEXT_ACCENT, false);
+      if (this.linked()) {
+         graphics.drawString(this.font, GuiStyle.fit(this.font, Component.translatable("gui.grimsoul.linked"), 238 - 130), 130, 138, GuiStyle.TEXT_OK, false);
+      }
+
       GuiStyle.centered(graphics, this.font, Component.translatable("gui.grimsoul.offset").getString(), 66, 150, GuiStyle.TEXT_ACCENT);
       GuiStyle.centered(graphics, this.font, Component.translatable("gui.grimsoul.size").getString(), 138, 150, GuiStyle.TEXT_ACCENT);
       String[] axes = new String[]{"X", "Y", "Z"};
@@ -259,8 +271,8 @@ public class SpawnerScreen extends AbstractContainerScreen<SpawnerMenu> {
       for (int axis = 0; axis < 3; axis++) {
          int rowY = 161 + axis * 16 + 2;
          graphics.drawString(this.font, axes[axis], 26, rowY, GuiStyle.TEXT_DIM, false);
-         GuiStyle.centered(graphics, this.font, String.valueOf((short)((SpawnerMenu)this.menu).getData(16 + axis)), 66, rowY, GuiStyle.TEXT);
-         GuiStyle.centered(graphics, this.font, String.valueOf(((SpawnerMenu)this.menu).getData(19 + axis)), 138, rowY, GuiStyle.TEXT);
+         GuiStyle.centered(graphics, this.font, this.linked() ? "-" : String.valueOf((short)((SpawnerMenu)this.menu).getData(16 + axis)), 66, rowY, GuiStyle.TEXT);
+         GuiStyle.centered(graphics, this.font, this.linked() ? "-" : String.valueOf(((SpawnerMenu)this.menu).getData(19 + axis)), 138, rowY, GuiStyle.TEXT);
       }
 
       int maxSize = ((SpawnerMenu)this.menu).getData(22);

@@ -1,0 +1,19 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "grimsoul:soul_scythe"
+  },
+  "count": 1,
+  "soul_steel": 1,
+  "catalyst": {
+    "item": "grimsoul:warden_heart"
+  },
+  "essence": 8000,
+  "keep_components": true,
+  "result": {
+    "id": "grimsoul:awakened_soul_scythe",
+    "count": 1
+  },
+  "time": 1200,
+  "energy": 400000
+}

@@ -24,6 +24,10 @@ import com.xtri6.grimsoul.item.DataCoreItem;
 import com.xtri6.grimsoul.item.GuideBookItem;
 import com.xtri6.grimsoul.item.ReapersLanternItem;
 import com.xtri6.grimsoul.item.SettingsCardItem;
+import com.xtri6.grimsoul.item.SoulArmorItem;
+import com.xtri6.grimsoul.item.SoulScytheItem;
+import com.xtri6.grimsoul.item.SoulSigilItem;
+import com.xtri6.grimsoul.item.SoulTetherItem;
 import com.xtri6.grimsoul.item.UpgradeCardItem;
 import com.xtri6.grimsoul.item.UpgradeType;
 import com.xtri6.grimsoul.menu.CardMachineMenu;
@@ -35,12 +39,15 @@ import com.xtri6.grimsoul.menu.SimulationMenu;
 import com.xtri6.grimsoul.menu.SoulForgeMenu;
 import com.xtri6.grimsoul.menu.SpawnerMenu;
 import com.xtri6.grimsoul.recipe.ForgeCraftingRecipe;
+import com.xtri6.grimsoul.ritual.SoulBoss;
 import com.xtri6.grimsoul.stats.PlayerStats;
 import com.xtri6.grimsoul.trigger.CountTrigger;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -49,14 +56,19 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ItemLike;
@@ -69,9 +81,9 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid.Flowing;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid.Source;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.FluidType.Properties;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -113,6 +125,16 @@ public final class Registration {
    );
    public static final DeferredHolder<Fluid, Source> XP_FLUID = FLUIDS.register("liquid_experience", () -> new Source(xpFluidProperties()));
    public static final DeferredHolder<Fluid, Flowing> XP_FLUID_FLOWING = FLUIDS.register("liquid_experience_flowing", () -> new Flowing(xpFluidProperties()));
+   /** Mobs killed by a Reaper leave this behind. The Soul Forge runs its strongest recipes and its rituals on it. */
+   public static final DeferredHolder<FluidType, FluidType> ESSENCE_TYPE = FLUID_TYPES.register(
+      "soul_essence",
+      () -> new FluidType(Properties.create().descriptionId("fluid_type.grimsoul.soul_essence").lightLevel(8).density(400).viscosity(2000))
+   );
+   public static final DeferredHolder<Fluid, Source> ESSENCE = FLUIDS.register("soul_essence", () -> new Source(essenceProperties()));
+   public static final DeferredHolder<Fluid, Flowing> ESSENCE_FLOWING = FLUIDS.register("soul_essence_flowing", () -> new Flowing(essenceProperties()));
+   public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> TETHER_TARGET = COMPONENTS.registerComponentType(
+      "tether_target", builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC)
+   );
    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> CAPTURED_MOB = COMPONENTS.registerComponentType(
       "captured_mob", builder -> builder.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC)
    );
@@ -163,6 +185,47 @@ public final class Registration {
       "settings_card", () -> new SettingsCardItem(new net.minecraft.world.item.Item.Properties())
    );
    public static final DeferredItem<Item> SOUL_STEEL = ITEMS.register("soul_steel", () -> new Item(new net.minecraft.world.item.Item.Properties()));
+   public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, "grimsoul");
+   public static final DeferredHolder<ArmorMaterial, ArmorMaterial> SOUL_ARMOR_MATERIAL = ARMOR_MATERIALS.register(
+      "soul",
+      () -> new ArmorMaterial(
+            Map.of(ArmorItem.Type.HELMET, 4, ArmorItem.Type.CHESTPLATE, 9, ArmorItem.Type.LEGGINGS, 7, ArmorItem.Type.BOOTS, 4, ArmorItem.Type.BODY, 12),
+            18,
+            SoundEvents.ARMOR_EQUIP_NETHERITE,
+            () -> Ingredient.of(SOUL_STEEL.get()),
+            List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath("grimsoul", "soul"))),
+            3.5F,
+            0.1F
+         )
+   );
+   public static final DeferredItem<SoulTetherItem> SOUL_TETHER = ITEMS.register("soul_tether", () -> new SoulTetherItem(props().stacksTo(1)));
+   public static final DeferredItem<Item> SOUL_PLATING = ITEMS.register("soul_plating", () -> new Item(props()));
+   public static final DeferredItem<Item> WITHER_HEART = ITEMS.register("wither_heart", () -> new Item(props().rarity(Rarity.EPIC).fireResistant()));
+   public static final DeferredItem<Item> WARDEN_HEART = ITEMS.register("warden_heart", () -> new Item(props().rarity(Rarity.EPIC).fireResistant()));
+   public static final DeferredItem<SoulSigilItem> WITHER_SIGIL = ITEMS.register(
+      "wither_sigil", () -> new SoulSigilItem(() -> SoulBoss.WITHER, props().stacksTo(16).rarity(Rarity.RARE))
+   );
+   public static final DeferredItem<SoulSigilItem> WARDEN_SIGIL = ITEMS.register(
+      "warden_sigil", () -> new SoulSigilItem(() -> SoulBoss.WARDEN, props().stacksTo(16).rarity(Rarity.RARE))
+   );
+   public static final DeferredItem<SoulScytheItem> SOUL_SCYTHE = ITEMS.register(
+      "soul_scythe", () -> new SoulScytheItem(false, gearProps().rarity(Rarity.RARE))
+   );
+   public static final DeferredItem<SoulScytheItem> AWAKENED_SOUL_SCYTHE = ITEMS.register(
+      "awakened_soul_scythe", () -> new SoulScytheItem(true, gearProps().rarity(Rarity.EPIC))
+   );
+   public static final DeferredItem<SoulArmorItem> SOUL_HELMET = ITEMS.register(
+      "soul_helmet", () -> new SoulArmorItem(ArmorItem.Type.HELMET, gearProps().rarity(Rarity.RARE))
+   );
+   public static final DeferredItem<SoulArmorItem> SOUL_CHESTPLATE = ITEMS.register(
+      "soul_chestplate", () -> new SoulArmorItem(ArmorItem.Type.CHESTPLATE, gearProps().rarity(Rarity.RARE))
+   );
+   public static final DeferredItem<SoulArmorItem> SOUL_LEGGINGS = ITEMS.register(
+      "soul_leggings", () -> new SoulArmorItem(ArmorItem.Type.LEGGINGS, gearProps().rarity(Rarity.RARE))
+   );
+   public static final DeferredItem<SoulArmorItem> SOUL_BOOTS = ITEMS.register(
+      "soul_boots", () -> new SoulArmorItem(ArmorItem.Type.BOOTS, gearProps().rarity(Rarity.RARE))
+   );
    public static final DeferredItem<ReapersLanternItem> REAPERS_LANTERN = ITEMS.register(
       "reapers_lantern", () -> new ReapersLanternItem(new net.minecraft.world.item.Item.Properties().stacksTo(1))
    );
@@ -200,6 +263,19 @@ public final class Registration {
       return new net.neoforged.neoforge.fluids.BaseFlowingFluid.Properties(XP_FLUID_TYPE, XP_FLUID, XP_FLUID_FLOWING);
    }
 
+   private static net.neoforged.neoforge.fluids.BaseFlowingFluid.Properties essenceProperties() {
+      return new net.neoforged.neoforge.fluids.BaseFlowingFluid.Properties(ESSENCE_TYPE, ESSENCE, ESSENCE_FLOWING);
+   }
+
+   private static net.minecraft.world.item.Item.Properties props() {
+      return new net.minecraft.world.item.Item.Properties();
+   }
+
+   /** Soul gear stays with its owner on death and doesn't burn in lava. */
+   private static net.minecraft.world.item.Item.Properties gearProps() {
+      return props().fireResistant().component(SOULBOUND, Unit.INSTANCE);
+   }
+
    private static net.minecraft.world.level.block.state.BlockBehaviour.Properties machineProps() {
       return net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
          .mapColor(MapColor.COLOR_PURPLE)
@@ -216,6 +292,7 @@ public final class Registration {
       RECIPE_SERIALIZERS.register(modBus);
       ModSounds.SOUNDS.register(modBus);
       ATTACHMENTS.register(modBus);
+      ARMOR_MATERIALS.register(modBus);
       ITEMS.register(modBus);
       BLOCK_ENTITIES.register(modBus);
       MENUS.register(modBus);
@@ -284,6 +361,18 @@ public final class Registration {
                   output.accept((ItemLike)SOUL_FORGE_CASING_ITEM.get());
                   output.accept((ItemLike)SOUL_STEEL.get());
                   output.accept((ItemLike)SETTINGS_CARD.get());
+                  output.accept((ItemLike)SOUL_TETHER.get());
+                  output.accept((ItemLike)WITHER_SIGIL.get());
+                  output.accept((ItemLike)WARDEN_SIGIL.get());
+                  output.accept((ItemLike)WITHER_HEART.get());
+                  output.accept((ItemLike)WARDEN_HEART.get());
+                  output.accept((ItemLike)SOUL_PLATING.get());
+                  output.accept((ItemLike)SOUL_SCYTHE.get());
+                  output.accept((ItemLike)AWAKENED_SOUL_SCYTHE.get());
+                  output.accept((ItemLike)SOUL_HELMET.get());
+                  output.accept((ItemLike)SOUL_CHESTPLATE.get());
+                  output.accept((ItemLike)SOUL_LEGGINGS.get());
+                  output.accept((ItemLike)SOUL_BOOTS.get());
 
                   for (UpgradeType typex : UpgradeType.values()) {
                      output.accept((ItemLike)CARDS.get(typex).get());

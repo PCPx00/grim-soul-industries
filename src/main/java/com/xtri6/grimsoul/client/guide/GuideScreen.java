@@ -1,9 +1,14 @@
 package com.xtri6.grimsoul.client.guide;
 
 import com.xtri6.grimsoul.Registration;
+import com.xtri6.grimsoul.blockentity.SoulForgeRecipe;
+import com.xtri6.grimsoul.client.GuiStyle;
+import com.xtri6.grimsoul.recipe.ForgeCraftingRecipe;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -31,6 +36,8 @@ public class GuideScreen extends Screen {
    private static final int PAGE_TOP = 18;
    private static final int PAGE_BOTTOM = 172;
    private static final int LINE = 10;
+   private static final int IMAGE_H = 66;
+   private static final int IMAGE_SPACE = IMAGE_H + 6;
    private static final int LEFT_X = 20;
    private static final int RIGHT_X = 162;
    private static final int HEADER_H = 24;
@@ -45,6 +52,7 @@ public class GuideScreen extends Screen {
    private static final int INK_DIM = -9739912;
    private static final int INK_ACCENT = -10868056;
    private static final int INK_LINK = -9818172;
+   private static final int INK_ESSENCE = 0xFF0E6E72;
    private static final int HOVER = 812265412;
    private static final int SLOT = -3556135;
    private static final int SLOT_DARK = -7372128;
@@ -238,7 +246,7 @@ public class GuideScreen extends Screen {
             while (true) {
                if (!var5.hasNext()) {
                   if (out.isEmpty()) {
-                     out.add(new GuideScreen.RenderPage(true, List.of(), Optional.empty()));
+                     out.add(new GuideScreen.RenderPage(true, List.of(), Optional.empty(), Optional.empty()));
                   }
 
                   this.pages = out;
@@ -248,12 +256,12 @@ public class GuideScreen extends Screen {
 
                GuideBook.Page page = (GuideBook.Page)var5.next();
                lines = this.wrap(page.text(), 118);
-               if (!page.recipe().isPresent()) {
+               if (page.recipe().isEmpty() && page.image().isEmpty()) {
                   break;
                }
 
-               int room = (154 - (first ? headerH : 0) - 82) / 10;
-               out.add(new GuideScreen.RenderPage(first, new ArrayList<>(lines.subList(0, Math.min(room, lines.size()))), page.recipe()));
+               int room = (154 - (first ? headerH : 0) - (page.recipe().isPresent() ? 82 : IMAGE_SPACE)) / 10;
+               out.add(new GuideScreen.RenderPage(first, new ArrayList<>(lines.subList(0, Math.min(room, lines.size()))), page.recipe(), page.image()));
                first = false;
                if (lines.size() > room) {
                   lines = lines.subList(room, lines.size());
@@ -265,7 +273,7 @@ public class GuideScreen extends Screen {
                int room = (154 - (first ? headerH : 0)) / 10;
                int take = Math.min(room, lines.size());
                List<FormattedCharSequence> chunk = new ArrayList<>(lines.subList(0, take));
-               out.add(new GuideScreen.RenderPage(first, chunk, Optional.empty()));
+               out.add(new GuideScreen.RenderPage(first, chunk, Optional.empty(), Optional.empty()));
                first = false;
                lines = lines.subList(take, lines.size());
 
@@ -452,6 +460,10 @@ public class GuideScreen extends Screen {
 
          if (page.recipe().isPresent()) {
             y = this.drawRecipe(g, page.recipe().get(), px, y, mouseX, mouseY);
+         } else if (page.image().isPresent()) {
+            g.fill(px - 1, y - 1, px + PAGE_W + 1, y + IMAGE_H + 1, COVER);
+            g.blit(page.image().get(), px, y, PAGE_W, IMAGE_H, 0.0F, 0.0F, 1, 1, 1, 1);
+            y += IMAGE_SPACE;
          }
 
          this.drawLines(g, page.lines(), px, y);
@@ -482,6 +494,11 @@ public class GuideScreen extends Screen {
          }
 
          y += 2;
+         if (recipe instanceof ForgeCraftingRecipe forge) {
+            this.drawForgeRecipe(g, forge, x + 4, y + 2, mouseX, mouseY);
+            return y + (nameLines.size() > 1 ? 63 : 70);
+         }
+
          NonNullList<Ingredient> ingredients = recipe.getIngredients();
          int w = 3;
          int h = 3;
@@ -509,25 +526,50 @@ public class GuideScreen extends Screen {
             }
          }
 
-         int ax = gridX + 58;
-         int ay = gridY + 22;
-         g.fill(ax, ay + 3, ax + 12, ay + 6, -9739912);
-
-         for (int i = 0; i < 5; i++) {
-            g.fill(ax + 12 + i, ay - 1 + i, ax + 13 + i, ay + 10 - i, -9739912);
-         }
-
-         int rx = gridX + 80;
-         int ry = gridY + 17;
-         this.slot(g, rx - 2, ry - 2);
-         g.fill(rx - 3, ry - 3, rx + 21, ry - 2, -10868056);
-         g.fill(rx - 3, ry + 20, rx + 21, ry + 21, -10868056);
-         this.item(g, result, rx, ry, mouseX, mouseY);
-         if (result.getCount() > 1) {
-            g.renderItemDecorations(this.font, result, rx, ry);
-         }
-
+         this.drawResult(g, result, gridX, gridY, mouseX, mouseY);
          return gridY + 58 + (nameLines.size() > 1 ? 0 : 10);
+      }
+   }
+
+   private void drawResult(GuiGraphics g, ItemStack result, int gridX, int gridY, int mouseX, int mouseY) {
+      int ax = gridX + 58;
+      int ay = gridY + 22;
+      g.fill(ax, ay + 3, ax + 12, ay + 6, INK_DIM);
+
+      for (int i = 0; i < 5; i++) {
+         g.fill(ax + 12 + i, ay - 1 + i, ax + 13 + i, ay + 10 - i, INK_DIM);
+      }
+
+      int rx = gridX + 80;
+      int ry = gridY + 17;
+      this.slot(g, rx - 2, ry - 2);
+      g.fill(rx - 3, ry - 3, rx + 21, ry - 2, INK_ACCENT);
+      g.fill(rx - 3, ry + 20, rx + 21, ry + 21, INK_ACCENT);
+      this.item(g, result, rx, ry, mouseX, mouseY);
+      g.renderItemDecorations(this.font, result, rx, ry);
+   }
+
+   /** The Soul Forge's own layout: work item on top, Soul Steel or catalyst below, essence underneath. */
+   private void drawForgeRecipe(GuiGraphics g, ForgeCraftingRecipe recipe, int x, int y, int mouseX, int mouseY) {
+      long tick = System.currentTimeMillis() / 1000L;
+      SoulForgeRecipe shown = SoulForgeRecipe.of(recipe);
+      List<ItemStack> work = Arrays.stream(recipe.ingredient().getItems()).map(stack -> stack.copyWithCount(recipe.count())).toList();
+      int slotY = y + (shown.secondItems().isEmpty() ? 17 : 6);
+
+      for (List<ItemStack> options : List.of(work, shown.secondItems())) {
+         if (!options.isEmpty()) {
+            ItemStack stack = options.get((int)(tick % (long)options.size()));
+            this.slot(g, x + 28, slotY - 1);
+            this.item(g, stack, x + 29, slotY, mouseX, mouseY);
+            g.renderItemDecorations(this.font, stack, x + 29, slotY);
+            slotY += 20;
+         }
+      }
+
+      this.drawResult(g, recipe.result(), x, y, mouseX, mouseY);
+      if (recipe.essence() > 0) {
+         String essence = Component.translatable("jei.grimsoul.forge_essence", String.format(Locale.ROOT, "%,d", recipe.essence())).getString();
+         GuiStyle.centered(g, this.font, essence, x + 55, y + 49, INK_ESSENCE);
       }
    }
 
@@ -640,6 +682,6 @@ public class GuideScreen extends Screen {
       }
    }
 
-   private static record RenderPage(boolean header, List<FormattedCharSequence> lines, Optional<ResourceLocation> recipe) {
+   private static record RenderPage(boolean header, List<FormattedCharSequence> lines, Optional<ResourceLocation> recipe, Optional<ResourceLocation> image) {
    }
 }

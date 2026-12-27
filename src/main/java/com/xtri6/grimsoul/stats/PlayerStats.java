@@ -9,6 +9,7 @@ public class PlayerStats {
    public static final String MACHINES_PLACED = "machines_placed";
    public static final String CHAMBER_RUNS = "chamber_runs";
    public static final String FORGE_CRAFTS = "forge_crafts";
+   public static final String SOUL_BOSSES = "soul_bosses";
    public static final Codec<PlayerStats> CODEC = Codec.unboundedMap(Codec.STRING, Codec.INT).xmap(map -> {
       PlayerStats stats = new PlayerStats();
       stats.counts.putAll(map);

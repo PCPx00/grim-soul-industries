@@ -1,0 +1,35 @@
+{
+  "parent": "grimsoul:soul_boss",
+  "display": {
+    "icon": {
+      "id": "grimsoul:soul_scythe"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.soul_scythe.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.soul_scythe.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:soul_scythe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

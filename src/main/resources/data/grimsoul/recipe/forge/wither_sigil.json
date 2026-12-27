@@ -1,0 +1,15 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:nether_star"
+  },
+  "count": 1,
+  "soul_steel": 1,
+  "essence": 2000,
+  "result": {
+    "id": "grimsoul:wither_sigil",
+    "count": 1
+  },
+  "time": 400,
+  "energy": 100000
+}

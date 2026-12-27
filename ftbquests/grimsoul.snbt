@@ -91,7 +91,7 @@
 			y: 2.0d
 			title: "Bind a Soul"
 			icon: "grimsoul:data_core"
-			description: ["A Data Core holds one mob's soul. Bind it by right-clicking the mob."]
+			description: ["A Soul Card holds one mob's soul. Bind it by right-clicking the mob."]
 			dependencies: ["3D3D5F71F6DDAA4B"]
 			tasks: [
 				{
@@ -171,13 +171,183 @@
 			y: 4.0d
 			title: "Forge a Boss Core"
 			icon: "grimsoul:boss_core_card"
-			description: ["A Soulforged boss Data Core, forged with Soul Steel, makes a Boss Core card for the Chamber."]
+			description: ["A Soulforged boss Soul Card, forged with Soul Steel, makes a Boss Core card for the Chamber."]
 			dependencies: ["07C0C42A1CF3D6F2"]
 			tasks: [
 				{
 					id: "47A9AD30CBCA0DD9"
 					type: "item"
 					items: [{ id: "grimsoul:boss_core_card", count: 1 }]
+				}
+			]
+		}
+		{
+			id: "041F169A6FE23C6A"
+			x: 8.0d
+			y: 0.0d
+			title: "Tie It Together"
+			icon: "grimsoul:soul_tether"
+			description: ["Right-click a Reaper Block with the Soul Tether, then a Spawner or Fan. They now share the Reaper's work area."]
+			dependencies: ["D153BB6A5812F2D1"]
+			tasks: [
+				{
+					id: "15016D214C46248E"
+					type: "item"
+					items: [{ id: "grimsoul:soul_tether", count: 1 }]
+				}
+			]
+		}
+		{
+			id: "68615097E63F2032"
+			x: 6.0d
+			y: 4.0d
+			title: "More Souls per Run"
+			icon: "grimsoul:parallel_card"
+			description: ["Forge 8 Speed Cards and 1 Soul Steel into a Parallel Card. Each one adds a kill to every Virtualization run."]
+			dependencies: ["07C0C42A1CF3D6F2"]
+			tasks: [
+				{
+					id: "601C9DA4016E7493"
+					type: "item"
+					items: [{ id: "grimsoul:parallel_card", count: 1 }]
+				}
+			]
+		}
+		{
+			id: "08357672102FEA47"
+			x: 0.0d
+			y: 6.0d
+			title: "Soul Essence"
+			icon: "grimsoul:soul_plating"
+			description: ["Put the back of a Reaper Block against the Soul Forge. Its kills fill the forge with Soul Essence. Then make Soul Plating from 4 Soul Steel and an Echo Shard."]
+			dependencies: ["07C0C42A1CF3D6F2"]
+			tasks: [
+				{
+					id: "07629FBFB587EBBB"
+					type: "item"
+					items: [{ id: "grimsoul:soul_plating", count: 1 }]
+				}
+			]
+		}
+		{
+			id: "2CBAA0E0FC891F71"
+			x: 2.0d
+			y: 6.0d
+			title: "Call the Wither"
+			icon: "grimsoul:wither_sigil"
+			description: ["Forge a Wither Sigil and use it on the Soul Forge. The ritual needs 4000 mB of Soul Essence and 150,000 FE. Bring good gear."]
+			dependencies: ["08357672102FEA47"]
+			tasks: [
+				{
+					id: "5A0A6900A6F39554"
+					type: "item"
+					items: [{ id: "grimsoul:wither_sigil", count: 1 }]
+				}
+				{
+					id: "3C32AD1EB2AAF063"
+					type: "item"
+					items: [{ id: "grimsoul:wither_heart", count: 1 }]
+				}
+			]
+		}
+		{
+			id: "4C0E5DCCE5896A03"
+			x: 4.0d
+			y: 6.0d
+			title: "Take Up the Scythe"
+			icon: "grimsoul:soul_scythe"
+			description: ["Forge a netherite sword with the Wither Heart. The scythe keeps its enchantments."]
+			dependencies: ["2CBAA0E0FC891F71"]
+			tasks: [
+				{
+					id: "052BED00E4F70FFA"
+					type: "item"
+					items: [{ id: "grimsoul:soul_scythe", count: 1 }]
+				}
+			]
+		}
+		{
+			id: "1E881CFAE5A29B9C"
+			x: 6.0d
+			y: 6.0d
+			title: "Call the Warden"
+			icon: "grimsoul:warden_sigil"
+			description: ["Forge a Warden Sigil from 8 Echo Shards and use it on the Soul Forge."]
+			dependencies: ["4C0E5DCCE5896A03"]
+			tasks: [
+				{
+					id: "1FEB788C4E96CD57"
+					type: "item"
+					items: [{ id: "grimsoul:warden_sigil", count: 1 }]
+				}
+				{
+					id: "4A7AAA070D5C08FB"
+					type: "item"
+					items: [{ id: "grimsoul:warden_heart", count: 1 }]
+				}
+			]
+		}
+		{
+			id: "42891A9175BB61BC"
+			x: 8.0d
+			y: 6.0d
+			title: "Awaken the Scythe"
+			icon: "grimsoul:awakened_soul_scythe"
+			description: ["Forge the Soul Scythe with the Warden Heart. Right-click to throw a Soul Wave."]
+			dependencies: ["1E881CFAE5A29B9C"]
+			tasks: [
+				{
+					id: "1CB1D29CF5F0416D"
+					type: "item"
+					items: [{ id: "grimsoul:awakened_soul_scythe", count: 1 }]
+				}
+			]
+		}
+		{
+			id: "2F5142C43DBB9076"
+			x: 2.0d
+			y: 8.0d
+			title: "Dressed in Souls"
+			icon: "grimsoul:soul_chestplate"
+			description: ["Forge all four netherite armor pieces with Soul Plating. The full set stops Wither and Darkness."]
+			dependencies: ["08357672102FEA47"]
+			tasks: [
+				{
+					id: "75B648A8D01C3E5B"
+					type: "item"
+					items: [{ id: "grimsoul:soul_helmet", count: 1 }]
+				}
+				{
+					id: "2152DFA42691FAE5"
+					type: "item"
+					items: [{ id: "grimsoul:soul_chestplate", count: 1 }]
+				}
+				{
+					id: "7FF160064EE04291"
+					type: "item"
+					items: [{ id: "grimsoul:soul_leggings", count: 1 }]
+				}
+				{
+					id: "08A2630024887D38"
+					type: "item"
+					items: [{ id: "grimsoul:soul_boots", count: 1 }]
+				}
+			]
+		}
+		{
+			id: "05152DD727B21FB2"
+			x: 8.0d
+			y: 8.0d
+			title: "Ten Hearts"
+			icon: "grimsoul:warden_heart"
+			description: ["Defeat 10 bosses summoned by Soul Forge rituals."]
+			dependencies: ["1E881CFAE5A29B9C"]
+			tasks: [
+				{
+					id: "2ED3B6E832193C51"
+					type: "advancement"
+					advancement: "grimsoul:boss_harvest"
+					criterion: ""
 				}
 			]
 		}

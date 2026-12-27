@@ -3,7 +3,9 @@ package com.xtri6.grimsoul.compat.jade;
 import com.xtri6.grimsoul.blockentity.EssenceSpawnerBlockEntity;
 import com.xtri6.grimsoul.blockentity.ReaperBlockEntity;
 import com.xtri6.grimsoul.blockentity.SimulationChamberBlockEntity;
+import com.xtri6.grimsoul.blockentity.SoulForgeBlockEntity;
 import com.xtri6.grimsoul.client.GuiStyle;
+import com.xtri6.grimsoul.link.MachineLink;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -53,6 +55,14 @@ final class MachineInfo {
                tooltip.add(Component.translatable("jade.grimsoul.xp", new Object[]{GuiStyle.compact(info.getInt("Xp"))}));
             }
 
+            if (info.contains("Essence")) {
+               tooltip.add(Component.translatable("jade.grimsoul.essence", GuiStyle.compact(info.getInt("Essence"))));
+            }
+
+            if (info.getBoolean("Linked")) {
+               tooltip.add(Component.translatable("jade.grimsoul.linked").withStyle(ChatFormatting.AQUA));
+            }
+
             if (info.contains("Mob")) {
                ResourceLocation key = ResourceLocation.parse(info.getString("Mob"));
                EntityType<?> type = (EntityType<?>)BuiltInRegistries.ENTITY_TYPE.get(key);
@@ -83,10 +93,19 @@ final class MachineInfo {
             info.putBoolean("Enabled", d.get(18) != 0);
             int xp = d.get(11) & 65535 | (d.get(12) & 65535) << 16;
             info.putInt("Xp", xp);
+            info.putInt("Essence", reaper.getEssence().getFluidAmount());
          } else if (be instanceof EssenceSpawnerBlockEntity spawner) {
             spawner.getCapturedMob().ifPresent(type -> info.putString("Mob", BuiltInRegistries.ENTITY_TYPE.getKey(type).toString()));
          } else if (be instanceof SimulationChamberBlockEntity chamber) {
             chamber.getCoreMob().ifPresent(type -> info.putString("Mob", BuiltInRegistries.ENTITY_TYPE.getKey(type).toString()));
+         }
+
+         if (be instanceof SoulForgeBlockEntity forge) {
+            info.putInt("Essence", forge.getEssence().getFluidAmount());
+         }
+
+         if (be instanceof MachineLink.Holder machine) {
+            info.putBoolean("Linked", machine.link().area(be.getLevel(), be.getBlockPos()) != null);
          }
 
          if (be != null && be.getLevel() != null) {

@@ -1,0 +1,35 @@
+{
+  "parent": "grimsoul:soul_scythe",
+  "display": {
+    "icon": {
+      "id": "grimsoul:awakened_soul_scythe"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.awakened_scythe.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.awakened_scythe.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:awakened_soul_scythe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 500
+  }
+}

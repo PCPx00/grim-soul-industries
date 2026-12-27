@@ -64,5 +64,23 @@
     "sounds": [
       "grimsoul:tank_drain"
     ]
+  },
+  "soul_wave": {
+    "subtitle": "subtitles.grimsoul.soul_wave",
+    "sounds": [
+      "grimsoul:soul_wave"
+    ]
+  },
+  "ritual_start": {
+    "subtitle": "subtitles.grimsoul.ritual_start",
+    "sounds": [
+      "grimsoul:ritual_start"
+    ]
+  },
+  "ritual_summon": {
+    "subtitle": "subtitles.grimsoul.ritual_summon",
+    "sounds": [
+      "grimsoul:ritual_summon"
+    ]
   }
 }

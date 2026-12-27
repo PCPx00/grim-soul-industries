@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.3.0 — Soul Essence, boss rituals and Soul gear
+
+**New**
+
+- **Soul Essence:** every mob a Reaper Block kills leaves 2 mB for each point of its maximum health. The Reaper Block holds 16,000 mB and fills a Soul Forge it touches. Fluid pipes work too.
+- **Boss rituals:** use a Wither Sigil or Warden Sigil on a finished Soul Forge to summon a stronger Wither or Warden. They drop a Wither Heart or Warden Heart, extra loot and 5 times the XP. Reaper Blocks can't hurt them.
+- **Soul Scythe:** hits every hostile mob around the target, heals you on kills and gives Soul Cards double data. The Awakened Soul Scythe is stronger and throws a Soul Wave.
+- **Soul Steel armor:** better than netherite, and the full set stops Wither and Darkness. All Soul gear is soulbound and keeps the enchantments of the netherite item it was forged from.
+- **Soul Tether:** links Reaper Spawners and Fans to a Reaper Block, so they all work in the same area.
+- **Farm stats:** a new screen on the Reaper Block with kills, items and XP per hour and in total, plus its 5 most killed mobs.
+- **Soul Steel without a Nether Star:** one Netherite Ingot and 2,000 mB of Soul Essence in the Soul Forge.
+- **Guide book:** translated into Spanish, Brazilian Portuguese, German and French, with new chapters and pictures of working farms.
+- **Advancements:** six new ones, 33 in total.
+- **FTB Quests chapter:** nine new quests, for everything since 2.2.0.
+
+**For modpacks**
+
+- Soul Forge recipes can use `essence`, a `catalyst` instead of Soul Steel, and `keep_components`. See `docs/SOUL_FORGE_RECIPES.md`.
+- New config options for the essence per kill and for rituals.
+
+**Changed**
+
+- All machines are immune to the Wither's block breaking.
+- Jade shows stored Soul Essence and linked machines.
+
 ## 2.2.1 — Lighter farms
 
 - **Reaper Block, less lag:** loot, heads, harvested items and XP from its own kills go straight inside. They no longer land on the ground first. Filters and void rules work the same.

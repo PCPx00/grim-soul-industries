@@ -3,6 +3,7 @@ package com.xtri6.grimsoul.blockentity;
 import com.xtri6.grimsoul.Config;
 import com.xtri6.grimsoul.Registration;
 import com.xtri6.grimsoul.block.MachineBlock;
+import com.xtri6.grimsoul.link.MachineLink;
 import com.xtri6.grimsoul.machine.RedstoneMode;
 import com.xtri6.grimsoul.menu.CardMachineMenu;
 import javax.annotation.Nullable;
@@ -24,7 +25,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public class MobFanBlockEntity extends CardMachineBlockEntity {
+public class MobFanBlockEntity extends CardMachineBlockEntity implements MachineLink.Holder {
    public static final int BTN_LENGTH = 0;
    public static final int BTN_WIDTH = 2;
    public static final int BTN_HEIGHT = 4;
@@ -42,7 +43,9 @@ public class MobFanBlockEntity extends CardMachineBlockEntity {
    public static final int DATA_ENABLED = 7;
    public static final int DATA_REDSTONE = 8;
    public static final int DATA_CARDS = 9;
-   public static final int DATA_COUNT = 10;
+   public static final int DATA_LINKED = 10;
+   public static final int DATA_COUNT = 11;
+   private final MachineLink link = new MachineLink();
    private int length = 4;
    private int width = 3;
    private int height = 2;
@@ -63,6 +66,7 @@ public class MobFanBlockEntity extends CardMachineBlockEntity {
             case 7 -> MobFanBlockEntity.this.control.isEnabled() ? 1 : 0;
             case 8 -> MobFanBlockEntity.this.control.getRedstoneMode().ordinal();
             case 9 -> MobFanBlockEntity.this.getRangeCards();
+            case DATA_LINKED -> MobFanBlockEntity.this.linkedArea() != null ? 1 : 0;
             default -> 0;
          };
       }
@@ -71,7 +75,7 @@ public class MobFanBlockEntity extends CardMachineBlockEntity {
       }
 
       public int getCount() {
-         return 10;
+         return DATA_COUNT;
       }
    };
 
@@ -134,7 +138,28 @@ public class MobFanBlockEntity extends CardMachineBlockEntity {
       return step > 0 ? Math.min(value, maxSpeed) : Math.max(value, -maxSpeed);
    }
 
+   @Nullable
+   private AABB linkedArea() {
+      return this.link.area(this.level, this.worldPosition);
+   }
+
+   @Override
+   public MachineLink link() {
+      return this.link;
+   }
+
+   @Override
+   public void linkChanged() {
+      this.setChanged();
+      this.syncToClient();
+   }
+
    public AABB getPushArea(Direction facing) {
+      AABB linked = this.linkedArea();
+      if (linked != null) {
+         return linked;
+      }
+
       BlockPos start = this.worldPosition.relative(facing);
       BlockPos end = this.worldPosition.relative(facing, this.length);
       double half = (double)(this.width - 1) / 2.0;
@@ -160,6 +185,10 @@ public class MobFanBlockEntity extends CardMachineBlockEntity {
 
    @Override
    public void handleButton(int id, Player player) {
+      if ((id < BTN_SHOW_AREA || id == BTN_MAX) && this.linkedArea() != null) {
+         return;
+      }
+
       switch (id) {
          case 0:
             this.length--;
@@ -224,6 +253,7 @@ public class MobFanBlockEntity extends CardMachineBlockEntity {
 
    @Override
    protected void writeClientData(CompoundTag tag) {
+      this.link.save(tag);
       tag.putInt("Length", this.length);
       tag.putInt("Width", this.width);
       tag.putInt("Height", this.height);
@@ -232,6 +262,7 @@ public class MobFanBlockEntity extends CardMachineBlockEntity {
 
    @Override
    protected void readClientData(CompoundTag tag) {
+      this.link.load(tag);
       if (tag.contains("Length")) {
          this.length = tag.getInt("Length");
          this.width = tag.getInt("Width");

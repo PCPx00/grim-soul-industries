@@ -1,0 +1,476 @@
+{
+  "title": "Códice Grim Soul",
+  "intro": "Todo sobre Grim Soul Industries, en el orden en que lo necesitarás: primero lo básico y al final la virtualización.\n\n§8Pasa las páginas con las flechas de la pantalla, la rueda del ratón o las teclas de flecha.§r",
+  "categories": [
+    {
+      "title": "Primeros pasos",
+      "icon": "grimsoul:guide_book",
+      "description": "Qué hace este mod, cómo encajan sus niveles y lo que todas las máquinas tienen en común.\n\nLee este capítulo primero.",
+      "entries": [
+        {
+          "title": "Bienvenida",
+          "icon": "grimsoul:guide_book",
+          "pages": [
+            "Grim Soul Industries es una §5línea tecnológica completa para granjas de mobs§r.\n\nEmpieza con un triturador láser que puedes construir el primer día y termina con granjas §5sin ningún mob§r: máquinas que usan la tabla de botín real de un mob sin generarlo nunca.\n\nTodo comparte un mismo estilo, un mismo camino y §5Forge Energy (FE)§r normal, que funciona con cualquier mod de energía.",
+            "Este libro cubre todos los bloques, objetos, tarjetas y recetas.\n\nLas recetas se leen de tu partida: si un modpack cambia una, el libro muestra la nueva.\n\n§8Consejo: ¿perdiste el libro? Fabrica otro con un libro y un hueso.§r"
+          ]
+        },
+        {
+          "title": "El camino",
+          "icon": "grimsoul:reaper_block",
+          "pages": [
+            "§lNivel I · Siega§r\nConstruye un §5Bloque segador§r para matar mobs con láseres y recoger su botín y EXP.\n\nAtrapa mobs en un §5Farol del segador§r, empújalos con un §5Ventilador segador§r y guarda la EXP en un §5Tanque de EXP segador§r.",
+            "§lNivel II · Generación y energía§r\nGenera cualquier mob capturado con el §5Generador de mobs segador§r.\n\nQuema su botín para obtener FE en el §5Generador de energía segador§r y guárdala en una §5Celda de energía segadora§r.",
+            "§lNivel III · Virtualización§r\nSube de nivel una §5Tarjeta de alma segadora§r y deja que la §5Cámara de virtualización§r convierta energía en el botín de ese mob, sin mobs en el mundo y sin lag.\n\n§8Cada nivel desbloquea el siguiente, así que sigue los capítulos en orden.§r"
+          ]
+        },
+        {
+          "title": "Energía (FE)",
+          "icon": "grimsoul:reaper_generator",
+          "pages": [
+            "Las máquinas de los niveles II y III usan §5Forge Energy (FE)§r.\n\nPuedes producirla con un §5Generador de energía segador§r (quema botín de mobs) o con cualquier otro mod: Mekanism, Thermal, paneles solares, lo que dé FE.\n\nMuévela con cualquier cable de FE, o pon las máquinas junto a un generador o una celda de energía.",
+            "Pasa el ratón sobre un objeto para ver si sirve de combustible y cuánta FE da.\n\nLa §5Celda de energía segadora§r guarda 10.000.000 FE.\n\n§8Consejo: los números de este libro son los predeterminados; un modpack puede cambiarlos.§r"
+          ]
+        },
+        {
+          "title": "Pantallas de las máquinas",
+          "icon": "grimsoul:simulation_chamber",
+          "pages": [
+            "Todas las pantallas comparten algunos controles:\n\n§5Encendido§r: enciende o apaga la máquina.\n\n§5RS§r (redstone): ignorar la redstone, funcionar solo con señal o solo sin ella.\n\n§5Mapas de caras§r: los cuadrados de colores, dispuestos como un bloque desplegado, indican qué hace cada cara. Haz clic en uno para cambiarlo.",
+            "La muestra de la esquina superior derecha cambia el estilo entre §5Reaper§r (gris claro y morado), §5Vanilla§r y §5Oscuro§r. Tu elección se recuerda.\n\nPasa el ratón sobre casi cualquier cosa para ver una explicación.\n\n§8Consejo: las ranuras vacías muestran una imagen tenue de la tarjeta que aceptan.§r",
+            "§lRitmos§r\n\nPasa el ratón sobre una línea de ritmo para ver los números. El Bloque segador muestra ataques por minuto, el generador de mobs muestra mobs por minuto y la cámara muestra FE por ciclo y muertes por minuto.\n\nLas pantallas son un poco transparentes para que veas los contornos de las áreas detrás."
+          ]
+        },
+        {
+          "title": "Tarjetas de mejora",
+          "icon": "grimsoul:speed_card",
+          "pages": [
+            "Las máquinas mejoran con §5tarjetas de mejora§r.\n\nCada máquina tiene una ranura por tipo de tarjeta que acepta, y cada tipo tiene un §5límite por máquina§r (lo verás en su descripción). Por ejemplo, un Bloque segador admite hasta 30 tarjetas de velocidad, pero solo 1 de muerte por jugador.\n\nLas tarjetas se apilan hasta 64 en tu inventario.",
+            "La banda de color de abajo indica dónde se usa la tarjeta:\n\n§5Gris§r: compartida (hierro)\n§5Morado§r: Bloque segador (amatista)\n§5Dorado§r: generador de mobs (oro)\n§5Cian§r: cámara de virtualización (prismarina)\n\nEl material entre paréntesis va en su receta, encima y debajo del centro. Cada capítulo cubre las tarjetas de sus máquinas."
+          ]
+        },
+        {
+          "title": "Avances",
+          "icon": "grimsoul:guide_book",
+          "pages": [
+            "Grim Soul Industries tiene su propia pestaña en la pantalla de avances, con 33 avances. Siguen las máquinas desde el libro guía hasta la Forja de almas, sus rituales y el equipo de almas.\n\nTambién hay avances tempranos por tu primera muerte (§5Primera sangre§r), tu primera tarjeta de mejora y una §5Baraja completa§r con todas las tarjetas.",
+            "§lContadores§r\n\nSe cuentan tus muertes y los bloques de Grim Soul que colocas. §5Cien cacerías§r (100 muertes) es un avance normal. §5Mil cacerías§r (1.000 muertes) solo cuenta las que haces tú, no las de los Bloques segadores ni las cámaras. §5Constructor de máquinas§r pide 25 bloques de Grim Soul colocados.\n\nLas cámaras y forjas cuentan para quien las colocó, mientras esté conectado.",
+            "§lDesafíos§r\n\nSe anuncian en el chat y dan mucha EXP:\n\n§5Mil cacerías§r, §5Constructor de máquinas§r, §5Azote del Wither§r, §5Cosecha del Warden§r, §5Heredero del dragón§r, §5Maquinista legendario§r, §5Cosecha sin fin§r, §5Maestro herrero de almas§r, §5Diez corazones§r, §5Heredero del segador§r y §5Vestido de almas§r."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nivel I · Siega",
+      "icon": "grimsoul:reaper_block",
+      "description": "Tu primera granja. Un Bloque segador dispara láseres a cada mob de su área de trabajo y recoge lo que sueltan.\n\nAñade un ventilador para empujar mobs, un farol para moverlos y un tanque para guardar la experiencia.",
+      "entries": [
+        {
+          "title": "Bloque segador",
+          "icon": "grimsoul:reaper_block",
+          "pages": [
+            {
+              "recipe": "grimsoul:reaper_block",
+              "text": "El corazón de toda granja."
+            },
+            "Colócalo, ábrelo y §5enciéndelo§r. Empieza §5apagado§r y configurado solo para §5mobs hostiles§r, así nunca te ataca por sorpresa.\n\nDispara un láser morado a cada mob de su §5área de trabajo§r y absorbe el botín y la EXP.\n\nAtaca cada 1,5 segundos de base, y hasta cada 0,6 segundos con tarjetas de velocidad.",
+            "§lÁrea de trabajo§r\nCon §5Auto§r activado, el área está justo delante del bloque (3x3x3) y crece con tarjetas de alcance, hasta 20 bloques por lado.\n\nActiva §5Área§r para ver su contorno. Los botones Mover y Tamaño la ajustan a mano (esto desactiva Auto).",
+            "§lObjetivos§r\nElige entre mobs §5hostiles§r, §5pacíficos§r, §5jugadores§r y §5todo§r. Los mobs con nombre y las mascotas se respetan de base. Para más control, mira la página del filtro de mobs.\n\n§lAlmacenamiento§r\n9 ranuras, más 9 por tarjeta de almacenamiento (hasta 54). §5Expulsar§r pasa los objetos a cofres o tuberías contiguos.",
+            "§lFiltro de mobs§r\nHaz clic en §5Elegir mobs§r, bajo el inventario, para escogerlos de una lista con buscador. El botón de arriba alterna entre atacar §5solo§r a los elegidos y atacar a todos §5menos§r a ellos.\n\nUn mob debe pasar tanto el filtro como el botón Objetivo. Sin mobs elegidos, el filtro no hace nada.\n\n§8Consejo: una Tarjeta de ajustes copia el filtro a otros Bloques segadores.§r",
+            "§lFiltro§r\nPon objetos en las ranuras de filtro para §5permitirlos§r o §5bloquearlos§r. Con una tarjeta de vacío, los objetos filtrados se borran en vez de guardarse.\n\n§lImán§r\nApágalo para dejar el botín en el suelo mientras el bloque sigue matando.",
+            "§lEXP§r\nHaz clic en §5Tomar§r para recogerla, o pon un tanque de EXP al lado del bloque.\n\n§8Consejo: pon una Tarjeta de alma segadora en su ranura y cada muerte de ese mob la subirá de nivel. Mira el nivel III.§r",
+            "§lEstadísticas§r\nHaz clic en §5Estadísticas§r, bajo el inventario, para ver lo que recogió este Bloque segador: muertes, objetos y EXP, por hora y en total, y los 5 mobs que más mató.\n\nLas cifras por hora cubren los últimos 60 minutos. §5Reiniciar§r pone la cuenta a cero."
+          ]
+        },
+        {
+          "title": "Farol del segador",
+          "icon": "grimsoul:reapers_lantern",
+          "pages": [
+            {
+              "recipe": "grimsoul:reapers_lantern",
+              "text": "Lleva el alma de un mob."
+            },
+            "§5Haz clic derecho en un mob§r para encerrarlo en el farol.\n\n§5Haz clic derecho en un bloque§r para soltarlo.\n\nUn farol lleno también le dice al §5Generador de mobs segador§r qué mob generar.\n\nLos jefes (como el dragón del End y el Wither) no se pueden capturar."
+          ]
+        },
+        {
+          "title": "Ventilador segador",
+          "icon": "grimsoul:mob_fan",
+          "pages": [
+            {
+              "recipe": "grimsoul:mob_fan",
+              "text": "Empuja a los mobs adonde quieras."
+            },
+            "El ventilador empuja a todos los mobs que tiene delante, a 4 bloques de base y 2 más por tarjeta de alcance.\n\nÚsalo para llevar mobs al área de un Bloque segador, tirarlos por un borde o moverlos por un pasillo.\n\nActiva §5Área§r para ver exactamente qué empuja."
+          ]
+        },
+        {
+          "title": "Tanque de EXP segador",
+          "icon": "grimsoul:xp_tank",
+          "pages": [
+            {
+              "recipe": "grimsoul:xp_tank",
+              "text": "Guarda tu experiencia."
+            },
+            "Guarda la experiencia como §5Experiencia líquida§r (20 mB = 1 punto de EXP), hasta 1.000.000 de EXP.\n\nAtrae orbes de EXP a 3 bloques, más 2 por tarjeta de alcance.",
+            "Junto a un Bloque segador se llena solo.\n\nSaca la EXP desde su pantalla, o lleva el líquido por tuberías a otros mods. Sirven las tuberías de fluidos y AE2."
+          ]
+        },
+        {
+          "title": "Tarjetas compartidas",
+          "icon": "grimsoul:speed_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:speed_card",
+              "text": "Bloque segador: ataca más rápido. Generador de mobs y cámara: trabajan más rápido. Máx. 30."
+            },
+            {
+              "recipe": "grimsoul:range_card",
+              "text": "Más área de trabajo (Bloque segador), de empuje (ventilador), de imán (tanque) y de aparición (generador de mobs). Máx. 10."
+            }
+          ]
+        },
+        {
+          "title": "Tarjetas del Bloque segador",
+          "icon": "grimsoul:damage_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:damage_card",
+              "text": "+2 de daño por golpe por cada tarjeta. Máx. 35."
+            },
+            {
+              "recipe": "grimsoul:storage_card",
+              "text": "+9 ranuras de inventario por tarjeta, hasta 54. Máx. 5."
+            },
+            {
+              "recipe": "grimsoul:void_card",
+              "text": "Permite que el filtro borre los objetos no deseados en vez de guardarlos. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:fire_aspect_card",
+              "text": "Prende fuego a los mobs, 4 segundos por tarjeta. Los mobs en llamas sueltan comida cocinada. Máx. 10."
+            },
+            {
+              "recipe": "grimsoul:beheading_card",
+              "text": "Cada tarjeta añade una probabilidad de soltar la cabeza de un zombi, esqueleto, creeper o piglin al matarlo. Máx. 10."
+            },
+            {
+              "recipe": "grimsoul:harvest_card",
+              "text": "Recoge lana de ovejas, leche de vacas y huevos de gallinas sin herirlas. Solo adultos; vacas y gallinas descansan 2 minutos entre cosechas. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:player_kill_card",
+              "text": "Las muertes cuentan como hechas por un jugador: los mobs sueltan EXP y botín exclusivo, como cráneos de esqueleto del Wither. También sirve en la cámara de virtualización. Con §5Apotheosis§r, los mobs hostiles también pueden soltar equipo con afijos. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:looting_card",
+              "text": "Saqueo I a X, un nivel por tarjeta. Necesita una tarjeta de muerte por jugador. Máx. 10."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nivel II · Generación y energía",
+      "icon": "grimsoul:essence_spawner",
+      "description": "Deja de esperar a que lleguen los mobs. El generador de mobs crea cualquier mob que hayas capturado, y el generador de energía quema su botín.\n\nEste nivel necesita FE.",
+      "entries": [
+        {
+          "title": "Generador de mobs segador",
+          "icon": "grimsoul:essence_spawner",
+          "pages": [
+            {
+              "recipe": "grimsoul:essence_spawner",
+              "text": "Genera cualquier mob que hayas capturado."
+            },
+            "Pon un §5Farol del segador lleno§r en su ranura y dale energía.\n\nCarga FE mientras avanza su temporizador y luego genera. Con poca energía también funciona, solo espera.\n\nDe base genera 1 mob cada 15 segundos, necesita un jugador a 16 bloques y se detiene al llegar a 30 de sus mobs.",
+            "§lÁrea de aparición§r\nLos controles del §5área de aparición§r eligen dónde salen los mobs.\n\n§5Mover§r aleja el área del generador y §5Tamaño§r fija su ancho, alto y fondo. Reduce un tamaño a §51§r para generarlos en un bloque exacto o en una sola fila.",
+            "Activa §5Área§r para ver el contorno dorado. Las tarjetas de alcance la agrandan y la alejan, hasta 20 bloques.\n\nLos mobs solo aparecen sobre suelo sólido, nunca sobre aire, agua o lava.\n\nCuesta 2.000 FE por generación, más 400 FE por cada mob.\n\n§8Consejo: apunta el área al Bloque segador y la granja no parará nunca.§r"
+          ]
+        },
+        {
+          "title": "Tarjetas del generador de mobs",
+          "icon": "grimsoul:count_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:count_card",
+              "text": "+1 mob por generación, hasta 20 a la vez. Cada mob extra cuesta más FE. Máx. 19."
+            },
+            {
+              "recipe": "grimsoul:no_player_needed_card",
+              "text": "Funciona sin jugadores cerca. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:ignore_light_card",
+              "text": "Genera con cualquier nivel de luz. Los mobs siguen necesitando un bloque donde pararse. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:ignore_spawn_conditions_card",
+              "text": "Omite todas las reglas de aparición (tipo de bloque, luz, bioma, altura). Solo necesita espacio. Máx. 1."
+            },
+            {
+              "recipe": "grimsoul:no_ai_card",
+              "text": "Los mobs generados no tienen IA. Se quedan quietos y nunca atacan, así puedes pasear por la granja sin peligro. Máx. 1."
+            }
+          ]
+        },
+        {
+          "title": "Generador de energía segador",
+          "icon": "grimsoul:reaper_generator",
+          "pages": [
+            {
+              "recipe": "grimsoul:reaper_generator",
+              "text": "Convierte botín de mobs en energía."
+            },
+            "Pon §5botín de mobs§r en sus ranuras de combustible: desde carne podrida, huesos e hilo hasta varas de blaze, cráneos de esqueleto del Wither y estrellas del Nether.\n\nGuarda 1.000.000 FE y envía hasta 10.000 FE/t por cada cara de energía. Cuando está lleno se detiene sin gastar combustible.",
+            "§lPaso§r\nCon §5Paso§r activado, los objetos que no son combustible van a las ranuras de salida y siguen adelante, así todo el botín de una granja puede atravesarlo.\n\n§lCaras§r\nLos dos mapas de caras fijan por dónde entran y salen los objetos y por dónde sale la FE.",
+            "§lRanura de carga§r\nPon cualquier objeto que guarde FE (herramientas, baterías, jetpacks, armaduras) en la ranura §5Carga§r. Se carga con la energía del generador.\n\n§8Consejo: los combustibles se definen con datos, así que un modpack puede añadir los suyos.§r"
+          ]
+        },
+        {
+          "title": "Celda de energía segadora",
+          "icon": "grimsoul:energy_cell",
+          "pages": [
+            {
+              "recipe": "grimsoul:energy_cell",
+              "text": "Guarda 10.000.000 FE."
+            },
+            "Pon cada cara en §5Entrada§r (azul), §5Salida§r (naranja) o §5Nada§r (gris). Pasan hasta 50.000 FE/t por cada cara.\n\n§5Conserva su carga§r al romperla, así que sirve de §5batería portátil§r: cualquier ranura de carga, de este mod o de otro, puede llenarla.",
+            "§lRanura de carga§r\nComo el generador, la celda tiene una ranura §5Carga§r que rellena cualquier objeto con FE.\n\nEl medidor de sus lados muestra lo llena que está, y un comparador también lee su carga."
+          ]
+        },
+        {
+          "title": "Atadura de almas",
+          "icon": "grimsoul:soul_tether",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_tether",
+              "text": "Vincula máquinas a un Bloque segador."
+            },
+            {
+              "image": "grimsoul:textures/guide/linked.png",
+              "text": "Generadores y ventiladores que comparten el área de un Bloque segador."
+            },
+            "§5Haz clic derecho en un Bloque segador§r y luego en un §5Generador de mobs§r o §5Ventilador segador§r. Ahora trabaja en el área del Bloque segador, y la sigue si se mueve o crece.\n\nLa atadura recuerda el Bloque segador, así que puedes vincular todas las máquinas que quieras.",
+            "§5Agáchate y haz clic derecho§r en una máquina para desvincularla.\n\nLas máquinas deben estar a 32 bloques o menos del Bloque segador. Si desaparece, usan su propia área.\n\n§8Consejo: un ventilador vinculado sopla hacia donde mira.§r"
+          ]
+        },
+        {
+          "title": "Construir una granja",
+          "icon": "grimsoul:no_ai_card",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/farm.png",
+              "text": "Generadores a la izquierda, ventiladores a la derecha y un Bloque segador al fondo."
+            },
+            "Una granja sencilla y segura:\n\n§l1.§r Coloca un §5Generador de mobs segador§r con un farol lleno.\n\n§l2.§r Añade una tarjeta §5Sin IA§r para que los mobs se queden quietos.",
+            "§l3.§r Usa una §5Atadura de almas§r para vincular el generador a un §5Bloque segador§r: los mobs saldrán justo en su área.\n\n§l4.§r Activa Área para comprobarlo. También puedes ajustar el área de aparición a mano.",
+            "§l5.§r Pon un §5Generador de energía segador§r junto al generador de mobs con Paso activado, y envíale el botín del Bloque segador. La granja se alimenta sola.",
+            "§l6.§r Añade tarjetas de velocidad y cantidad al generador de mobs, y de daño al Bloque segador, cuando puedas.\n\n§8Consejo: un tanque de EXP junto al Bloque segador guarda toda la EXP.§r"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nivel III · Virtualización",
+      "icon": "grimsoul:simulation_chamber",
+      "description": "El final del camino. Sube de nivel una Tarjeta de alma segadora con un mob y deja que la cámara convierta energía en su botín.\n\nSin mobs en el mundo, sin lag y con el botín de otros mods incluido.",
+      "entries": [
+        {
+          "title": "Tarjeta de alma segadora",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            {
+              "recipe": "grimsoul:data_core",
+              "text": "Guarda los datos del alma de un mob."
+            },
+            "§5Haz clic derecho en un mob§r con una tarjeta vacía para vincularla a ese tipo.\n\nCada muerte de ese mob añade §5datos§r, la causes tú o un §5Bloque segador§r que lleve la tarjeta. Cada ciclo virtual con éxito añade 2.\n\nEl §5dragón del End§r y el §5Wither§r se pueden vincular (haz clic en cualquier parte del dragón). Otros jefes, de base, no.",
+            "§lNiveles de alma§r\nMás datos dan un nivel más alto y más éxito en la cámara:\n\n§7Hueco§r · 0 datos · 10%\n§aSusurrante§r · 25 · 40%\n§9Inquieto§r · 150 · 65%\n§5Espectral§r · 600 · 85%\n§6Forjado en almas§r · 2.500 · 100%",
+            "§lVentajas por nivel§r\nLos niveles altos también dan mejor botín en la cámara, además de las tarjetas:\n\n§9Inquieto§r · Saqueo +1\n§5Espectral§r · Saqueo +2, 10% de botín doble\n§6Forjado en almas§r · Saqueo +3, 25% de botín doble\n\nPasa el ratón sobre una tarjeta de alma para ver sus ventajas. El dosier de botín las incluye."
+          ]
+        },
+        {
+          "title": "Cámara de virtualización",
+          "icon": "grimsoul:simulation_chamber",
+          "pages": [
+            {
+              "recipe": "grimsoul:simulation_chamber",
+              "text": "Granjas sin mobs."
+            },
+            "Pon una §5Tarjeta de alma segadora§r vinculada en la cámara y dale energía. Cada ciclo calcula el §5botín real§r del mob, incluido el que añaden otros mods, §5sin generar nada§r.\n\nUn ciclo tarda 6 segundos de base, o 0,3 segundos con todas las tarjetas de velocidad.",
+            "§lEnergía§r\nUn ciclo cuesta 10.000 FE para un mob con 20 de vida. Los más fuertes cuestan más. Las tarjetas de eficiencia reducen el gasto hasta un 75%.\n\n§lSalida§r\nEl botín va a sus 18 ranuras de salida y pasa a cualquier almacén contiguo: caja de salida, cofre, tubería o AE2. Si algo no cabe, la cámara lo guarda y espera.",
+            "Añade una tarjeta de §5muerte por jugador§r para conseguir botín exclusivo, como cráneos de esqueleto del Wither y varas de blaze (y EXP). Una de §5saqueo§r da más objetos.\n\n§8Consejo: un ciclo fallido también gasta energía, así que sube antes el nivel de tu tarjeta.§r"
+          ]
+        },
+        {
+          "title": "Dosier de botín",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            "Haz clic en el botón §5Dosier§r de la cámara para ver qué suelta un mob antes de ponerla en marcha.\n\nEl dosier ejecuta 200 veces la muerte real del mob con tus tarjetas de saqueo y muerte por jugador. Muestra el botín y la EXP medios por muerte y la probabilidad de éxito.",
+            "El dosier se actualiza solo al poner una tarjeta de alma vinculada, cambiarla o cambiar las tarjetas de saqueo o muerte por jugador. Pulsa §5Recalcular§r para repetirlo.\n\n§8Consejo: si te pide vincular una tarjeta, pon antes una Tarjeta de alma segadora vinculada en la cámara.§r"
+          ]
+        },
+        {
+          "title": "Tarjetas de la cámara",
+          "icon": "grimsoul:efficiency_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:efficiency_card",
+              "text": "Gasta menos FE por ciclo. El juego completo reduce el gasto un 75%. Máx. 20."
+            },
+            "§lTarjeta paralela§r\nCada una añade 1 muerte más por ciclo, hasta §55 a la vez§r con 4 tarjetas. Cada muerte tiene su propio éxito y botín, y el gasto sube igual: 5 muertes cuestan 5 veces más.\n\nSe hace en la §5Forja de almas§r con 8 tarjetas de velocidad y 1 acero de almas.",
+            "La cámara también acepta tarjetas de §5velocidad§r (ciclos más rápidos), §5saqueo§r (más botín) y §5muerte por jugador§r (botín exclusivo y EXP). Sus recetas están en el capítulo del nivel I."
+          ]
+        },
+        {
+          "title": "Caja de salida segadora",
+          "icon": "grimsoul:output_crate",
+          "pages": [
+            {
+              "recipe": "grimsoul:output_crate",
+              "text": "Lo recoge todo."
+            },
+            "54 ranuras a las que tuberías, tolvas y AE2 acceden por cualquier cara.\n\nActiva §5Vacío§r y lo que no quepa se borrará en vez de atascarse, así tus cámaras no se detienen.\n\nPon una junto a una cámara y se llenará sola."
+          ]
+        },
+        {
+          "title": "El montaje final",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/chambers.png",
+              "text": "Una fila de cámaras, cada una con un mob distinto."
+            },
+            "§l1.§r Sube una tarjeta de alma a §5Forjado en almas§r con una granja de Bloque segador.\n\n§l2.§r Ponla en una §5Cámara de virtualización§r con tarjetas de velocidad, eficiencia y muerte por jugador.",
+            "§l3.§r Pon una §5Caja de salida§r al lado, con Vacío activado.\n\n§l4.§r Dale energía con §5Generadores de energía segadores§r que quemen el propio botín de la cámara, a través de una §5Celda de energía§r.",
+            "Construye una fila de cámaras, una por cada mob que necesites, y toda tu granja cabrá en una sala.\n\n§8Eso es todo. ¡Feliz siega!§r"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Final y utilidades",
+      "icon": "grimsoul:soul_forge",
+      "description": "Ajustes, la Forja de almas y lo que se forja en ella.",
+      "entries": [
+        {
+          "title": "Tarjeta de ajustes",
+          "icon": "grimsoul:settings_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:settings_card",
+              "text": "Haz clic derecho en una máquina para copiar sus ajustes (área, lista blanca, filtros de objetos y de mobs, expulsión, redstone y encendido). Haz clic derecho en otra máquina igual para pegarlos. Agáchate y haz clic derecho para vaciar la tarjeta. Los objetos, las mejoras y la energía no se copian."
+            }
+          ]
+        },
+        {
+          "title": "Acero de almas",
+          "icon": "grimsoul:soul_steel",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_steel",
+              "text": "El metal del final del juego. Se usa en la Forja de almas."
+            },
+            {
+              "recipe": "grimsoul:forge/soul_steel",
+              "text": "Con Esencia de almas puedes hacerlo en la Forja de almas, sin estrella del Nether."
+            }
+          ]
+        },
+        {
+          "title": "Forja de almas",
+          "icon": "grimsoul:soul_forge",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_forge",
+              "text": "La Forja de almas es un multibloque. Construye un cubo de 3x3x3:\n\n§l1.§r Haz un cubo de 3x3x3, de tres capas.\n§l2.§r Pon la Forja de almas en el centro de abajo.\n§l3.§r Llena los otros 24 huecos con carcasas. Deja vacíos los dos huecos justo encima de la forja.\n§l4.§r Dale energía con un generador o cualquier cable de FE.\n§l5.§r Haz clic derecho para abrirla.\n\nAl completar el cubo, las carcasas se unen en una sola máquina, con sonido, partículas y un mensaje. Si rompes una, se separan. Pasa el ratón por la primera línea de la pantalla para ver estos pasos."
+            },
+            "§lConstruir la jaula§r\n\nLa forja es un cubo de 3x3x3. Ponla en el centro de abajo y llena el resto con 24 carcasas. Deja libres los dos huecos justo encima.\n\nAl completarse, cobra vida. Haz clic derecho en cualquier carcasa para abrirla. Tuberías y generadores se conectan a cualquier cara del cubo, y la energía pasa por todas las carcasas.\n\n§8Consejo: agáchate para colocar bloques contra una carcasa en vez de abrirla.§r",
+            "Ranura de trabajo: el objeto a forjar. Ranura de acero: acero de almas, si la receta lo pide. El resultado sale a la derecha.\n\n§5Tarjeta Forjado en almas§r de un mob con huevo generador: da ese huevo (10 segundos).\n\n§5Tarjeta Forjado en almas§r de un jefe: da una Tarjeta de núcleo de jefe (60 segundos).\n\nCasi cualquier otro objeto: queda ligado a tu alma y lo conservas al morir (5 segundos).\n\nCada uno gasta 1 acero de almas.",
+            "§lRecetas de la forja§r\nEstas solo necesitan energía:\n\n8 arenas: 8 arenas de almas\n4 obsidianas: 4 obsidianas llorosas\n16 fragmentos de amatista: fragmento de eco\n4 frascos de experiencia: 4 alientos de dragón\nCráneo de esqueleto: cráneo de esqueleto del Wither\n8 conchas de nautilo: corazón del mar\n4 bloques de esmeralda: tótem de la inmortalidad",
+            "Estas también piden 1 acero de almas:\n\n8 manzanas doradas: manzana dorada encantada\n8 tarjetas de velocidad: tarjeta paralela\n\nTuberías y tolvas pueden meter los objetos y el acero por cualquier cara del cubo, y sacar el resultado.\n\n§8Consejo: JEI y EMI muestran todas las recetas. Los modpacks pueden añadir las suyas.§r",
+            {
+              "recipe": "grimsoul:soul_forge_casing",
+              "text": "Carcasa de forja de almas. Cada fabricación da 4. Un cubo necesita 24, así que 6 fabricaciones bastan para una forja."
+            }
+          ]
+        },
+        {
+          "title": "Esencia de almas",
+          "icon": "grimsoul:soul_plating",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/essence.png",
+              "text": "Un Bloque segador con la espalda contra la Forja de almas la llena solo."
+            },
+            "Cada mob que mata un §5Bloque segador§r deja §5Esencia de almas§r: 2 mB por punto de vida máxima, así que un zombi da 40 mB.\n\nEl Bloque segador guarda 16.000 mB y los pasa a la Forja de almas que toque. Cualquier tubería de fluidos también sirve.",
+            "La Forja de almas también guarda 16.000 mB: es la §5barra cian§r de su pantalla. Las tuberías la llenan por cualquier carcasa.\n\nLas recetas más fuertes y todos los §5rituales de jefes§r la gastan.\n\n§8Consejo: los mobs con mucha vida llenan antes el tanque.§r"
+          ]
+        },
+        {
+          "title": "Rituales de jefes",
+          "icon": "grimsoul:wither_sigil",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/ritual.png",
+              "text": "Una Forja de almas completa puede llamar a un jefe."
+            },
+            {
+              "recipe": "grimsoul:forge/wither_sigil",
+              "text": "Llama al Wither de las almas."
+            },
+            {
+              "recipe": "grimsoul:forge/warden_sigil",
+              "text": "Llama al Warden de las almas."
+            },
+            "Llena la forja con 4.000 mB de Esencia de almas y 150.000 FE, y §5haz clic derecho en ella con un sello§r.\n\nEl ritual dura 10 segundos y necesita espacio libre sobre el cubo. Si se rompe una carcasa, recuperas el sello.\n\nLos jefes no vienen en Pacífico.",
+            "§lEl combate§r\nEstos jefes tienen mucha más vida y pegan más fuerte. Cada 8 segundos lanzan un §5pulso de almas§r que hiere a todos a 12 bloques.\n\nLos Bloques segadores no pueden herirlos, así que toca luchar.",
+            "§lBotín§r\nEl Wither suelta un §5Corazón del Wither§r y 2 estrellas del Nether extra. El Warden suelta un §5Corazón del Warden§r y 6 fragmentos de eco. Ambos dan 5 veces la EXP normal.\n\n§8Consejo: los corazones son para la Guadaña de almas.§r"
+          ]
+        },
+        {
+          "title": "Guadaña de almas",
+          "icon": "grimsoul:soul_scythe",
+          "pages": [
+            {
+              "recipe": "grimsoul:forge/soul_scythe",
+              "text": "Conserva los encantamientos de la espada."
+            },
+            {
+              "recipe": "grimsoul:forge/awakened_soul_scythe",
+              "text": "La forma despierta."
+            },
+            "Los golpes también hieren a los mobs hostiles alrededor del objetivo. Cada muerte te cura y da §52 datos§r en vez de 1 a una tarjeta de alma de tu inventario.\n\nLa guadaña §5despierta§r llega más lejos, pega más fuerte y da §54 datos§r. Clic derecho: lanza una §5Onda de almas§r a todo lo que tengas delante, cada 6 segundos.",
+            "El equipo de almas siempre está §5ligado a tu alma§r: lo conservas al morir. No arde en la lava y se repara con acero de almas."
+          ]
+        },
+        {
+          "title": "Armadura de acero de almas",
+          "icon": "grimsoul:soul_chestplate",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/gear.png",
+              "text": "El conjunto completo, con una Guadaña de almas despierta."
+            },
+            {
+              "recipe": "grimsoul:soul_plating",
+              "text": "Uno por cada pieza de armadura."
+            },
+            {
+              "recipe": "grimsoul:forge/soul_chestplate",
+              "text": "Las cuatro piezas de netherita funcionan igual y conservan sus encantamientos."
+            },
+            "Mejor que la netherita en todo.\n\nEl §5conjunto completo§r te hace inmune a §5Descomposición§r y §5Oscuridad§r, justo lo que necesitas contra los dos jefes de los rituales."
+          ]
+        },
+        {
+          "title": "Tarjeta de núcleo de jefe",
+          "icon": "grimsoul:boss_core_card",
+          "pages": [
+            "Se hace en la Forja de almas con una tarjeta Forjado en almas de un jefe. Ponla en la ranura de tarjetas de la cámara: virtualizar un jefe cuesta la mitad de energía. Máx. 1."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -48,7 +48,7 @@ public class SoulForgeCategory implements IRecipeCategory<SoulForgeRecipe.Exampl
    public void setRecipe(IRecipeLayoutBuilder builder, SoulForgeRecipe.Example example, IFocusGroup focuses) {
       builder.addInputSlot(4, 4).setStandardSlotBackground().addItemStacks(example.inputs());
       if (example.recipe().steel() > 0) {
-         builder.addInputSlot(4, 22).setStandardSlotBackground().addItemStack(new ItemStack((ItemLike)Registration.SOUL_STEEL.get(), example.recipe().steel()));
+         builder.addInputSlot(4, 22).setStandardSlotBackground().addItemStacks(example.recipe().secondItems());
       }
 
       builder.addOutputSlot(120, 12).setStandardSlotBackground().addItemStack(example.output());
@@ -59,6 +59,12 @@ public class SoulForgeCategory implements IRecipeCategory<SoulForgeRecipe.Exampl
       SoulForgeRecipe recipe = example.recipe();
       if (recipe.kind() == SoulForgeRecipe.Kind.SOULBOUND) {
          graphics.drawString(font, Component.translatable("jei.grimsoul.forge_any").withStyle(ChatFormatting.GOLD), 26, 4, 16777215, false);
+      }
+
+      if (recipe.essence() > 0) {
+         graphics.drawString(
+            font, Component.translatable("jei.grimsoul.forge_essence", recipe.essence()).withStyle(ChatFormatting.DARK_AQUA), 26, 4, 16777215, false
+         );
       }
 
       graphics.drawString(

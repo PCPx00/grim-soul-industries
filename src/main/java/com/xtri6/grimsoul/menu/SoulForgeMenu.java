@@ -2,6 +2,7 @@ package com.xtri6.grimsoul.menu;
 
 import com.xtri6.grimsoul.Registration;
 import com.xtri6.grimsoul.blockentity.SoulForgeBlockEntity;
+import com.xtri6.grimsoul.blockentity.SoulForgeRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,7 +13,6 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -38,7 +38,7 @@ public class SoulForgeMenu extends AbstractContainerMenu {
    private final ContainerData data;
 
    public SoulForgeMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
-      this(id, inv, buf.readBlockPos(), new ItemStackHandler(3), new SimpleContainerData(7));
+      this(id, inv, buf.readBlockPos(), new ItemStackHandler(3), new SimpleContainerData(SoulForgeBlockEntity.DATA_COUNT));
    }
 
    public SoulForgeMenu(int id, Inventory inv, SoulForgeBlockEntity be) {
@@ -53,7 +53,7 @@ public class SoulForgeMenu extends AbstractContainerMenu {
       this.addSlot(new SlotItemHandler(items, 0, 52, 42));
       this.addSlot(new SlotItemHandler(items, 1, 52, 62) {
          public boolean mayPlace(ItemStack stack) {
-            return stack.is((Item)Registration.SOUL_STEEL.get());
+            return SoulForgeRecipe.fitsSecondSlot(stack, inv.player.level().getRecipeManager());
          }
       });
       this.addSlot(new SlotItemHandler(items, 2, 128, 52) {
@@ -101,8 +101,8 @@ public class SoulForgeMenu extends AbstractContainerMenu {
                return ItemStack.EMPTY;
             }
          } else {
-            // Soul Steel goes to its own slot first, not into the work slot.
-            boolean steel = stack.is((Item)Registration.SOUL_STEEL.get());
+            // Soul Steel and catalysts go to their own slot, not into the work slot.
+            boolean steel = SoulForgeRecipe.fitsSecondSlot(stack, player.level().getRecipeManager());
             boolean moved = steel ? this.moveItemStackTo(stack, 1, 2, false) : this.moveItemStackTo(stack, 0, 1, false);
             if (!moved) {
                return ItemStack.EMPTY;

@@ -37,7 +37,7 @@ public class SpawnerMenu extends AbstractContainerMenu {
 
    public SpawnerMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
       this(id, inv, buf.readBlockPos(), new ItemStackHandler(1), EssenceSpawnerBlockEntity.createCardHandler(() -> {
-      }), new SimpleContainerData(24));
+      }), new SimpleContainerData(EssenceSpawnerBlockEntity.DATA_COUNT));
    }
 
    public SpawnerMenu(int id, Inventory inv, EssenceSpawnerBlockEntity be) {

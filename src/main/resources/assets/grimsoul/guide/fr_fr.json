@@ -1,0 +1,476 @@
+{
+  "title": "Codex Grim Soul",
+  "intro": "Tout sur Grim Soul Industries, dans l'ordre où vous en aurez besoin : d'abord les bases, la virtualisation à la fin.\n\n§8Tournez les pages avec les flèches, la molette ou les touches fléchées.§r",
+  "categories": [
+    {
+      "title": "Premiers pas",
+      "icon": "grimsoul:guide_book",
+      "description": "Ce que fait ce mod, comment les paliers s'enchaînent et ce que toutes les machines ont en commun.\n\nLisez ce chapitre en premier.",
+      "entries": [
+        {
+          "title": "Bienvenue",
+          "icon": "grimsoul:guide_book",
+          "pages": [
+            "Grim Soul Industries est une §5filière complète de fermes à mobs§r.\n\nElle commence par un broyeur laser à construire dès le premier jour et finit par des fermes §5sans aucun mob§r : des machines qui tirent le vrai butin d'un mob sans jamais le faire apparaître.\n\nTout partage un même style, une même progression et la §5Forge Energy (FE)§r classique, compatible avec tous les mods d'énergie.",
+            "Ce livre couvre chaque bloc, objet, carte et recette.\n\nLes recettes sont lues dans votre partie : si un modpack en change une, le livre montre la nouvelle.\n\n§8Astuce : livre perdu ? Fabriquez-en un autre avec un livre et un os.§r"
+          ]
+        },
+        {
+          "title": "Le parcours",
+          "icon": "grimsoul:reaper_block",
+          "pages": [
+            "§lPalier I · Fauchage§r\nConstruisez un §5Bloc faucheur§r pour tuer les mobs au laser et récolter leur butin et leur XP.\n\nCapturez des mobs dans une §5Lanterne du faucheur§r, poussez-les avec un §5Ventilateur faucheur§r et stockez l'XP dans un §5Réservoir d'XP faucheur§r.",
+            "§lPalier II · Apparition et énergie§r\nFaites apparaître tout mob capturé avec le §5Générateur de mobs faucheur§r.\n\nBrûlez son butin dans le §5Générateur d'énergie faucheur§r et stockez les FE dans une §5Cellule d'énergie faucheuse§r.",
+            "§lPalier III · Virtualisation§r\nAméliorez une §5Carte d'âme faucheuse§r, puis laissez la §5Chambre de virtualisation§r changer l'énergie en butin de ce mob, sans mob dans le monde et sans lag.\n\n§8Chaque palier ouvre le suivant : suivez les chapitres dans l'ordre.§r"
+          ]
+        },
+        {
+          "title": "Énergie (FE)",
+          "icon": "grimsoul:reaper_generator",
+          "pages": [
+            "Les machines des paliers II et III utilisent la §5Forge Energy (FE)§r.\n\nProduisez-la avec un §5Générateur d'énergie faucheur§r (il brûle du butin de mobs) ou avec tout autre mod : Mekanism, Thermal, panneaux solaires, tout ce qui fournit des FE.\n\nTransportez-la avec n'importe quel câble FE, ou collez les machines à un générateur ou à une cellule d'énergie.",
+            "Survolez un objet pour voir s'il sert de combustible et combien de FE il donne.\n\nLa §5Cellule d'énergie faucheuse§r stocke 10.000.000 FE.\n\n§8Astuce : les chiffres de ce livre sont ceux par défaut ; un modpack peut les changer.§r"
+          ]
+        },
+        {
+          "title": "Écrans des machines",
+          "icon": "grimsoul:simulation_chamber",
+          "pages": [
+            "Tous les écrans partagent quelques commandes :\n\n§5Marche§r : allume ou éteint la machine.\n\n§5RS§r (redstone) : ignorer la redstone, tourner seulement avec un signal ou seulement sans.\n\n§5Plans des faces§r : les carrés colorés, disposés comme un bloc déplié, règlent ce que fait chaque face. Cliquez sur un carré pour le changer.",
+            "La pastille en haut à droite change le style entre §5Reaper§r (gris clair et violet), §5Vanilla§r et §5Sombre§r. Votre choix est gardé.\n\nSurvolez presque n'importe quoi pour voir une explication.\n\n§8Astuce : un emplacement vide montre en pâle la carte qu'il accepte.§r",
+            "§lCadences§r\n\nSurvolez une cadence pour voir les chiffres. Le Bloc faucheur indique les attaques par minute, le générateur de mobs les mobs par minute, et la chambre les FE par cycle et les morts par minute.\n\nLes écrans sont un peu transparents pour laisser voir le contour des zones derrière eux."
+          ]
+        },
+        {
+          "title": "Cartes d'amélioration",
+          "icon": "grimsoul:speed_card",
+          "pages": [
+            "Les machines progressent grâce aux §5cartes d'amélioration§r.\n\nChaque machine a un emplacement par type de carte accepté, et chaque type a une §5limite par machine§r (voir l'infobulle). Un Bloc faucheur accepte par exemple 30 cartes de vitesse, mais 1 seule carte de mort par joueur.\n\nLes cartes s'empilent par 64 dans l'inventaire.",
+            "La bande colorée en bas indique où la carte s'utilise :\n\n§5Gris§r : partagée (fer)\n§5Violet§r : Bloc faucheur (améthyste)\n§5Doré§r : générateur de mobs (or)\n§5Cyan§r : chambre de virtualisation (prismarine)\n\nLe matériau entre parenthèses entre dans la recette, au-dessus et en dessous du centre. Chaque chapitre présente les cartes de ses machines."
+          ]
+        },
+        {
+          "title": "Progrès",
+          "icon": "grimsoul:guide_book",
+          "pages": [
+            "Grim Soul Industries a son propre onglet dans l'écran des progrès, avec 33 progrès. Ils suivent les machines, du livre guide à la Forge des âmes, ses rituels et l'équipement des âmes.\n\nD'autres arrivent très tôt : votre première victime (§5Premier sang§r), votre première carte et un §5Jeu complet§r de toutes les cartes.",
+            "§lCompteurs§r\n\nVos victimes et les blocs Grim Soul que vous posez sont comptés. §5Cent chasses§r (100 morts) est un progrès normal. §5Mille chasses§r (1.000 morts) ne compte que les vôtres, pas celles des Blocs faucheurs ni des chambres. §5Bâtisseur de machines§r demande 25 blocs Grim Soul posés.\n\nLes chambres et les forges comptent pour celui qui les a posées, tant qu'il est connecté.",
+            "§lDéfis§r\n\nIls sont annoncés dans le chat et donnent beaucoup d'XP :\n\n§5Mille chasses§r, §5Bâtisseur de machines§r, §5Fléau du Wither§r, §5Récolte du Warden§r, §5Héritier du dragon§r, §5Machiniste légendaire§r, §5Récolte sans fin§r, §5Maître forgeron des âmes§r, §5Dix cœurs§r, §5Héritier du faucheur§r et §5Vêtu d'âmes§r."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Palier I · Fauchage",
+      "icon": "grimsoul:reaper_block",
+      "description": "Votre première ferme. Un Bloc faucheur tire des lasers sur chaque mob de sa zone de travail et ramasse ce qu'ils lâchent.\n\nAjoutez un ventilateur pour pousser les mobs, une lanterne pour les transporter et un réservoir pour garder l'expérience.",
+      "entries": [
+        {
+          "title": "Bloc faucheur",
+          "icon": "grimsoul:reaper_block",
+          "pages": [
+            {
+              "recipe": "grimsoul:reaper_block",
+              "text": "Le cœur de toute ferme."
+            },
+            "Posez-le, ouvrez-le et §5allumez-le§r. Il démarre §5éteint§r et réglé sur les §5mobs hostiles§r, pour ne jamais vous surprendre.\n\nIl tire un laser violet sur chaque mob de sa §5zone de travail§r, puis aspire le butin et l'XP.\n\nIl attaque toutes les 1,5 seconde environ, et jusqu'à toutes les 0,6 seconde avec des cartes de vitesse.",
+            "§lZone de travail§r\nAvec §5Auto§r, la zone est juste devant le bloc (3x3x3) et grandit avec les cartes de portée, jusqu'à 20 blocs de côté.\n\nActivez §5Zone§r pour voir son contour. Les boutons Décal. et Taille la règlent à la main (cela coupe Auto).",
+            "§lCibles§r\nChoisissez entre mobs §5hostiles§r, §5pacifiques§r, §5joueurs§r et §5tout§r. Les mobs nommés et les animaux apprivoisés sont épargnés par défaut. Pour plus de contrôle, voyez le filtre de mobs.\n\n§lStockage§r\n9 emplacements, plus 9 par carte de stockage (jusqu'à 54). §5Éjecter§r envoie les objets dans les coffres ou tuyaux voisins.",
+            "§lFiltre de mobs§r\nCliquez sur §5Choisir les mobs§r, sous l'inventaire, pour les prendre dans une liste avec recherche. Le bouton du haut alterne entre attaquer §5seulement§r les choisis et attaquer tout §5sauf§r eux.\n\nUn mob doit passer le filtre et le bouton Cible. Sans mob choisi, le filtre ne fait rien.\n\n§8Astuce : une Carte de réglages copie le filtre vers d'autres Blocs faucheurs.§r",
+            "§lFiltre§r\nPlacez des objets dans les emplacements de filtre pour les §5autoriser§r ou les §5bloquer§r. Avec une carte du vide, les objets filtrés sont supprimés au lieu d'être gardés.\n\n§lAimant§r\nCoupez-le pour laisser le butin au sol pendant que le bloc continue de tuer.",
+            "§lXP§r\nCliquez sur §5Prendre§r pour la récupérer, ou collez un réservoir d'XP au bloc.\n\n§8Astuce : placez une Carte d'âme faucheuse dans son emplacement et chaque mort de ce mob l'améliore. Voir le palier III.§r",
+            "§lStatistiques§r\nCliquez sur §5Statistiques§r, sous l'inventaire, pour voir ce que ce Bloc faucheur a récolté : morts, objets et XP, par heure et au total, et ses 5 mobs les plus tués.\n\nLes chiffres par heure couvrent les 60 dernières minutes. §5Remettre à zéro§r relance le compte."
+          ]
+        },
+        {
+          "title": "Lanterne du faucheur",
+          "icon": "grimsoul:reapers_lantern",
+          "pages": [
+            {
+              "recipe": "grimsoul:reapers_lantern",
+              "text": "Transporte l'âme d'un mob."
+            },
+            "§5Clic droit sur un mob§r pour l'enfermer dans la lanterne.\n\n§5Clic droit sur un bloc§r pour le libérer.\n\nUne lanterne pleine indique aussi au §5Générateur de mobs faucheur§r quel mob créer.\n\nLes boss (comme l'Ender Dragon et le Wither) ne peuvent pas être capturés."
+          ]
+        },
+        {
+          "title": "Ventilateur faucheur",
+          "icon": "grimsoul:mob_fan",
+          "pages": [
+            {
+              "recipe": "grimsoul:mob_fan",
+              "text": "Pousse les mobs où vous voulez."
+            },
+            "Le ventilateur pousse tous les mobs devant lui, sur 4 blocs par défaut et 2 de plus par carte de portée.\n\nServez-vous-en pour amener les mobs dans la zone d'un Bloc faucheur, les faire tomber d'un bord ou les pousser dans un couloir.\n\nActivez §5Zone§r pour voir exactement ce qu'il pousse."
+          ]
+        },
+        {
+          "title": "Réservoir d'XP faucheur",
+          "icon": "grimsoul:xp_tank",
+          "pages": [
+            {
+              "recipe": "grimsoul:xp_tank",
+              "text": "Garde votre expérience."
+            },
+            "Stocke l'expérience sous forme d'§5Expérience liquide§r (20 mB = 1 point d'XP), jusqu'à 1.000.000 d'XP.\n\nIl attire les orbes d'XP à 3 blocs, plus 2 par carte de portée.",
+            "Collé à un Bloc faucheur, il se remplit tout seul.\n\nRetirez l'XP dans son écran, ou envoyez le liquide vers d'autres mods. Les tuyaux à fluides et AE2 fonctionnent."
+          ]
+        },
+        {
+          "title": "Cartes partagées",
+          "icon": "grimsoul:speed_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:speed_card",
+              "text": "Bloc faucheur : attaque plus vite. Générateur de mobs et chambre : travaillent plus vite. Max. 30."
+            },
+            {
+              "recipe": "grimsoul:range_card",
+              "text": "Agrandit la zone de travail (Bloc faucheur), de poussée (ventilateur), d'aimant (réservoir) et d'apparition (générateur de mobs). Max. 10."
+            }
+          ]
+        },
+        {
+          "title": "Cartes du Bloc faucheur",
+          "icon": "grimsoul:damage_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:damage_card",
+              "text": "+2 dégâts par coup pour chaque carte. Max. 35."
+            },
+            {
+              "recipe": "grimsoul:storage_card",
+              "text": "+9 emplacements par carte, jusqu'à 54. Max. 5."
+            },
+            {
+              "recipe": "grimsoul:void_card",
+              "text": "Permet au filtre de supprimer les objets indésirables au lieu de les garder. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:fire_aspect_card",
+              "text": "Enflamme les mobs, 4 secondes par carte. Les mobs en feu lâchent de la nourriture cuite. Max. 10."
+            },
+            {
+              "recipe": "grimsoul:beheading_card",
+              "text": "Chaque carte ajoute une chance d'obtenir la tête d'un zombie, squelette, creeper ou piglin tué. Max. 10."
+            },
+            {
+              "recipe": "grimsoul:harvest_card",
+              "text": "Récolte la laine des moutons, le lait des vaches et les œufs des poules sans les blesser. Adultes seulement ; vaches et poules se reposent 2 minutes entre deux récoltes. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:player_kill_card",
+              "text": "Les morts comptent comme causées par un joueur : les mobs donnent de l'XP et le butin réservé aux joueurs, comme les crânes de wither squelette. Marche aussi dans la chambre. Avec §5Apotheosis§r, les mobs hostiles peuvent aussi lâcher de l'équipement à affixes. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:looting_card",
+              "text": "Butin I à X, un niveau par carte. Demande une carte de mort par joueur. Max. 10."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Palier II · Apparition et énergie",
+      "icon": "grimsoul:essence_spawner",
+      "description": "N'attendez plus que les mobs arrivent. Le générateur de mobs crée tout mob que vous avez capturé, et le générateur d'énergie brûle son butin.\n\nCe palier a besoin de FE.",
+      "entries": [
+        {
+          "title": "Générateur de mobs faucheur",
+          "icon": "grimsoul:essence_spawner",
+          "pages": [
+            {
+              "recipe": "grimsoul:essence_spawner",
+              "text": "Fait apparaître tout mob capturé."
+            },
+            "Placez une §5Lanterne du faucheur pleine§r dans son emplacement et alimentez-le.\n\nIl charge des FE pendant que le temps passe, puis fait apparaître. Avec peu d'énergie, il attend simplement.\n\nPar défaut, il crée 1 mob toutes les 15 secondes, demande un joueur à 16 blocs et s'arrête à 30 de ses mobs.",
+            "§lZone d'apparition§r\nLes réglages de la §5zone d'apparition§r choisissent où les mobs arrivent.\n\n§5Décal.§r éloigne la zone du générateur, et §5Taille§r fixe sa largeur, sa hauteur et sa profondeur. Mettez une taille à §51§r pour viser un seul bloc ou une seule rangée.",
+            "Activez §5Zone§r pour voir le contour doré. Les cartes de portée l'agrandissent et l'éloignent, jusqu'à 20 blocs.\n\nLes mobs n'apparaissent que sur un sol solide, jamais au-dessus du vide, de l'eau ou de la lave.\n\nCoût : 2.000 FE par apparition, plus 400 FE par mob.\n\n§8Astuce : visez la zone d'un Bloc faucheur et la ferme ne s'arrête jamais.§r"
+          ]
+        },
+        {
+          "title": "Cartes du générateur de mobs",
+          "icon": "grimsoul:count_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:count_card",
+              "text": "+1 mob par apparition, jusqu'à 20 à la fois. Chaque mob en plus coûte des FE. Max. 19."
+            },
+            {
+              "recipe": "grimsoul:no_player_needed_card",
+              "text": "Fonctionne sans joueur à proximité. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:ignore_light_card",
+              "text": "Fait apparaître à n'importe quelle lumière. Il faut toujours un bloc où se tenir. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:ignore_spawn_conditions_card",
+              "text": "Ignore toutes les règles d'apparition (bloc, lumière, biome, hauteur). Il faut juste de la place. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:no_ai_card",
+              "text": "Les mobs créés n'ont pas d'IA. Ils restent immobiles et n'attaquent jamais : vous traversez la ferme sans danger. Max. 1."
+            }
+          ]
+        },
+        {
+          "title": "Générateur d'énergie faucheur",
+          "icon": "grimsoul:reaper_generator",
+          "pages": [
+            {
+              "recipe": "grimsoul:reaper_generator",
+              "text": "Change le butin de mobs en énergie."
+            },
+            "Placez du §5butin de mobs§r dans ses emplacements de combustible : de la chair putréfiée, des os et de la ficelle jusqu'aux bâtons de blaze, crânes de wither squelette et étoiles du Nether.\n\nIl stocke 1.000.000 FE et envoie jusqu'à 10.000 FE/t par face d'énergie. Une fois plein, il s'arrête sans gaspiller de combustible.",
+            "§lTransit§r\nAvec §5Transit§r, les objets qui ne sont pas du combustible vont dans la sortie et continuent leur chemin : tout le butin d'une ferme peut le traverser.\n\n§lFaces§r\nLes deux plans des faces règlent où entrent et sortent les objets et où sortent les FE.",
+            "§lEmplacement de charge§r\nPlacez un objet qui stocke des FE (outils, batteries, jetpacks, armures) dans l'emplacement §5Charge§r. Le générateur le recharge.\n\n§8Astuce : les combustibles sont définis par des données, un modpack peut donc ajouter les siens.§r"
+          ]
+        },
+        {
+          "title": "Cellule d'énergie faucheuse",
+          "icon": "grimsoul:energy_cell",
+          "pages": [
+            {
+              "recipe": "grimsoul:energy_cell",
+              "text": "Stocke 10.000.000 FE."
+            },
+            "Réglez chaque face sur §5Entrée§r (bleu), §5Sortie§r (orange) ou §5Rien§r (gris). Jusqu'à 50.000 FE/t passent par face.\n\nElle §5garde sa charge§r une fois cassée et sert donc de §5batterie portable§r : tout emplacement de charge, de ce mod ou d'un autre, peut la remplir.",
+            "§lEmplacement de charge§r\nComme le générateur, la cellule a un emplacement §5Charge§r qui remplit tout objet à FE.\n\nLa jauge sur ses côtés montre son niveau, et un comparateur le lit aussi."
+          ]
+        },
+        {
+          "title": "Lien des âmes",
+          "icon": "grimsoul:soul_tether",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_tether",
+              "text": "Relie des machines à un Bloc faucheur."
+            },
+            {
+              "image": "grimsoul:textures/guide/linked.png",
+              "text": "Générateurs et ventilateurs partageant la zone d'un Bloc faucheur."
+            },
+            "§5Clic droit sur un Bloc faucheur§r, puis sur un §5Générateur de mobs§r ou un §5Ventilateur faucheur§r. Il travaille alors dans la zone du Bloc faucheur, et la suit quand elle bouge ou grandit.\n\nLe lien retient le Bloc faucheur : vous pouvez relier autant de machines que vous voulez.",
+            "§5Accroupi, clic droit§r sur une machine pour la délier.\n\nLes machines doivent être à 32 blocs au plus du Bloc faucheur. S'il disparaît, elles reprennent leur propre zone.\n\n§8Astuce : un ventilateur lié souffle toujours dans sa direction.§r"
+          ]
+        },
+        {
+          "title": "Construire une ferme à mobs",
+          "icon": "grimsoul:no_ai_card",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/farm.png",
+              "text": "Générateurs à gauche, ventilateurs à droite, Bloc faucheur au fond."
+            },
+            "Une ferme simple et sûre :\n\n§l1.§r Posez un §5Générateur de mobs faucheur§r avec une lanterne pleine.\n\n§l2.§r Ajoutez une carte §5sans IA§r pour que les mobs restent immobiles.",
+            "§l3.§r Avec un §5Lien des âmes§r, reliez le générateur à un §5Bloc faucheur§r : les mobs apparaissent droit dans sa zone.\n\n§l4.§r Activez Zone pour vérifier. Vous pouvez aussi régler la zone d'apparition à la main.",
+            "§l5.§r Collez un §5Générateur d'énergie faucheur§r au générateur de mobs, avec Transit, et envoyez-lui le butin du Bloc faucheur. La ferme s'alimente toute seule.",
+            "§l6.§r Ajoutez des cartes de vitesse et de quantité au générateur de mobs, et de dégâts au Bloc faucheur, dès que possible.\n\n§8Astuce : un réservoir d'XP collé au Bloc faucheur garde toute l'XP.§r"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Palier III · Virtualisation",
+      "icon": "grimsoul:simulation_chamber",
+      "description": "La fin du parcours. Améliorez une Carte d'âme faucheuse avec un mob, puis laissez la chambre changer l'énergie en butin de ce mob.\n\nPas de mobs dans le monde, pas de lag, et le butin des autres mods est inclus.",
+      "entries": [
+        {
+          "title": "Carte d'âme faucheuse",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            {
+              "recipe": "grimsoul:data_core",
+              "text": "Garde les données d'âme d'un mob."
+            },
+            "§5Clic droit sur un mob§r avec une carte vierge pour la lier à ce type.\n\nChaque mort de ce mob ajoute des §5données§r, causée par vous ou par un §5Bloc faucheur§r qui porte la carte. Chaque cycle virtuel réussi en ajoute 2.\n\nL'§5Ender Dragon§r et le §5Wither§r peuvent être liés (cliquez n'importe où sur le dragon). Pas les autres boss, par défaut.",
+            "§lNiveaux d'âme§r\nPlus de données donnent un meilleur niveau et plus de réussite dans la chambre :\n\n§7Creuse§r · 0 donnée · 10%\n§aMurmurante§r · 25 · 40%\n§9Agitée§r · 150 · 65%\n§5Spectrale§r · 600 · 85%\n§6Forgée d'âmes§r · 2.500 · 100%",
+            "§lBonus de niveau§r\nLes hauts niveaux donnent aussi un meilleur butin dans la chambre, en plus des cartes :\n\n§9Agitée§r · Butin +1\n§5Spectrale§r · Butin +2, 10% de butin double\n§6Forgée d'âmes§r · Butin +3, 25% de butin double\n\nSurvolez une carte d'âme pour voir ses bonus. Le dossier de butin les inclut."
+          ]
+        },
+        {
+          "title": "Chambre de virtualisation",
+          "icon": "grimsoul:simulation_chamber",
+          "pages": [
+            {
+              "recipe": "grimsoul:simulation_chamber",
+              "text": "Des fermes sans mobs."
+            },
+            "Placez une §5Carte d'âme faucheuse§r liée dans la chambre et alimentez-la. Chaque cycle tire le §5vrai butin§r du mob, y compris celui des autres mods, §5sans rien faire apparaître§r.\n\nUn cycle dure 6 secondes par défaut, ou 0,3 seconde avec toutes les cartes de vitesse.",
+            "§lÉnergie§r\nUn cycle coûte 10.000 FE pour un mob à 20 points de vie. Les plus coriaces coûtent plus. Les cartes d'efficacité réduisent le coût jusqu'à 75%.\n\n§lSortie§r\nLe butin va dans ses 18 emplacements puis dans tout stockage voisin : caisse de sortie, coffre, tuyau ou AE2. Si un objet ne rentre pas, la chambre le garde et attend.",
+            "Ajoutez une carte de §5mort par joueur§r pour le butin réservé aux joueurs, comme les crânes de wither squelette et les bâtons de blaze (et l'XP). Une carte de §5butin§r augmente les quantités.\n\n§8Astuce : un cycle raté coûte aussi de l'énergie, améliorez donc d'abord votre carte.§r"
+          ]
+        },
+        {
+          "title": "Dossier de butin",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            "Cliquez sur §5Dossier§r dans la chambre pour voir ce que lâche un mob avant de la lancer.\n\nLe dossier rejoue 200 fois la vraie mort du mob avec vos cartes de butin et de mort par joueur. Il montre le butin et l'XP moyens par mort, et la chance de réussite.",
+            "Le dossier se met à jour tout seul quand vous placez une carte d'âme liée, la changez ou modifiez les cartes de butin ou de mort par joueur. §5Recalculer§r le relance à la main.\n\n§8Astuce : s'il demande de lier une carte, placez d'abord une Carte d'âme faucheuse liée dans la chambre.§r"
+          ]
+        },
+        {
+          "title": "Cartes de la chambre",
+          "icon": "grimsoul:efficiency_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:efficiency_card",
+              "text": "Consomme moins de FE par cycle. Un jeu complet réduit le coût de 75%. Max. 20."
+            },
+            "§lCarte parallèle§r\nChaque carte ajoute 1 mort par cycle, jusqu'à §55 à la fois§r avec 4 cartes. Chaque mort a sa chance et son butin, et le coût suit : 5 morts coûtent 5 fois plus.\n\nElle se fait à la §5Forge des âmes§r avec 8 cartes de vitesse et 1 acier des âmes.",
+            "La chambre accepte aussi les cartes de §5vitesse§r (cycles plus rapides), de §5butin§r (plus d'objets) et de §5mort par joueur§r (butin réservé et XP). Leurs recettes sont dans le chapitre du palier I."
+          ]
+        },
+        {
+          "title": "Caisse de sortie faucheuse",
+          "icon": "grimsoul:output_crate",
+          "pages": [
+            {
+              "recipe": "grimsoul:output_crate",
+              "text": "Récupère tout."
+            },
+            "54 emplacements accessibles aux tuyaux, entonnoirs et AE2 par toutes les faces.\n\nActivez §5Vide§r et ce qui ne rentre pas est supprimé au lieu de bloquer : vos chambres ne s'arrêtent jamais.\n\nCollez-en une à une chambre et elle se remplit toute seule."
+          ]
+        },
+        {
+          "title": "L'installation finale",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/chambers.png",
+              "text": "Une rangée de chambres, chacune avec un mob différent."
+            },
+            "§l1.§r Amenez une carte d'âme au niveau §5Forgée d'âmes§r avec une ferme à Bloc faucheur.\n\n§l2.§r Placez-la dans une §5Chambre de virtualisation§r avec des cartes de vitesse, d'efficacité et de mort par joueur.",
+            "§l3.§r Collez-y une §5Caisse de sortie§r, avec Vide activé.\n\n§l4.§r Alimentez-la avec des §5Générateurs d'énergie faucheurs§r qui brûlent le butin de la chambre, à travers une §5Cellule d'énergie§r.",
+            "Construisez une rangée de chambres, une par mob utile, et toute votre ferme tient dans une pièce.\n\n§8C'est tout. Bonne récolte !§r"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fin de jeu et utilitaires",
+      "icon": "grimsoul:soul_forge",
+      "description": "Les réglages, la Forge des âmes et ce qu'on y forge.",
+      "entries": [
+        {
+          "title": "Carte de réglages",
+          "icon": "grimsoul:settings_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:settings_card",
+              "text": "Clic droit sur une machine pour copier ses réglages (zone, liste blanche, filtres d'objets et de mobs, éjection, redstone, marche). Clic droit sur une machine identique pour les coller. Accroupi, clic droit pour vider la carte. Les objets, les améliorations et l'énergie ne sont jamais copiés."
+            }
+          ]
+        },
+        {
+          "title": "Acier des âmes",
+          "icon": "grimsoul:soul_steel",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_steel",
+              "text": "Le métal de la fin de jeu. Sert à la Forge des âmes."
+            },
+            {
+              "recipe": "grimsoul:forge/soul_steel",
+              "text": "Avec de l'Essence des âmes, on peut le faire à la Forge des âmes, sans étoile du Nether."
+            }
+          ]
+        },
+        {
+          "title": "Forge des âmes",
+          "icon": "grimsoul:soul_forge",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_forge",
+              "text": "La Forge des âmes est un multibloc. Construisez un cube de 3x3x3 :\n\n§l1.§r Faites un cube de 3x3x3, sur trois couches.\n§l2.§r Placez la Forge des âmes en bas au centre.\n§l3.§r Remplissez les 24 autres places de caissons. Laissez vides les deux places juste au-dessus de la forge.\n§l4.§r Alimentez-la avec un générateur ou un câble FE.\n§l5.§r Clic droit pour l'ouvrir.\n\nUne fois le cube complet, les caissons forment une seule machine, avec un son, des particules et un message. Cassez-en un et tout se sépare. Survolez la première ligne de l'écran pour revoir ces étapes."
+            },
+            "§lBâtir la cage§r\n\nLa forge est un cube de 3x3x3. Placez-la en bas au centre et complétez avec 24 caissons. Laissez libres les deux places juste au-dessus.\n\nUne fois complète, elle prend vie. Clic droit sur n'importe quel caisson pour l'ouvrir. Tuyaux et générateurs se branchent sur toutes les faces du cube, et l'énergie passe par tous les caissons.\n\n§8Astuce : accroupissez-vous pour poser un bloc contre un caisson sans l'ouvrir.§r",
+            "Emplacement de travail : l'objet à forger. Emplacement d'acier : de l'acier des âmes, si la recette en demande. Le résultat sort à droite.\n\n§5Carte Forgée d'âmes§r d'un mob qui a un œuf d'apparition : donne cet œuf (10 secondes).\n\n§5Carte Forgée d'âmes§r d'un boss : donne une Carte de noyau de boss (60 secondes).\n\nPresque tout autre objet : il est lié à votre âme et vous le gardez à la mort (5 secondes).\n\nChacun utilise 1 acier des âmes.",
+            "§lRecettes de la forge§r\nCelles-ci ne demandent que de l'énergie :\n\n8 sables : 8 sables des âmes\n4 obsidiennes : 4 obsidiennes pleureuses\n16 éclats d'améthyste : éclat d'écho\n4 fioles d'expérience : 4 souffles de dragon\nCrâne de squelette : crâne de wither squelette\n8 coquilles de nautile : cœur de la mer\n4 blocs d'émeraude : totem d'immortalité",
+            "Celles-ci demandent aussi 1 acier des âmes :\n\n8 pommes dorées : pomme dorée enchantée\n8 cartes de vitesse : carte parallèle\n\nTuyaux et entonnoirs peuvent insérer les objets et l'acier par toutes les faces du cube, et retirer les résultats.\n\n§8Astuce : JEI et EMI listent toutes les recettes. Un modpack peut ajouter les siennes.§r",
+            {
+              "recipe": "grimsoul:soul_forge_casing",
+              "text": "Caisson de forge des âmes. Chaque fabrication en donne 4. Un cube en demande 24 : 6 fabrications suffisent pour une forge."
+            }
+          ]
+        },
+        {
+          "title": "Essence des âmes",
+          "icon": "grimsoul:soul_plating",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/essence.png",
+              "text": "Un Bloc faucheur adossé à la Forge des âmes la remplit tout seul."
+            },
+            "Chaque mob tué par un §5Bloc faucheur§r laisse de l'§5Essence des âmes§r : 2 mB par point de vie maximal, soit 40 mB pour un zombie.\n\nLe Bloc faucheur en stocke 16.000 mB et la pousse dans une Forge des âmes qu'il touche. Tout tuyau à fluides marche aussi.",
+            "La Forge des âmes stocke aussi 16.000 mB : c'est la §5barre cyan§r de son écran. Les tuyaux la remplissent par n'importe quel caisson.\n\nLes recettes les plus fortes et tous les §5rituels de boss§r en consomment.\n\n§8Astuce : les mobs à beaucoup de vie remplissent plus vite le réservoir.§r"
+          ]
+        },
+        {
+          "title": "Rituels de boss",
+          "icon": "grimsoul:wither_sigil",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/ritual.png",
+              "text": "Une Forge des âmes complète peut appeler un boss."
+            },
+            {
+              "recipe": "grimsoul:forge/wither_sigil",
+              "text": "Appelle le Wither des âmes."
+            },
+            {
+              "recipe": "grimsoul:forge/warden_sigil",
+              "text": "Appelle le Warden des âmes."
+            },
+            "Remplissez la forge de 4.000 mB d'Essence des âmes et de 150.000 FE, puis §5clic droit dessus avec un sceau§r.\n\nLe rituel dure 10 secondes et demande de l'espace libre au-dessus du cube. Si un caisson casse, le sceau vous est rendu.\n\nLes boss ne viennent pas en Paisible.",
+            "§lLe combat§r\nCes boss ont beaucoup plus de vie et frappent plus fort. Toutes les 8 secondes, ils lancent une §5pulsation d'âmes§r qui blesse tout le monde à 12 blocs.\n\nLes Blocs faucheurs ne peuvent rien contre eux : il faut se battre.",
+            "§lButin§r\nLe Wither lâche un §5Cœur du Wither§r et 2 étoiles du Nether en plus. Le Warden lâche un §5Cœur du Warden§r et 6 éclats d'écho. Les deux donnent 5 fois l'XP habituelle.\n\n§8Astuce : les cœurs servent à la Faux des âmes.§r"
+          ]
+        },
+        {
+          "title": "Faux des âmes",
+          "icon": "grimsoul:soul_scythe",
+          "pages": [
+            {
+              "recipe": "grimsoul:forge/soul_scythe",
+              "text": "Garde les enchantements de l'épée."
+            },
+            {
+              "recipe": "grimsoul:forge/awakened_soul_scythe",
+              "text": "La forme éveillée."
+            },
+            "Les coups blessent aussi les mobs hostiles autour de la cible. Chaque mort vous soigne et donne §52 données§r au lieu de 1 à une carte d'âme de votre inventaire.\n\nLa faux §5éveillée§r porte plus loin, frappe plus fort et donne §54 données§r. Clic droit : lance une §5Vague d'âmes§r sur tout ce qui est devant vous, toutes les 6 secondes.",
+            "L'équipement des âmes est toujours §5lié à votre âme§r : vous le gardez à la mort. Il ne brûle pas dans la lave et se répare avec de l'acier des âmes."
+          ]
+        },
+        {
+          "title": "Armure en acier des âmes",
+          "icon": "grimsoul:soul_chestplate",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/gear.png",
+              "text": "L'ensemble complet, avec une Faux des âmes éveillée."
+            },
+            {
+              "recipe": "grimsoul:soul_plating",
+              "text": "Une par pièce d'armure."
+            },
+            {
+              "recipe": "grimsoul:forge/soul_chestplate",
+              "text": "Les quatre pièces en netherite marchent de la même façon et gardent leurs enchantements."
+            },
+            "Meilleure que la netherite en tout point.\n\nL'§5ensemble complet§r rend insensible à §5Wither§r et à §5Obscurité§r, juste ce qu'il faut contre les deux boss des rituels."
+          ]
+        },
+        {
+          "title": "Carte de noyau de boss",
+          "icon": "grimsoul:boss_core_card",
+          "pages": [
+            "Se fait à la Forge des âmes avec la carte Forgée d'âmes d'un boss. Placez-la dans l'emplacement de carte de la chambre : virtualiser un boss coûte moitié moins d'énergie. Max. 1."
+          ]
+        }
+      ]
+    }
+  ]
+}

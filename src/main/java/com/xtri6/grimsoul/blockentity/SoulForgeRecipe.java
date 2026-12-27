@@ -18,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 
@@ -26,10 +27,15 @@ import net.minecraft.world.item.crafting.RecipeManager;
  * everything else comes from data pack recipes.
  *
  * @param count  how many of the work item one craft uses
- * @param steel  how much Soul Steel one craft uses
- * @param custom the result of a data pack recipe, empty for the built-in kinds
+ * @param steel    how much of the second slot (Soul Steel or the catalyst) one craft uses
+ * @param catalyst what goes in the second slot instead of Soul Steel, or null
+ * @param essence  how much Soul Essence (mB) one craft uses
+ * @param keep     true: the result keeps the work item's enchantments, name and damage
+ * @param custom   the result of a data pack recipe, empty for the built-in kinds
  */
-public record SoulForgeRecipe(Kind kind, int time, int totalEnergy, int count, int steel, ItemStack custom) {
+public record SoulForgeRecipe(
+   Kind kind, int time, int totalEnergy, int count, int steel, @Nullable Ingredient catalyst, int essence, boolean keep, ItemStack custom
+) {
    public static SoulForgeRecipe egg() {
       return builtIn(Kind.SPAWN_EGG, Config.FORGE_EGG_TIME.get(), Config.FORGE_EGG_ENERGY.get());
    }
@@ -43,11 +49,44 @@ public record SoulForgeRecipe(Kind kind, int time, int totalEnergy, int count, i
    }
 
    private static SoulForgeRecipe builtIn(Kind kind, int time, int energy) {
-      return new SoulForgeRecipe(kind, time, energy, 1, 1, ItemStack.EMPTY);
+      return new SoulForgeRecipe(kind, time, energy, 1, 1, null, 0, false, ItemStack.EMPTY);
    }
 
-   private static SoulForgeRecipe of(ForgeCraftingRecipe recipe) {
-      return new SoulForgeRecipe(Kind.CUSTOM, recipe.time(), recipe.energy(), recipe.count(), recipe.soulSteel(), recipe.result());
+   public static SoulForgeRecipe of(ForgeCraftingRecipe recipe) {
+      return new SoulForgeRecipe(
+         Kind.CUSTOM,
+         recipe.time(),
+         recipe.energy(),
+         recipe.count(),
+         recipe.soulSteel(),
+         recipe.catalyst().orElse(null),
+         recipe.essence(),
+         recipe.keep(),
+         recipe.result()
+      );
+   }
+
+   /** Is this what the recipe wants in the second slot? */
+   public boolean acceptsSecond(ItemStack stack) {
+      return this.catalyst == null ? stack.is(Registration.SOUL_STEEL.get()) : this.catalyst.test(stack);
+   }
+
+   /** What to show in the second slot, one craft's worth. Empty if the recipe doesn't use it. */
+   public List<ItemStack> secondItems() {
+      if (this.steel == 0) {
+         return List.of();
+      } else {
+         return this.catalyst == null
+            ? List.of(new ItemStack(Registration.SOUL_STEEL.get(), this.steel))
+            : Arrays.stream(this.catalyst.getItems()).map(stack -> stack.copyWithCount(this.steel)).toList();
+      }
+   }
+
+   /** Does any recipe use this in the second slot? */
+   public static boolean fitsSecondSlot(ItemStack stack, RecipeManager recipes) {
+      return stack.is(Registration.SOUL_STEEL.get())
+         || recipes.getAllRecipesFor(Registration.FORGE_RECIPE_TYPE.get()).stream()
+            .anyMatch(holder -> holder.value().catalyst().map(catalyst -> catalyst.test(stack)).orElse(false));
    }
 
    /** Every recipe, for JEI and EMI. */
@@ -110,12 +149,12 @@ public record SoulForgeRecipe(Kind kind, int time, int totalEnergy, int count, i
     * check {@link #count()}.
     */
    @Nullable
-   public static SoulForgeRecipe find(ItemStack work, RecipeManager recipes) {
+   public static SoulForgeRecipe find(ItemStack work, ItemStack second, RecipeManager recipes) {
       if (work.isEmpty()) {
          return null;
       }
 
-      SoulForgeRecipe custom = findCustom(work, recipes);
+      SoulForgeRecipe custom = findCustom(work, second, recipes);
       if (custom != null) {
          return custom;
       }
@@ -141,19 +180,29 @@ public record SoulForgeRecipe(Kind kind, int time, int totalEnergy, int count, i
       return !cannotBind && Config.FORGE_SOULBOUND_ENABLED.get() ? soulbound() : null;
    }
 
-   /** The biggest data pack recipe the stack can pay for, or the smallest one it can't. */
+   /**
+    * The biggest data pack recipe the stack can pay for, or the smallest one it can't.
+    * Recipes with their own catalyst only count while it is in the second slot, and then come first.
+    */
    @Nullable
-   private static SoulForgeRecipe findCustom(ItemStack work, RecipeManager recipes) {
+   private static SoulForgeRecipe findCustom(ItemStack work, ItemStack second, RecipeManager recipes) {
       ForgeCraftingRecipe best = null;
 
       for (RecipeHolder<ForgeCraftingRecipe> holder : recipes.getAllRecipesFor(Registration.FORGE_RECIPE_TYPE.get())) {
          ForgeCraftingRecipe recipe = holder.value();
-         if (recipe.ingredient().test(work) && (best == null || betterCount(recipe.count(), best.count(), work.getCount()))) {
+         boolean fits = recipe.ingredient().test(work) && (recipe.catalyst().isEmpty() || recipe.catalyst().get().test(second));
+         if (fits && (best == null || isBetter(recipe, best, work.getCount()))) {
             best = recipe;
          }
       }
 
       return best == null ? null : of(best);
+   }
+
+   private static boolean isBetter(ForgeCraftingRecipe candidate, ForgeCraftingRecipe current, int available) {
+      return candidate.catalyst().isPresent() != current.catalyst().isPresent()
+         ? candidate.catalyst().isPresent()
+         : betterCount(candidate.count(), current.count(), available);
    }
 
    static boolean betterCount(int candidate, int current, int available) {
@@ -171,7 +220,7 @@ public record SoulForgeRecipe(Kind kind, int time, int totalEnergy, int count, i
          case SPAWN_EGG -> new ItemStack(SpawnEggItem.byId(DataCoreItem.getMob(work).orElseThrow()));
          case BOSS_CORE -> bossCoreCard();
          case SOULBOUND -> soulboundCopy(work);
-         case CUSTOM -> this.custom.copy();
+         case CUSTOM -> this.keep ? work.transmuteCopy(this.custom.getItem(), this.custom.getCount()) : this.custom.copy();
       };
    }
 

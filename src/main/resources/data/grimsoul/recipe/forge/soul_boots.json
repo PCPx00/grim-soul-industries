@@ -1,0 +1,19 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:netherite_boots"
+  },
+  "count": 1,
+  "soul_steel": 1,
+  "catalyst": {
+    "item": "grimsoul:soul_plating"
+  },
+  "essence": 1000,
+  "keep_components": true,
+  "result": {
+    "id": "grimsoul:soul_boots",
+    "count": 1
+  },
+  "time": 600,
+  "energy": 100000
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "grimsoul:reaper_block",
+  "display": {
+    "icon": {
+      "id": "grimsoul:soul_tether"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.soul_tether.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.soul_tether.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "have": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:soul_tether"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 25
+  }
+}

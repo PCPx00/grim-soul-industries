@@ -9,10 +9,12 @@ import com.xtri6.grimsoul.block.SoulForgeBlock;
 import com.xtri6.grimsoul.block.SoulForgeCasingBlock;
 import com.xtri6.grimsoul.item.DataCoreItem;
 import com.xtri6.grimsoul.menu.SoulForgeMenu;
+import com.xtri6.grimsoul.ritual.SoulBoss;
 import com.xtri6.grimsoul.stats.PlayerStats;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -20,6 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -31,8 +34,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -49,6 +56,8 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
    public static final int STATUS_NO_RECIPE = 6;
    public static final int STATUS_IDLE = 7;
    public static final int STATUS_NEED_MORE = 8;
+   public static final int STATUS_NO_ESSENCE = 9;
+   public static final int STATUS_RITUAL = 10;
    public static final int DATA_FORMED = 0;
    public static final int DATA_MISSING = 1;
    public static final int DATA_PROGRESS = 2;
@@ -56,7 +65,10 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
    public static final int DATA_STATUS = 4;
    public static final int DATA_ENERGY_LO = 5;
    public static final int DATA_ENERGY_HI = 6;
-   public static final int DATA_COUNT = 7;
+   public static final int DATA_ESSENCE = 7;
+   public static final int DATA_COUNT = 8;
+   public static final int ESSENCE_CAPACITY = 16000;
+   public static final int RITUAL_TICKS = 200;
    public static final int CUBE_SPOTS = 26;
    private static final double MESSAGE_RANGE_SQR = 576.0;
    private final ItemStackHandler items = new ItemStackHandler(3) {
@@ -69,6 +81,15 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
          return slot != 2;
       }
    };
+   private final FluidTank essence = new FluidTank(ESSENCE_CAPACITY, stack -> stack.is(Registration.ESSENCE.get())) {
+      protected void onContentsChanged() {
+         SoulForgeBlockEntity.this.setChanged();
+      }
+   };
+   private final IFluidHandler essenceInput = new EssenceInput();
+   @Nullable
+   private SoulBoss ritual;
+   private int ritualTicks;
    private final SoulForgeBlockEntity.ForgeEnergy energy = new SoulForgeBlockEntity.ForgeEnergy();
    /** How often the cube is re-checked even when nothing nearby reported a change. */
    private static final int SAFETY_CHECK_INTERVAL = 100;
@@ -96,6 +117,7 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
             case 4 -> SoulForgeBlockEntity.this.status;
             case 5 -> SoulForgeBlockEntity.this.energy.getEnergyStored() & 65535;
             case 6 -> SoulForgeBlockEntity.this.energy.getEnergyStored() >>> 16;
+            case DATA_ESSENCE -> SoulForgeBlockEntity.this.essence.getFluidAmount();
             default -> 0;
          };
       }
@@ -104,7 +126,7 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
       }
 
       public int getCount() {
-         return 7;
+         return DATA_COUNT;
       }
    };
 
@@ -117,6 +139,11 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
          be.structureDirty = false;
          be.safetyTimer = 0;
          be.checkStructure(level, pos);
+      }
+
+      if (be.ritual != null && level instanceof ServerLevel server) {
+         be.tickRitual(server, pos);
+         return;
       }
 
       ItemStack work = be.items.getStackInSlot(SLOT_WORK);
@@ -151,7 +178,7 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
          ItemStack beforeResult = this.recipe == null ? ItemStack.EMPTY : this.recipe.custom();
          this.recipeDirty = false;
          this.recipeTimer = 0;
-         this.recipe = SoulForgeRecipe.find(work, level.getRecipeManager());
+         this.recipe = SoulForgeRecipe.find(work, this.items.getStackInSlot(SLOT_STEEL), level.getRecipeManager());
          boolean same = this.recipe != null && this.recipe.kind() == before && ItemStack.matches(this.recipe.custom(), beforeResult);
          if (!same && before != null) {
             this.progress = 0;
@@ -170,13 +197,139 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
          return STATUS_NO_RECIPE;
       } else if (work.getCount() < recipe.count()) {
          return STATUS_NEED_MORE;
-      } else if (this.items.getStackInSlot(SLOT_STEEL).getCount() < recipe.steel()) {
+      } else if (!this.hasSecond(recipe)) {
          return STATUS_NO_STEEL;
+      } else if (this.essence.getFluidAmount() < recipe.essence()) {
+         return STATUS_NO_ESSENCE;
       } else if (!this.outputAccepts(recipe.result(work))) {
          return STATUS_OUTPUT_FULL;
       } else {
          return this.energy.getEnergyStored() < recipe.perTick() ? STATUS_NO_POWER : STATUS_CRAFTING;
       }
+   }
+
+   private boolean hasSecond(SoulForgeRecipe recipe) {
+      ItemStack second = this.items.getStackInSlot(SLOT_STEEL);
+      return recipe.steel() == 0 || second.getCount() >= recipe.steel() && recipe.acceptsSecond(second);
+   }
+
+   public static int ritualEssence() {
+      return Config.RITUAL_ESSENCE.get();
+   }
+
+   public static int ritualEnergy() {
+      return Math.min(Config.RITUAL_ENERGY.get(), Config.FORGE_ENERGY_CAPACITY.get());
+   }
+
+   /** Starts a boss ritual and pays for it. Returns what is wrong, or null if it started. */
+   @Nullable
+   public Component startRitual(SoulBoss boss) {
+      if (!(this.level instanceof ServerLevel server) || !Config.RITUALS_ENABLED.get()) {
+         return Component.translatable("message.grimsoul.ritual.disabled");
+      } else if (!this.formed) {
+         return Component.translatable("message.grimsoul.ritual.not_formed");
+      } else if (this.ritual != null) {
+         return Component.translatable("message.grimsoul.ritual.busy");
+      } else if (server.getDifficulty() == Difficulty.PEACEFUL) {
+         return Component.translatable("message.grimsoul.ritual.peaceful");
+      } else if (this.essence.getFluidAmount() < ritualEssence()) {
+         return Component.translatable("message.grimsoul.ritual.no_essence", ritualEssence(), this.essence.getFluidAmount());
+      } else if (this.energy.getEnergyStored() < ritualEnergy()) {
+         return Component.translatable("message.grimsoul.ritual.no_power", ritualEnergy(), this.energy.getEnergyStored());
+      } else if (this.summonSpot(server, boss) == null) {
+         return Component.translatable("message.grimsoul.ritual.no_room");
+      }
+
+      this.essence.drain(ritualEssence(), IFluidHandler.FluidAction.EXECUTE);
+      this.energy.drain(ritualEnergy());
+      this.ritual = boss;
+      this.ritualTicks = 0;
+      this.progress = 0;
+      this.setChanged();
+      server.playSound(null, this.worldPosition, ModSounds.RITUAL_START.get(), SoundSource.BLOCKS, 2.0F, 1.0F);
+      return null;
+   }
+
+   /** The Wither appears in the air. The Warden needs a floor, so it gets one of the casings around the shaft. */
+   @Nullable
+   private BlockPos summonSpot(ServerLevel level, SoulBoss boss) {
+      if (boss == SoulBoss.WITHER) {
+         BlockPos above = this.worldPosition.above(5);
+         return boss.fits(level, above) ? above : null;
+      }
+
+      for (Direction dir : Direction.Plane.HORIZONTAL) {
+         BlockPos spot = this.worldPosition.above(3).relative(dir);
+         if (boss.fits(level, spot)) {
+            return spot;
+         }
+      }
+
+      return null;
+   }
+
+   private void tickRitual(ServerLevel level, BlockPos pos) {
+      if (!this.formed) {
+         Block.popResource(level, pos.above(), this.ritual.sigil());
+         this.ritual = null;
+         this.setChanged();
+         return;
+      }
+
+      this.status = STATUS_RITUAL;
+      this.progress = ++this.ritualTicks;
+      this.maxProgress = RITUAL_TICKS;
+      MachineBlock.setActive(level, pos, level.getBlockState(pos), true);
+      double done = (double)this.ritualTicks / RITUAL_TICKS;
+      Vec3 center = Vec3.atBottomCenterOf(pos);
+
+      // Two strands of souls climb around the cube while a pillar rises out of the shaft.
+      for (int strand = 0; strand < 2; strand++) {
+         double angle = this.ritualTicks * 0.2 + strand * Math.PI;
+         double radius = 2.4 - done;
+         level.sendParticles(
+            ParticleTypes.SOUL_FIRE_FLAME, center.x + Math.cos(angle) * radius, center.y + done * 5.0, center.z + Math.sin(angle) * radius, 2, 0.05, 0.05, 0.05, 0.005
+         );
+      }
+
+      if (this.ritualTicks % 4 == 0) {
+         level.sendParticles(ParticleTypes.SCULK_SOUL, center.x, center.y + 2.0 + done * 3.0, center.z, 6, 0.25, 0.8, 0.25, 0.03);
+      }
+
+      if (this.ritualTicks % 40 == 0) {
+         level.playSound(null, pos, ModSounds.FORGE_HEARTBEAT.get(), SoundSource.BLOCKS, 2.0F, (float)(0.7 + done * 0.6));
+         this.setChanged();
+      }
+
+      if (this.ritualTicks >= RITUAL_TICKS) {
+         SoulBoss boss = this.ritual;
+         BlockPos spot = this.summonSpot(level, boss);
+         if (spot == null) {
+            // Someone built over the forge during the ritual: wait for the space instead of losing the boss.
+            this.ritualTicks = RITUAL_TICKS - 1;
+            return;
+         }
+
+         this.ritual = null;
+         this.progress = 0;
+         this.maxProgress = 0;
+         this.setChanged();
+         boss.summon(level, spot);
+         level.playSound(null, spot, ModSounds.RITUAL_SUMMON.get(), SoundSource.HOSTILE, 4.0F, 1.0F);
+         level.sendParticles(ParticleTypes.SOUL, spot.getX() + 0.5, spot.getY() + 1.0, spot.getZ() + 0.5, 150, 0.8, 1.2, 0.8, 0.15);
+      }
+   }
+
+   public boolean isRitualRunning() {
+      return this.ritual != null;
+   }
+
+   public FluidTank getEssence() {
+      return this.essence;
+   }
+
+   public IFluidHandler getEssenceInput() {
+      return this.essenceInput;
    }
 
    /** The first player to place or open the forge gets the credit for what it makes. */
@@ -315,6 +468,8 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
          this.items.extractItem(SLOT_STEEL, recipe.steel(), false);
       }
 
+      this.essence.drain(recipe.essence(), IFluidHandler.FluidAction.EXECUTE);
+
       if (this.items.getStackInSlot(SLOT_OUTPUT).isEmpty()) {
          this.items.setStackInSlot(SLOT_OUTPUT, result);
       } else {
@@ -364,6 +519,12 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
       tag.put("Items", this.items.serializeNBT(registries));
       tag.putInt("Energy", this.energy.getEnergyStored());
       tag.putInt("Progress", this.progress);
+      tag.put("Essence", this.essence.writeToNBT(registries, new CompoundTag()));
+      if (this.ritual != null) {
+         tag.putString("Ritual", this.ritual.id());
+         tag.putInt("RitualTicks", this.ritualTicks);
+      }
+
       tag.putBoolean("Formed", this.formed);
       if (this.owner != null) {
          tag.putUUID("Owner", this.owner);
@@ -375,6 +536,9 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
       this.items.deserializeNBT(registries, tag.getCompound("Items"));
       this.energy.setStored(tag.getInt("Energy"));
       this.progress = tag.getInt("Progress");
+      this.essence.readFromNBT(registries, tag.getCompound("Essence"));
+      this.ritual = SoulBoss.byId(tag.getString("Ritual"));
+      this.ritualTicks = tag.getInt("RitualTicks");
       this.formed = tag.getBoolean("Formed");
       this.owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
    }
@@ -415,13 +579,46 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
 
       public boolean isItemValid(int slot, ItemStack stack) {
          if (slot == SLOT_STEEL) {
-            return stack.is(Registration.SOUL_STEEL.get());
+            return SoulForgeBlockEntity.this.level != null && SoulForgeRecipe.fitsSecondSlot(stack, SoulForgeBlockEntity.this.level.getRecipeManager());
          } else if (slot != SLOT_WORK || SoulForgeBlockEntity.this.level == null) {
             return false;
          } else {
-            SoulForgeRecipe found = SoulForgeRecipe.find(stack, SoulForgeBlockEntity.this.level.getRecipeManager());
+            SoulForgeRecipe found = SoulForgeRecipe.find(
+               stack, SoulForgeBlockEntity.this.items.getStackInSlot(SLOT_STEEL), SoulForgeBlockEntity.this.level.getRecipeManager()
+            );
             return found != null && (found.kind() == SoulForgeRecipe.Kind.CUSTOM || stack.getItem() instanceof DataCoreItem);
          }
+      }
+   }
+
+   /** Pipes can fill the forge with essence but not drain it again. */
+   private class EssenceInput implements IFluidHandler {
+      public int getTanks() {
+         return 1;
+      }
+
+      public FluidStack getFluidInTank(int tank) {
+         return SoulForgeBlockEntity.this.essence.getFluidInTank(tank);
+      }
+
+      public int getTankCapacity(int tank) {
+         return ESSENCE_CAPACITY;
+      }
+
+      public boolean isFluidValid(int tank, FluidStack stack) {
+         return SoulForgeBlockEntity.this.essence.isFluidValid(stack);
+      }
+
+      public int fill(FluidStack resource, FluidAction action) {
+         return SoulForgeBlockEntity.this.essence.fill(resource, action);
+      }
+
+      public FluidStack drain(FluidStack resource, FluidAction action) {
+         return FluidStack.EMPTY;
+      }
+
+      public FluidStack drain(int maxDrain, FluidAction action) {
+         return FluidStack.EMPTY;
       }
    }
 

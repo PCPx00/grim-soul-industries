@@ -1,0 +1,50 @@
+{
+  "parent": "grimsoul:soul_forge",
+  "display": {
+    "icon": {
+      "id": "grimsoul:soul_chestplate"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.soul_armor.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.soul_armor.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:soul_helmet"
+            ]
+          },
+          {
+            "items": [
+              "grimsoul:soul_chestplate"
+            ]
+          },
+          {
+            "items": [
+              "grimsoul:soul_leggings"
+            ]
+          },
+          {
+            "items": [
+              "grimsoul:soul_boots"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 500
+  }
+}

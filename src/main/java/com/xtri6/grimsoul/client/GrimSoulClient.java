@@ -117,6 +117,16 @@ public class GrimSoulClient {
             return texture;
          }
       }, new FluidType[]{(FluidType)Registration.XP_FLUID_TYPE.get()});
+      final ResourceLocation essence = ResourceLocation.fromNamespaceAndPath("grimsoul", "block/soul_essence");
+      event.registerFluidType(new IClientFluidTypeExtensions() {
+         public ResourceLocation getStillTexture() {
+            return essence;
+         }
+
+         public ResourceLocation getFlowingTexture() {
+            return essence;
+         }
+      }, Registration.ESSENCE_TYPE.get());
    }
 
    private static void registerRenderers(RegisterRenderers event) {

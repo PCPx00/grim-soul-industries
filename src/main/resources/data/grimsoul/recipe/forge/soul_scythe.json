@@ -1,0 +1,19 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:netherite_sword"
+  },
+  "count": 1,
+  "soul_steel": 1,
+  "catalyst": {
+    "item": "grimsoul:wither_heart"
+  },
+  "essence": 4000,
+  "keep_components": true,
+  "result": {
+    "id": "grimsoul:soul_scythe",
+    "count": 1
+  },
+  "time": 1200,
+  "energy": 200000
+}

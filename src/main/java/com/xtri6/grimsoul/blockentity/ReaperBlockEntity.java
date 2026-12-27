@@ -14,6 +14,8 @@ import com.xtri6.grimsoul.machine.RedstoneMode;
 import com.xtri6.grimsoul.machine.TargetMode;
 import com.xtri6.grimsoul.menu.ReaperMenu;
 import com.xtri6.grimsoul.menu.UpgradeItemHandler;
+import com.xtri6.grimsoul.ritual.SoulBoss;
+import com.xtri6.grimsoul.stats.FarmStats;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -74,11 +76,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -135,6 +141,10 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
    public static final int BTN_MOB_CLEAR = 24;
    /** Buttons from here up add or remove one mob: base + the entity type's registry number. */
    public static final int BTN_MOB_BASE = 1000;
+   /** Sent once a second while the stats screen is open, so it stays fresh. */
+   public static final int BTN_STATS_REFRESH = 25;
+   public static final int BTN_STATS_RESET = 26;
+   public static final int ESSENCE_CAPACITY = 16000;
    public static final int MAX_FILTERED_MOBS = 256;
    public static final int DATA_OFF_X = 0;
    public static final int DATA_OFF_Y = 1;
@@ -188,6 +198,15 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
          ReaperBlockEntity.this.setChanged();
       }
    };
+   private final FarmStats stats = new FarmStats();
+   /** What the server last told this client: see {@link FarmStats#summary}. */
+   private CompoundTag clientStats = new CompoundTag();
+   private final FluidTank essence = new FluidTank(ESSENCE_CAPACITY, stack -> stack.is(Registration.ESSENCE.get())) {
+      protected void onContentsChanged() {
+         ReaperBlockEntity.this.setChanged();
+      }
+   };
+   private final IFluidHandler essenceOutput = new EssenceOutput();
    private final IItemHandler outputHandler = new ReaperBlockEntity.OutputOnlyHandler(this.storage);
    private int offX;
    private int offY;
@@ -280,6 +299,7 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
                }
 
                be.pushXpToTanks(serverLevel);
+               be.pushEssence(serverLevel);
             }
 
             if (++be.attackTimer >= be.getAttackInterval()) {
@@ -334,6 +354,7 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
 
                   if (mob.isDeadOrDying()) {
                      this.creditCore(mob.getType());
+                     this.reap(mob);
                      if (beheading > 0) {
                         this.dropHead(level, mob, beheading);
                      }
@@ -360,6 +381,47 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
             level.playSound(null, this.worldPosition, ModSounds.REAPER_STRIKE.get(), SoundSource.BLOCKS, 0.35F, 0.95F + level.random.nextFloat() * 0.1F);
          }
       }
+   }
+
+   /** Counts a kill and distils the mob's soul into essence. */
+   private void reap(LivingEntity mob) {
+      this.stats.kill(BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()), this.getLevel().getGameTime());
+      int amount = (int)Math.round(mob.getMaxHealth() * Config.REAPER_ESSENCE_PER_HEALTH.get());
+      if (!(mob instanceof Player) && amount > 0) {
+         this.essence.fill(new FluidStack(Registration.ESSENCE.get(), amount), IFluidHandler.FluidAction.EXECUTE);
+      }
+
+      this.setChanged();
+   }
+
+   private void pushEssence(ServerLevel level) {
+      for (Direction dir : Direction.values()) {
+         if (this.essence.isEmpty()) {
+            return;
+         }
+
+         IFluidHandler target = level.getCapability(FluidHandler.BLOCK, this.worldPosition.relative(dir), dir.getOpposite());
+         if (target != null) {
+            int moved = target.fill(this.essence.getFluid().copy(), IFluidHandler.FluidAction.EXECUTE);
+            this.essence.drain(moved, IFluidHandler.FluidAction.EXECUTE);
+         }
+      }
+   }
+
+   public FluidTank getEssence() {
+      return this.essence;
+   }
+
+   public IFluidHandler getEssenceOutput() {
+      return this.essenceOutput;
+   }
+
+   public FarmStats getStats() {
+      return this.stats;
+   }
+
+   public CompoundTag getClientStats() {
+      return this.clientStats;
    }
 
    private boolean isHarvestable(LivingEntity entity) {
@@ -471,6 +533,7 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
       }
 
       ItemStack left = this.insertIntoActiveSlots(stack.copy());
+      this.stats.add(FarmStats.Kind.ITEMS, stack.getCount() - left.getCount(), this.getLevel().getGameTime());
       this.setChanged();
       return this.voidWhenFull && this.hasVoidCard() ? ItemStack.EMPTY : left;
    }
@@ -532,7 +595,7 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
    }
 
    private boolean canAttack(LivingEntity entity) {
-      if (!entity.isAlive() || entity instanceof ArmorStand || entity instanceof FakePlayer || entity.getType().is(Registration.REAPER_IMMUNE)) {
+      if (!entity.isAlive() || entity instanceof ArmorStand || entity instanceof FakePlayer || entity.getType().is(Registration.REAPER_IMMUNE) || SoulBoss.of(entity) != null) {
          return false;
       } else if (!(entity instanceof Player player)) {
          boolean hostile = entity instanceof Enemy;
@@ -607,6 +670,7 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
    }
 
    private void addXp(int amount) {
+      this.stats.add(FarmStats.Kind.XP, amount, this.getLevel().getGameTime());
       this.storedXp = (int)Math.min(2147483647L, (long)this.storedXp + (long)amount);
    }
 
@@ -769,6 +833,16 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
    }
 
    public void handleButton(int id, Player player) {
+      if (id == BTN_STATS_REFRESH || id == BTN_STATS_RESET) {
+         if (id == BTN_STATS_RESET) {
+            this.stats.clear();
+            this.setChanged();
+         }
+
+         this.syncToClient();
+         return;
+      }
+
       boolean manualAreaChange = id >= 0 && id < 12;
       if (manualAreaChange) {
          this.autoArea = false;
@@ -970,6 +1044,8 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
       tag.put("Filter", this.filter.serializeNBT(registries));
       tag.put("DataCore", this.coreSlot.serializeNBT(registries));
       tag.putInt("Xp", this.storedXp);
+      tag.put("Stats", this.stats.save());
+      tag.put("Essence", this.essence.writeToNBT(registries, new CompoundTag()));
       this.writeSettings(tag);
    }
 
@@ -1015,17 +1091,66 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
          this.storedXp = tag.getInt("Xp");
       }
 
+      if (tag.contains("Stats")) {
+         this.stats.load(tag.getCompound("Stats"));
+      }
+
+      if (tag.contains("Essence")) {
+         this.essence.readFromNBT(registries, tag.getCompound("Essence"));
+      }
+
+      if (tag.contains("StatsSummary")) {
+         this.clientStats = tag.getCompound("StatsSummary");
+      }
+
       this.readSettings(tag);
    }
 
    public CompoundTag getUpdateTag(Provider registries) {
       CompoundTag tag = new CompoundTag();
       this.writeSettings(tag);
+      if (this.level != null) {
+         CompoundTag summary = this.stats.summary(this.level.getGameTime());
+         summary.putInt("Essence", this.essence.getFluidAmount());
+         tag.put("StatsSummary", summary);
+      }
+
       return tag;
    }
 
    public Packet<ClientGamePacketListener> getUpdatePacket() {
       return ClientboundBlockEntityDataPacket.create(this);
+   }
+
+   /** Pipes can take essence out but not put any in. */
+   private class EssenceOutput implements IFluidHandler {
+      public int getTanks() {
+         return 1;
+      }
+
+      public FluidStack getFluidInTank(int tank) {
+         return ReaperBlockEntity.this.essence.getFluidInTank(tank);
+      }
+
+      public int getTankCapacity(int tank) {
+         return ESSENCE_CAPACITY;
+      }
+
+      public boolean isFluidValid(int tank, FluidStack stack) {
+         return false;
+      }
+
+      public int fill(FluidStack resource, FluidAction action) {
+         return 0;
+      }
+
+      public FluidStack drain(FluidStack resource, FluidAction action) {
+         return ReaperBlockEntity.this.essence.drain(resource, action);
+      }
+
+      public FluidStack drain(int maxDrain, FluidAction action) {
+         return ReaperBlockEntity.this.essence.drain(maxDrain, action);
+      }
    }
 
    private static record OutputOnlyHandler(IItemHandler inner) implements IItemHandler {

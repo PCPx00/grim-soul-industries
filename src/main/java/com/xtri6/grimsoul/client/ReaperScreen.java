@@ -83,8 +83,14 @@ public class ReaperScreen extends AbstractContainerScreen<ReaperMenu> {
       this.targetButton = this.button(x + 188, y + 230, 160, 21, "target");
       this.addRenderableWidget(
          Button.builder(Component.translatable("gui.grimsoul.mobs.open"), b -> this.minecraft.setScreen(new MobFilterScreen(this)))
-            .bounds(x + 8, y + MOBS_Y + 46, 160, 16)
+            .bounds(x + 8, y + MOBS_Y + 46, 78, 16)
             .tooltip(Tooltip.create(Component.translatable("gui.grimsoul.mobs.open.tooltip")))
+            .build()
+      );
+      this.addRenderableWidget(
+         Button.builder(Component.translatable("gui.grimsoul.stats.open"), b -> this.minecraft.setScreen(new FarmStatsScreen(this)))
+            .bounds(x + 90, y + MOBS_Y + 46, 78, 16)
+            .tooltip(Tooltip.create(Component.translatable("gui.grimsoul.stats.open.tooltip")))
             .build()
       );
       this.updateButtonLabels();

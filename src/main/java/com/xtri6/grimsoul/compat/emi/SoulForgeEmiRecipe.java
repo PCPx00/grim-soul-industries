@@ -1,6 +1,5 @@
 package com.xtri6.grimsoul.compat.emi;
 
-import com.xtri6.grimsoul.Registration;
 import com.xtri6.grimsoul.blockentity.SoulForgeRecipe;
 import com.xtri6.grimsoul.client.GuiStyle;
 import dev.emi.emi.api.recipe.EmiRecipe;
@@ -12,8 +11,6 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 
 public record SoulForgeEmiRecipe(ResourceLocation id, SoulForgeRecipe.Example example) implements EmiRecipe {
    public EmiRecipeCategory getCategory() {
@@ -33,8 +30,9 @@ public record SoulForgeEmiRecipe(ResourceLocation id, SoulForgeRecipe.Example ex
       return EmiIngredient.of(stacks, this.example.recipe().count());
    }
 
-   private EmiStack steel() {
-      return EmiStack.of(new ItemStack((ItemLike)Registration.SOUL_STEEL.get()), this.example.recipe().steel());
+   private EmiIngredient steel() {
+      List<EmiStack> stacks = this.example.recipe().secondItems().stream().map(stack -> EmiStack.of(stack.copyWithCount(1))).toList();
+      return EmiIngredient.of(stacks, this.example.recipe().steel());
    }
 
    public List<EmiStack> getOutputs() {
@@ -60,6 +58,12 @@ public record SoulForgeEmiRecipe(ResourceLocation id, SoulForgeRecipe.Example ex
       widgets.addSlot(EmiStack.of(this.example.output()), 120, 12).recipeContext(this);
       if (recipe.kind() == SoulForgeRecipe.Kind.SOULBOUND) {
          widgets.addText(Component.translatable("jei.grimsoul.forge_any").withStyle(ChatFormatting.GOLD), 26, 4, 16777215, false);
+      }
+
+      if (recipe.essence() > 0) {
+         widgets.addText(
+            Component.translatable("jei.grimsoul.forge_essence", recipe.essence()).withStyle(ChatFormatting.DARK_AQUA), 26, 4, 16777215, false
+         );
       }
 
       widgets.addText(

@@ -1,0 +1,30 @@
+{
+  "parent": "grimsoul:soul_forge",
+  "display": {
+    "icon": {
+      "id": "grimsoul:wither_sigil"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.soul_boss.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.soul_boss.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bosses": {
+      "trigger": "grimsoul:count",
+      "conditions": {
+        "stat": "soul_bosses",
+        "count": 1
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

@@ -1,0 +1,476 @@
+{
+  "title": "Grim-Soul-Kodex",
+  "intro": "Alles über Grim Soul Industries in der Reihenfolge, in der du es brauchst: zuerst die Grundlagen, zuletzt die Virtualisierung.\n\n§8Blättere mit den Pfeilen, dem Mausrad oder den Pfeiltasten.§r",
+  "categories": [
+    {
+      "title": "Erste Schritte",
+      "icon": "grimsoul:guide_book",
+      "description": "Was diese Mod macht, wie die Stufen zusammenhängen und was alle Maschinen gemeinsam haben.\n\nLies dieses Kapitel zuerst.",
+      "entries": [
+        {
+          "title": "Willkommen",
+          "icon": "grimsoul:guide_book",
+          "pages": [
+            "Grim Soul Industries ist eine komplette §5Technik für Mobfarmen§r.\n\nSie beginnt mit einem Laser-Schnitter für den ersten Tag und endet mit Farmen §5ganz ohne Mobs§r: Maschinen, die die echte Beutetabelle eines Mobs auswürfeln, ohne ihn je zu spawnen.\n\nAlles nutzt einen Stil, einen Weg und normale §5Forge Energy (FE)§r, die mit jeder Energie-Mod funktioniert.",
+            "Dieses Buch enthält jeden Block, jeden Gegenstand, jede Karte und jedes Rezept.\n\nDie Rezepte kommen direkt aus deinem Spiel: Ändert ein Modpack eines, zeigt das Buch das neue.\n\n§8Tipp: Buch verloren? Stelle aus einem Buch und einem Knochen ein neues her.§r"
+          ]
+        },
+        {
+          "title": "Der Weg",
+          "icon": "grimsoul:reaper_block",
+          "pages": [
+            "§lStufe I · Ernten§r\nBaue einen §5Schnitterblock§r, der Mobs mit Lasern tötet und Beute und EP sammelt.\n\nFange Mobs in einer §5Laterne des Schnitters§r, schiebe sie mit einem §5Schnitter-Ventilator§r und lagere EP in einem §5Schnitter-EP-Tank§r.",
+            "§lStufe II · Spawnen & Strom§r\nSpawne jeden gefangenen Mob mit dem §5Schnitter-Spawner§r.\n\nVerbrenne seine Beute im §5Schnitter-Generator§r zu FE und speichere sie in einer §5Schnitter-Energiezelle§r.",
+            "§lStufe III · Virtualisierung§r\nVerbessere eine §5Schnitter-Seelenkarte§r und lass die §5Virtualisierungskammer§r Strom direkt in die Beute dieses Mobs verwandeln, ohne Mobs in der Welt und ohne Lag.\n\n§8Jede Stufe schaltet die nächste frei, also folge den Kapiteln der Reihe nach.§r"
+          ]
+        },
+        {
+          "title": "Strom (FE)",
+          "icon": "grimsoul:reaper_generator",
+          "pages": [
+            "Maschinen der Stufen II und III laufen mit §5Forge Energy (FE)§r.\n\nDu kannst sie mit einem §5Schnitter-Generator§r erzeugen (er verbrennt Mobbeute) oder jede andere Mod nutzen: Mekanism, Thermal, Solarzellen, alles, was FE liefert.\n\nLeite Strom mit beliebigen FE-Kabeln oder stelle Maschinen direkt neben einen Generator oder eine Energiezelle.",
+            "Fahre über einen Gegenstand, um zu sehen, ob er Brennstoff ist und wie viel FE er bringt.\n\nDie §5Schnitter-Energiezelle§r speichert 10.000.000 FE.\n\n§8Tipp: Die Zahlen in diesem Buch sind die Standardwerte; ein Modpack kann sie ändern.§r"
+          ]
+        },
+        {
+          "title": "Maschinenbildschirme",
+          "icon": "grimsoul:simulation_chamber",
+          "pages": [
+            "Alle Maschinen haben ein paar gleiche Knöpfe:\n\n§5Strom§r: schaltet die Maschine ein oder aus.\n\n§5RS§r (Redstone): Redstone ignorieren, nur mit Signal oder nur ohne Signal laufen.\n\n§5Seitenpläne§r: Die farbigen Quadrate, angeordnet wie ein aufgeklappter Block, legen fest, was jede Seite tut. Klicke eines an, um es zu ändern.",
+            "Das kleine Feld oben rechts wechselt den Stil zwischen §5Reaper§r (hellgrau und lila), §5Vanilla§r und §5Dunkel§r. Deine Wahl wird gespeichert.\n\nFahre über fast alles, um eine Erklärung zu sehen.\n\n§8Tipp: Leere Kartenplätze zeigen blass die Karte, die hineinpasst.§r",
+            "§lRaten§r\n\nFahre über eine Rate, um die Zahlen zu sehen. Der Schnitterblock zeigt Angriffe pro Minute, der Spawner Mobs pro Minute und die Kammer FE pro Durchlauf und Kills pro Minute.\n\nDie Bildschirme sind leicht durchsichtig, damit du die Bereichsumrisse dahinter siehst."
+          ]
+        },
+        {
+          "title": "Upgradekarten",
+          "icon": "grimsoul:speed_card",
+          "pages": [
+            "Maschinen werden mit §5Upgradekarten§r besser.\n\nJede Maschine hat einen Platz pro Kartenart, und jede Art hat ein §5Limit pro Maschine§r (steht im Tooltip). In einen Schnitterblock passen zum Beispiel bis zu 30 Tempokarten, aber nur 1 Spielerkill-Karte.\n\nIm Inventar stapeln sich Karten bis 64.",
+            "Der farbige Streifen unten zeigt, wo die Karte hingehört:\n\n§5Grau§r: gemeinsam (Eisen)\n§5Lila§r: Schnitterblock (Amethyst)\n§5Gold§r: Schnitter-Spawner (Gold)\n§5Cyan§r: Virtualisierungskammer (Prismarin)\n\nDas Material in Klammern steckt im Rezept, über und unter der Mitte. Jedes Kapitel zeigt die Karten seiner Maschinen."
+          ]
+        },
+        {
+          "title": "Fortschritte",
+          "icon": "grimsoul:guide_book",
+          "pages": [
+            "Grim Soul Industries hat einen eigenen Reiter bei den Fortschritten, mit 33 Fortschritten. Sie folgen den Maschinen vom Handbuch bis zur Seelenschmiede, ihren Ritualen und der Seelenausrüstung.\n\nEs gibt auch frühe: für deinen ersten Kill (§5Erstes Blut§r), deine erste Upgradekarte und ein §5Volles Blatt§r mit allen Karten.",
+            "§lZähler§r\n\nDeine Kills und die Grim-Soul-Blöcke, die du setzt, werden gezählt. §5Hundert Jagden§r (100 Kills) ist ein normaler Fortschritt. §5Tausend Jagden§r (1.000 Kills) zählt nur deine eigenen, nicht die von Schnitterblöcken oder Kammern. §5Maschinenbauer§r braucht 25 gesetzte Grim-Soul-Blöcke.\n\nKammern und Schmieden zählen für den, der sie gesetzt hat, solange er online ist.",
+            "§lHerausforderungen§r\n\nSie erscheinen im Chat und geben viel EP:\n\n§5Tausend Jagden§r, §5Maschinenbauer§r, §5Witherschreck§r, §5Ernte des Wärters§r, §5Erbe des Drachen§r, §5Legendärer Maschinist§r, §5Endlose Ernte§r, §5Meister der Seelenschmiede§r, §5Zehn Herzen§r, §5Erbe des Schnitters§r und §5In Seelen gekleidet§r."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stufe I · Ernten",
+      "icon": "grimsoul:reaper_block",
+      "description": "Deine erste Farm. Ein Schnitterblock schießt Laser auf jeden Mob in seinem Arbeitsbereich und sammelt ein, was er fallen lässt.\n\nMit einem Ventilator schiebst du Mobs hinein, mit einer Laterne trägst du sie, und ein Tank lagert die Erfahrung.",
+      "entries": [
+        {
+          "title": "Schnitterblock",
+          "icon": "grimsoul:reaper_block",
+          "pages": [
+            {
+              "recipe": "grimsoul:reaper_block",
+              "text": "Das Herz jeder Farm."
+            },
+            "Setze ihn, öffne ihn und schalte ihn §5ein§r. Er startet §5aus§r und greift nur §5feindliche Mobs§r an, damit er dich nie überrascht.\n\nEr schießt einen lila Laser auf jeden Mob in seinem §5Arbeitsbereich§r und zieht Beute und EP in sich hinein.\n\nEr greift etwa alle 1,5 Sekunden an, mit Tempokarten bis zu alle 0,6 Sekunden.",
+            "§lArbeitsbereich§r\nMit §5Auto§r liegt der Bereich direkt vor dem Block (3x3x3) und wächst mit Reichweitenkarten auf bis zu 20 Blöcke pro Seite.\n\nSchalte §5Bereich§r ein, um den Umriss zu sehen. Mit Versatz und Größe stellst du ihn von Hand ein (das schaltet Auto aus).",
+            "§lZiele§r\nWähle zwischen §5feindlich§r, §5friedlich§r, §5Spieler§r und §5alles§r. Benannte Mobs und gezähmte Tiere werden normalerweise verschont. Mehr Kontrolle gibt der Mob-Filter.\n\n§lLager§r\n9 Plätze, plus 9 pro Lagerkarte (bis 54). §5Auswurf§r schiebt Gegenstände in Truhen oder Rohre daneben.",
+            "§lMob-Filter§r\nKlicke unter dem Inventar auf §5Mobs wählen§r und suche sie in der Liste aus. Der Knopf oben wechselt zwischen §5nur§r die gewählten Mobs angreifen und alle §5außer§r ihnen angreifen.\n\nEin Mob muss durch den Filter und zum Ziel-Knopf passen. Ohne gewählte Mobs tut der Filter nichts.\n\n§8Tipp: Eine Einstellungskarte kopiert den Filter auf andere Schnitterblöcke.§r",
+            "§lFilter§r\nLege Gegenstände in die Filterplätze, um sie zu §5erlauben§r oder zu §5sperren§r. Mit einer Leerenkarte werden gefilterte Gegenstände gelöscht statt behalten.\n\n§lMagnet§r\nSchalte ihn aus, damit die Beute liegen bleibt, während der Block weiter tötet.",
+            "§lEP§r\nKlicke auf den Knopf §5EP§r, um sie zu nehmen, oder stelle einen EP-Tank neben den Block.\n\n§8Tipp: Lege eine Schnitter-Seelenkarte in ihren Platz, und jeder Kill dieses Mobs verbessert sie. Siehe Stufe III.§r",
+            "§lStatistik§r\nKlicke unter dem Inventar auf §5Statistik§r, um zu sehen, was dieser Schnitterblock gesammelt hat: Tötungen, Items und EP, pro Stunde und gesamt, und seine 5 häufigsten Mobs.\n\nDie Stundenwerte umfassen die letzten 60 Minuten. §5Zurücksetzen§r beginnt von vorn."
+          ]
+        },
+        {
+          "title": "Laterne des Schnitters",
+          "icon": "grimsoul:reapers_lantern",
+          "pages": [
+            {
+              "recipe": "grimsoul:reapers_lantern",
+              "text": "Trägt die Seele eines Mobs."
+            },
+            "§5Rechtsklicke einen Mob§r, um ihn in die Laterne zu sperren.\n\n§5Rechtsklicke einen Block§r, um ihn freizulassen.\n\nEine gefüllte Laterne sagt auch dem §5Schnitter-Spawner§r, welchen Mob er spawnen soll.\n\nBosse (wie Enderdrache und Wither) lassen sich nicht fangen."
+          ]
+        },
+        {
+          "title": "Schnitter-Ventilator",
+          "icon": "grimsoul:mob_fan",
+          "pages": [
+            {
+              "recipe": "grimsoul:mob_fan",
+              "text": "Schiebt Mobs dorthin, wo du sie willst."
+            },
+            "Der Ventilator schiebt alle Mobs vor sich, normal 4 Blöcke weit und 2 mehr pro Reichweitenkarte.\n\nSchiebe damit Mobs in den Bereich eines Schnitterblocks, über eine Kante oder durch einen Gang.\n\nSchalte §5Bereich§r ein, um genau zu sehen, was er schiebt."
+          ]
+        },
+        {
+          "title": "Schnitter-EP-Tank",
+          "icon": "grimsoul:xp_tank",
+          "pages": [
+            {
+              "recipe": "grimsoul:xp_tank",
+              "text": "Lagert deine Erfahrung."
+            },
+            "Speichert Erfahrung als §5Flüssige Erfahrung§r (20 mB = 1 EP), bis zu 1.000.000 EP.\n\nEr zieht EP-Kugeln im Umkreis von 3 Blöcken an, plus 2 pro Reichweitenkarte.",
+            "Neben einem Schnitterblock füllt er sich von selbst.\n\nNimm EP in seinem Bildschirm heraus oder leite die Flüssigkeit zu anderen Mods. Flüssigkeitsrohre und AE2 funktionieren."
+          ]
+        },
+        {
+          "title": "Gemeinsame Karten",
+          "icon": "grimsoul:speed_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:speed_card",
+              "text": "Schnitterblock: greift schneller an. Spawner und Kammer: arbeiten schneller. Max. 30."
+            },
+            {
+              "recipe": "grimsoul:range_card",
+              "text": "Größerer Arbeitsbereich (Schnitterblock), Schubbereich (Ventilator), Magnetbereich (EP-Tank) und Spawnbereich (Spawner). Max. 10."
+            }
+          ]
+        },
+        {
+          "title": "Karten des Schnitterblocks",
+          "icon": "grimsoul:damage_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:damage_card",
+              "text": "+2 Schaden pro Treffer für jede Karte. Max. 35."
+            },
+            {
+              "recipe": "grimsoul:storage_card",
+              "text": "+9 Lagerplätze pro Karte, bis 54. Max. 5."
+            },
+            {
+              "recipe": "grimsoul:void_card",
+              "text": "Lässt den Filter unerwünschte Gegenstände löschen statt behalten. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:fire_aspect_card",
+              "text": "Zündet Mobs an, 4 Sekunden pro Karte. Brennende Mobs lassen gebratenes Essen fallen. Max. 10."
+            },
+            {
+              "recipe": "grimsoul:beheading_card",
+              "text": "Jede Karte gibt eine Chance auf den Kopf eines getöteten Zombies, Skeletts, Creepers oder Piglins. Max. 10."
+            },
+            {
+              "recipe": "grimsoul:harvest_card",
+              "text": "Sammelt Wolle von Schafen, Milch von Kühen und Eier von Hühnern, ohne sie zu verletzen. Nur erwachsene Tiere; Kühe und Hühner ruhen 2 Minuten zwischen den Ernten. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:player_kill_card",
+              "text": "Kills zählen als Spielerkills: Mobs geben EP und Beute, die nur Spieler bekommen, etwa Witherskelettschädel. Wirkt auch in der Virtualisierungskammer. Mit §5Apotheosis§r können feindliche Mobs auch Affix-Ausrüstung fallen lassen. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:looting_card",
+              "text": "Plünderung I bis X, eine Stufe pro Karte. Braucht eine Spielerkill-Karte. Max. 10."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stufe II · Spawnen & Strom",
+      "icon": "grimsoul:essence_spawner",
+      "description": "Warte nicht länger, bis Mobs hereinlaufen. Der Schnitter-Spawner erzeugt jeden gefangenen Mob, und der Schnitter-Generator verbrennt seine Beute zu Strom.\n\nDiese Stufe braucht FE.",
+      "entries": [
+        {
+          "title": "Schnitter-Spawner",
+          "icon": "grimsoul:essence_spawner",
+          "pages": [
+            {
+              "recipe": "grimsoul:essence_spawner",
+              "text": "Spawnt jeden Mob, den du gefangen hast."
+            },
+            "Lege eine §5gefüllte Laterne des Schnitters§r in seinen Platz und gib ihm Strom.\n\nEr lädt FE, während die Zeit läuft, und spawnt dann. Mit wenig Strom geht es auch, er wartet nur.\n\nNormal spawnt er 1 Mob alle 15 Sekunden, braucht einen Spieler im Umkreis von 16 Blöcken und pausiert bei 30 seiner Mobs.",
+            "§lSpawnbereich§r\nMit den Reglern für den §5Spawnbereich§r legst du genau fest, wo Mobs erscheinen.\n\n§5Versatz§r verschiebt den Bereich, §5Größe§r bestimmt Breite, Höhe und Tiefe. Mit Größe §51§r spawnen Mobs auf genau einem Block oder in einer einzigen Reihe.",
+            "Schalte §5Bereich§r ein, um den goldenen Umriss zu sehen. Mit Reichweitenkarten wird er größer und reicht weiter, bis zu 20 Blöcke.\n\nMobs erscheinen nur auf festem Boden, nie über Luft, Wasser oder Lava.\n\nEin Spawn kostet 2.000 FE, plus 400 FE pro Mob.\n\n§8Tipp: Richte den Bereich auf einen Schnitterblock, und die Farm läuft endlos.§r"
+          ]
+        },
+        {
+          "title": "Spawnerkarten",
+          "icon": "grimsoul:count_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:count_card",
+              "text": "+1 Mob pro Spawn, bis zu 20 auf einmal. Jeder weitere Mob kostet mehr FE. Max. 19."
+            },
+            {
+              "recipe": "grimsoul:no_player_needed_card",
+              "text": "Läuft ohne Spieler in der Nähe. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:ignore_light_card",
+              "text": "Spawnt bei jeder Helligkeit. Mobs brauchen trotzdem einen Block zum Stehen. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:ignore_spawn_conditions_card",
+              "text": "Überspringt jede Spawnregel (Blockart, Licht, Biom, Höhe). Braucht nur Platz. Max. 1."
+            },
+            {
+              "recipe": "grimsoul:no_ai_card",
+              "text": "Gespawnte Mobs haben keine KI. Sie stehen still und greifen nie an, du kannst also sicher durch die Farm gehen. Max. 1."
+            }
+          ]
+        },
+        {
+          "title": "Schnitter-Generator",
+          "icon": "grimsoul:reaper_generator",
+          "pages": [
+            {
+              "recipe": "grimsoul:reaper_generator",
+              "text": "Macht aus Mobbeute Strom."
+            },
+            "Lege §5Mobbeute§r in die Brennstoffplätze: von verrottetem Fleisch, Knochen und Fäden bis zu Lohenruten, Witherskelettschädeln und Nethersternen.\n\nEr speichert 1.000.000 FE und gibt pro Energieseite bis zu 10.000 FE/t ab. Ist er voll, pausiert er, ohne Brennstoff zu verschwenden.",
+            "§lDurchleiten§r\nMit §5Durchl.§r gehen Gegenstände, die kein Brennstoff sind, in die Ausgabe und weiter. So kann die Beute einer ganzen Farm hindurchfließen.\n\n§lSeiten§r\nDie zwei Seitenpläne legen fest, wo Gegenstände hinein- und herausgehen und wo FE herauskommt.",
+            "§lLadeplatz§r\nLege einen Gegenstand mit FE-Speicher (Werkzeuge, Batterien, Jetpacks, Rüstung) in den Platz §5Laden§r. Er lädt aus dem Generator.\n\n§8Tipp: Brennstoffe stehen in Datenpaketen, Modpacks können also eigene hinzufügen.§r"
+          ]
+        },
+        {
+          "title": "Schnitter-Energiezelle",
+          "icon": "grimsoul:energy_cell",
+          "pages": [
+            {
+              "recipe": "grimsoul:energy_cell",
+              "text": "Speichert 10.000.000 FE."
+            },
+            "Stelle jede Seite auf §5Ein§r (blau), §5Aus§r (orange) oder §5Nichts§r (grau). Durch jede Seite gehen bis zu 50.000 FE/t.\n\nSie §5behält ihre Ladung§r beim Abbauen und ist damit eine §5tragbare Batterie§r: Jeder Ladeplatz, aus dieser oder einer anderen Mod, kann sie füllen.",
+            "§lLadeplatz§r\nWie der Generator hat die Zelle einen Platz §5Laden§r, der jeden FE-Gegenstand auffüllt.\n\nDie Anzeige an den Seiten zeigt den Füllstand, und auch ein Komparator liest ihn aus."
+          ]
+        },
+        {
+          "title": "Seelenfessel",
+          "icon": "grimsoul:soul_tether",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_tether",
+              "text": "Verbindet Maschinen mit einem Schnitterblock."
+            },
+            {
+              "image": "grimsoul:textures/guide/linked.png",
+              "text": "Spawner und Ventilatoren teilen sich den Bereich eines Schnitterblocks."
+            },
+            "§5Rechtsklicke einen Schnitterblock§r und dann einen §5Schnitter-Spawner§r oder §5Schnitter-Ventilator§r. Er arbeitet nun im Bereich des Schnitterblocks und folgt, wenn dieser sich bewegt oder wächst.\n\nDu kannst beliebig viele Maschinen verbinden.",
+            "§5Schleichen und Rechtsklick§r auf eine Maschine löst die Verbindung.\n\nMaschinen dürfen höchstens 32 Blöcke vom Schnitterblock entfernt sein. Ist er weg, nutzen sie wieder ihren eigenen Bereich.\n\n§8Tipp: Ein verbundener Ventilator bläst weiter in seine Blickrichtung.§r"
+          ]
+        },
+        {
+          "title": "Eine Mobfarm bauen",
+          "icon": "grimsoul:no_ai_card",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/farm.png",
+              "text": "Links Spawner, rechts Ventilatoren, hinten ein Schnitterblock."
+            },
+            "Eine einfache, sichere Farm:\n\n§l1.§r Setze einen §5Schnitter-Spawner§r mit gefüllter Laterne.\n\n§l2.§r Füge eine §5Keine-KI§r-Karte hinzu, damit die Mobs stillstehen.",
+            "§l3.§r Verbinde den Spawner mit einer §5Seelenfessel§r mit einem §5Schnitterblock§r: Die Mobs erscheinen direkt in seinem Bereich.\n\n§l4.§r Schalte zum Prüfen Bereich ein. Du kannst den Spawnbereich auch von Hand einstellen.",
+            "§l5.§r Stelle einen §5Schnitter-Generator§r mit Durchleiten neben den Spawner und schicke die Beute des Schnitterblocks hinein. Die Farm versorgt sich selbst.",
+            "§l6.§r Gib dem Spawner Tempo- und Anzahlkarten und dem Schnitterblock Schadenskarten, sobald du sie dir leisten kannst.\n\n§8Tipp: Ein EP-Tank neben dem Schnitterblock sammelt alle EP.§r"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stufe III · Virtualisierung",
+      "icon": "grimsoul:simulation_chamber",
+      "description": "Das Endgame. Verbessere eine Schnitter-Seelenkarte an einem Mob und lass die Kammer Strom direkt in seine Beute verwandeln.\n\nKeine Mobs in der Welt, kein Lag, und Beute aus anderen Mods ist dabei.",
+      "entries": [
+        {
+          "title": "Schnitter-Seelenkarte",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            {
+              "recipe": "grimsoul:data_core",
+              "text": "Speichert die Seelendaten eines Mobs."
+            },
+            "§5Rechtsklicke einen Mob§r mit einer leeren Karte, um sie an diese Mobart zu binden.\n\nJeder Kill dieses Mobs gibt §5Daten§r, egal ob durch dich oder einen §5Schnitterblock§r mit der Karte. Jeder erfolgreiche virtuelle Durchlauf gibt 2.\n\n§5Enderdrache§r und §5Wither§r lassen sich binden (klicke irgendwo auf den Drachen). Andere Bosse normalerweise nicht.",
+            "§lSeelenstufen§r\nMehr Daten bedeuten eine höhere Stufe und mehr Erfolg in der Kammer:\n\n§7Hohl§r · 0 Daten · 10%\n§aFlüsternd§r · 25 · 40%\n§9Rastlos§r · 150 · 65%\n§5Geistgebunden§r · 600 · 85%\n§6Seelengeschmiedet§r · 2.500 · 100%",
+            "§lStufenboni§r\nHöhere Stufen geben in der Kammer auch bessere Beute, zusätzlich zu den Karten:\n\n§9Rastlos§r · Plünderung +1\n§5Geistgebunden§r · Plünderung +2, 10% doppelte Beute\n§6Seelengeschmiedet§r · Plünderung +3, 25% doppelte Beute\n\nFahre über eine Seelenkarte, um ihre Boni zu sehen. Das Beutedossier rechnet sie ein."
+          ]
+        },
+        {
+          "title": "Virtualisierungskammer",
+          "icon": "grimsoul:simulation_chamber",
+          "pages": [
+            {
+              "recipe": "grimsoul:simulation_chamber",
+              "text": "Farmen ohne Mobs."
+            },
+            "Lege eine gebundene §5Schnitter-Seelenkarte§r in die Kammer und gib ihr Strom. Jeder Durchlauf würfelt die §5echte Beute§r des Mobs aus, auch die aus anderen Mods, §5ohne ihn zu spawnen§r.\n\nEin Durchlauf dauert normal 6 Sekunden, mit allen Tempokarten 0,3 Sekunden.",
+            "§lStrom§r\nEin Durchlauf kostet 10.000 FE für einen Mob mit 20 Leben. Stärkere kosten mehr. Effizienzkarten senken die Kosten um bis zu 75%.\n\n§lAusgabe§r\nBeute landet in 18 Ausgabeplätzen und geht in jedes Lager daneben: Ausgabekiste, Truhe, Rohr oder AE2. Passt etwas nicht, behält die Kammer es und wartet.",
+            "Mit einer §5Spielerkill§r-Karte gibt es Beute, die nur Spieler bekommen, etwa Witherskelettschädel und Lohenruten (und EP). §5Plünderung§r erhöht die Mengen.\n\n§8Tipp: Auch ein Fehlschlag kostet Strom, verbessere also zuerst deine Karte.§r"
+          ]
+        },
+        {
+          "title": "Beutedossier",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            "Klicke in der Kammer auf §5Dossier§r, um zu sehen, was ein Mob fallen lässt, bevor du loslegst.\n\nDas Dossier spielt den echten Tod des Mobs 200-mal mit deinen Plünderungs- und Spielerkill-Karten durch. Es zeigt Beute und EP pro Kill im Schnitt und die Erfolgschance.",
+            "Das Dossier aktualisiert sich selbst, wenn du eine gebundene Seelenkarte einlegst, sie wechselst oder die Plünderungs- oder Spielerkill-Karten änderst. §5Neu berechnen§r wiederholt es von Hand.\n\n§8Tipp: Bittet es dich, eine Karte zu binden, lege zuerst eine gebundene Schnitter-Seelenkarte ein.§r"
+          ]
+        },
+        {
+          "title": "Kammerkarten",
+          "icon": "grimsoul:efficiency_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:efficiency_card",
+              "text": "Verbraucht weniger FE pro Durchlauf. Ein voller Satz senkt die Kosten um 75%. Max. 20."
+            },
+            "§lParallelkarte§r\nJede Karte gibt 1 Kill mehr pro Durchlauf, mit 4 Karten bis zu §55 auf einmal§r. Jeder Kill hat eigene Chance und Beute, und die Kosten steigen mit: 5 Kills kosten 5-mal so viel.\n\nSie entsteht in der §5Seelenschmiede§r aus 8 Tempokarten und 1 Seelenstahl.",
+            "In die Kammer passen auch §5Tempo§r (schneller), §5Plünderung§r (mehr Beute) und §5Spielerkill§r (Spielerbeute und EP). Ihre Rezepte stehen im Kapitel zu Stufe I."
+          ]
+        },
+        {
+          "title": "Schnitter-Ausgabekiste",
+          "icon": "grimsoul:output_crate",
+          "pages": [
+            {
+              "recipe": "grimsoul:output_crate",
+              "text": "Fängt alles auf."
+            },
+            "54 Plätze, auf die Rohre, Trichter und AE2 von jeder Seite zugreifen.\n\nMit §5Leere§r wird gelöscht, was nicht hineinpasst, statt sich zu stauen. So bleiben deine Kammern nie stehen.\n\nStelle eine direkt neben eine Kammer, und sie füllt sich von selbst."
+          ]
+        },
+        {
+          "title": "Der Endgame-Aufbau",
+          "icon": "grimsoul:data_core",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/chambers.png",
+              "text": "Eine Reihe Kammern, jede mit einem anderen Mob."
+            },
+            "§l1.§r Bringe eine Seelenkarte mit einer Schnitterblock-Farm auf §5Seelengeschmiedet§r.\n\n§l2.§r Lege sie mit Tempo-, Effizienz- und Spielerkill-Karten in eine §5Virtualisierungskammer§r.",
+            "§l3.§r Stelle eine §5Ausgabekiste§r daneben, mit Leere an.\n\n§l4.§r Versorge sie mit §5Schnitter-Generatoren§r, die die eigene Beute der Kammer verbrennen, über eine §5Energiezelle§r.",
+            "Baue eine Reihe Kammern, eine für jeden Mob, den du brauchst, und deine ganze Mobfarm passt in einen Raum.\n\n§8Das war alles. Frohes Ernten!§r"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Endgame & Werkzeuge",
+      "icon": "grimsoul:soul_forge",
+      "description": "Einstellungen, die Seelenschmiede und was man dort schmiedet.",
+      "entries": [
+        {
+          "title": "Einstellungskarte",
+          "icon": "grimsoul:settings_card",
+          "pages": [
+            {
+              "recipe": "grimsoul:settings_card",
+              "text": "Rechtsklicke eine Maschine, um ihre Einstellungen zu kopieren (Bereich, Whitelist, Gegenstands- und Mob-Filter, Auswurf, Redstone, an/aus). Rechtsklicke eine gleiche Maschine, um sie einzufügen. Schleichen und Rechtsklick leert die Karte. Gegenstände, Upgrades und Strom werden nie kopiert."
+            }
+          ]
+        },
+        {
+          "title": "Seelenstahl",
+          "icon": "grimsoul:soul_steel",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_steel",
+              "text": "Das Metall des Endgames. Für die Seelenschmiede."
+            },
+            {
+              "recipe": "grimsoul:forge/soul_steel",
+              "text": "Mit Seelenessenz kannst du ihn in der Seelenschmiede herstellen, ganz ohne Netherstern."
+            }
+          ]
+        },
+        {
+          "title": "Seelenschmiede",
+          "icon": "grimsoul:soul_forge",
+          "pages": [
+            {
+              "recipe": "grimsoul:soul_forge",
+              "text": "Die Seelenschmiede ist ein Multiblock. Baue einen Würfel aus 3x3x3:\n\n§l1.§r Baue einen 3x3x3-Würfel, drei Lagen hoch.\n§l2.§r Setze die Seelenschmiede unten in die Mitte.\n§l3.§r Fülle die anderen 24 Plätze mit Gehäusen. Lass die zwei Plätze direkt über der Schmiede frei.\n§l4.§r Versorge sie mit einem Generator oder FE-Kabel.\n§l5.§r Rechtsklicke sie zum Öffnen.\n\nIst der Würfel fertig, verbinden sich die Gehäuse zu einer Maschine, mit Ton, Partikeln und einer Nachricht. Brichst du eines ab, zerfällt sie wieder. Fahre über die oberste Zeile des Bildschirms, um diese Schritte zu sehen."
+            },
+            "§lDen Käfig bauen§r\n\nDie Schmiede ist ein 3x3x3-Würfel. Setze sie unten in die Mitte und fülle den Rest mit 24 Gehäusen. Lass die zwei Plätze direkt darüber frei.\n\nIst er fertig, erwacht er. Rechtsklicke ein beliebiges Gehäuse zum Öffnen. Rohre und Generatoren passen an jede Fläche des Würfels, und Strom fließt durch alle Gehäuse.\n\n§8Tipp: Schleiche, um Blöcke an ein Gehäuse zu setzen, statt es zu öffnen.§r",
+            "Arbeitsplatz: der Gegenstand zum Schmieden. Stahlplatz: Seelenstahl, falls das Rezept ihn braucht. Das Ergebnis erscheint rechts.\n\n§5Seelengeschmiedete Karte§r eines Mobs mit Spawn-Ei: ergibt dieses Ei (10 Sekunden).\n\n§5Seelengeschmiedete Karte§r eines Bosses: ergibt eine Bosskern-Karte (60 Sekunden).\n\nFast jeder andere Gegenstand: wird seelengebunden und bleibt nach dem Tod bei dir (5 Sekunden).\n\nJedes davon braucht 1 Seelenstahl.",
+            "§lSchmiederezepte§r\nDiese brauchen nur Strom:\n\n8 Sand: 8 Seelensand\n4 Obsidian: 4 Weinender Obsidian\n16 Amethystscherben: Echoscherbe\n4 Erfahrungsfläschchen: 4 Drachenatem\nSkelettschädel: Witherskelettschädel\n8 Nautilusschalen: Herz des Meeres\n4 Smaragdblöcke: Totem der Unsterblichkeit",
+            "Diese brauchen auch 1 Seelenstahl:\n\n8 goldene Äpfel: Verzauberter goldener Apfel\n8 Tempokarten: Parallelkarte\n\nRohre und Trichter können Zutaten und Seelenstahl von jeder Seite des Würfels einlegen und Ergebnisse herausholen.\n\n§8Tipp: JEI und EMI zeigen alle Rezepte. Modpacks können eigene hinzufügen.§r",
+            {
+              "recipe": "grimsoul:soul_forge_casing",
+              "text": "Seelenschmiedengehäuse. Jede Herstellung ergibt 4. Ein Würfel braucht 24, 6 Herstellungen reichen also für eine Schmiede."
+            }
+          ]
+        },
+        {
+          "title": "Seelenessenz",
+          "icon": "grimsoul:soul_plating",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/essence.png",
+              "text": "Ein Schnitterblock mit dem Rücken an der Seelenschmiede füllt sie von selbst."
+            },
+            "Jeder Mob, den ein §5Schnitterblock§r tötet, hinterlässt §5Seelenessenz§r: 2 mB pro Punkt maximaler Leben, ein Zombie gibt also 40 mB.\n\nDer Schnitterblock fasst 16.000 mB und gibt sie an eine Seelenschmiede ab, die er berührt. Jedes Flüssigkeitsrohr geht auch.",
+            "Die Seelenschmiede fasst ebenfalls 16.000 mB: der §5türkise Balken§r in ihrem Bildschirm. Rohre füllen sie durch jedes Gehäuse.\n\nDie stärksten Rezepte und alle §5Bossrituale§r verbrauchen sie.\n\n§8Tipp: Mobs mit viel Leben füllen den Tank am schnellsten.§r"
+          ]
+        },
+        {
+          "title": "Bossrituale",
+          "icon": "grimsoul:wither_sigil",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/ritual.png",
+              "text": "Eine fertige Seelenschmiede kann einen Boss rufen."
+            },
+            {
+              "recipe": "grimsoul:forge/wither_sigil",
+              "text": "Ruft den Seelenwither."
+            },
+            {
+              "recipe": "grimsoul:forge/warden_sigil",
+              "text": "Ruft den Seelenwärter."
+            },
+            "Fülle die Schmiede mit 4.000 mB Seelenessenz und 150.000 FE und §5rechtsklicke sie mit einem Siegel§r.\n\nDas Ritual dauert 10 Sekunden und braucht freien Raum über dem Würfel. Bricht ein Gehäuse, bekommst du das Siegel zurück.\n\nIm friedlichen Modus kommen keine Bosse.",
+            "§lDer Kampf§r\nDiese Bosse haben viel mehr Leben und schlagen härter zu. Alle 8 Sekunden senden sie einen §5Seelenpuls§r, der alle im Umkreis von 12 Blöcken verletzt.\n\nSchnitterblöcke können ihnen nichts tun, du musst also kämpfen.",
+            "§lBeute§r\nDer Wither gibt ein §5Witherherz§r und 2 zusätzliche Nethersterne. Der Wärter gibt ein §5Wärterherz§r und 6 Echoscherben. Beide geben 5-mal so viel EP wie sonst.\n\n§8Tipp: Die Herzen sind für die Seelensense.§r"
+          ]
+        },
+        {
+          "title": "Seelensense",
+          "icon": "grimsoul:soul_scythe",
+          "pages": [
+            {
+              "recipe": "grimsoul:forge/soul_scythe",
+              "text": "Behält die Verzauberungen des Schwerts."
+            },
+            {
+              "recipe": "grimsoul:forge/awakened_soul_scythe",
+              "text": "Die erwachte Form."
+            },
+            "Treffer verletzen auch feindliche Mobs rund um das Ziel. Jeder Kill heilt dich und gibt einer Seelenkarte in deinem Inventar §52 Daten§r statt 1.\n\nDie §5erwachte§r Sense reicht weiter, trifft härter und gibt §54 Daten§r. Mit Rechtsklick wirfst du alle 6 Sekunden eine §5Seelenwelle§r auf alles vor dir.",
+            "Seelenausrüstung ist immer §5seelengebunden§r: Du behältst sie nach dem Tod. Sie verbrennt nicht in Lava, und Seelenstahl repariert sie."
+          ]
+        },
+        {
+          "title": "Rüstung aus Seelenstahl",
+          "icon": "grimsoul:soul_chestplate",
+          "pages": [
+            {
+              "image": "grimsoul:textures/guide/gear.png",
+              "text": "Das volle Set mit einer erwachten Seelensense."
+            },
+            {
+              "recipe": "grimsoul:soul_plating",
+              "text": "Eine für jedes Rüstungsteil."
+            },
+            {
+              "recipe": "grimsoul:forge/soul_chestplate",
+              "text": "Alle vier Netheritteile funktionieren gleich und behalten ihre Verzauberungen."
+            },
+            "In allem besser als Netherit.\n\nDas §5volle Set§r macht dich immun gegen §5Ausdörrung§r und §5Dunkelheit§r, genau richtig gegen die zwei Ritualbosse."
+          ]
+        },
+        {
+          "title": "Bosskern-Karte",
+          "icon": "grimsoul:boss_core_card",
+          "pages": [
+            "Entsteht in der Seelenschmiede aus der seelengeschmiedeten Karte eines Bosses. Lege sie in den Kartenplatz der Kammer: Einen Boss zu virtualisieren kostet halb so viel Strom. Max. 1."
+          ]
+        }
+      ]
+    }
+  ]
+}
