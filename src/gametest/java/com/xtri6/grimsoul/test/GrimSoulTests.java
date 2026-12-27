@@ -23,6 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -167,6 +168,30 @@ public class GrimSoulTests {
          .thenExecute(() -> reaper.handleButton(ReaperBlockEntity.BTN_MOB_MODE, player))
          .thenWaitUntil(() -> helper.assertEntityNotPresent(EntityType.WITCH))
          .thenSucceed();
+   }
+
+   @GameTest(template = "empty", timeoutTicks = 400, batch = "direct_loot")
+   public static void reaperTakesLootWithoutDroppingIt(GameTestHelper helper) {
+      floor(helper);
+      ReaperBlockEntity reaper = placeReaper(helper, new BlockPos(4, 1, 1));
+      Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+      reaper.getUpgrades().setStackInSlot(reaper.getUpgrades().slotFor(UpgradeType.PLAYER_KILL), new ItemStack(Registration.CARDS.get(UpgradeType.PLAYER_KILL).get()));
+      reaper.handleButton(ReaperBlockEntity.BTN_POWER, player);
+      LivingEntity cow = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(4, 1, 3));
+      cow.setHealth(1.0F);
+      reaper.handleButton(ReaperBlockEntity.BTN_TARGET, player);
+      reaper.handleButton(ReaperBlockEntity.BTN_TARGET, player);
+      reaper.handleButton(ReaperBlockEntity.BTN_TARGET, player);
+      helper.onEachTick(() -> helper.assertTrue(helper.getEntities(EntityType.ITEM).isEmpty(), "loot must never touch the ground"));
+      helper.succeedWhen(() -> {
+         int iron = 0;
+         for (int i = 0; i < reaper.getStorage().getSlots(); i++) {
+            if (reaper.getStorage().getStackInSlot(i).is(Items.IRON_INGOT)) {
+               iron += reaper.getStorage().getStackInSlot(i).getCount();
+            }
+         }
+         helper.assertTrue(iron >= 3, "the golem's iron should be in the Reaper, found " + iron);
+      });
    }
 
    @GameTest(template = "empty")

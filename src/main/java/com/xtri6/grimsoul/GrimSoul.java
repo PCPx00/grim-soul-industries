@@ -3,6 +3,7 @@ package com.xtri6.grimsoul;
 import com.mojang.logging.LogUtils;
 import com.xtri6.grimsoul.block.SoulForgeCasingBlock;
 import com.xtri6.grimsoul.blockentity.SimDrops;
+import com.xtri6.grimsoul.blockentity.ReaperBlockEntity;
 import com.xtri6.grimsoul.blockentity.SoulForgeBlockEntity;
 import com.xtri6.grimsoul.generator.GeneratorFuel;
 import com.xtri6.grimsoul.item.DataCoreItem;
@@ -36,6 +37,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -79,6 +81,9 @@ public class GrimSoul {
       NeoForge.EVENT_BUS.addListener(this::onSoulboundDrops);
       NeoForge.EVENT_BUS.addListener(this::onSoulboundRespawn);
       NeoForge.EVENT_BUS.addListener(this::onItemTooltip);
+      // Last in line, so loot that other mods add or remove is already settled.
+      NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ReaperBlockEntity::onDrops);
+      NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ReaperBlockEntity::onExperience);
       NoAiMobs.register();
       SimDrops.register();
       container.registerConfig(Type.COMMON, Config.SPEC);

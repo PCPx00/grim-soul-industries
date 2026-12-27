@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.1 — Lighter farms
+
+- **Reaper Block, less lag:** loot, heads, harvested items and XP from its own kills go straight inside. They no longer land on the ground first. Filters and void rules work the same.
+- **Soul Steel:** one Netherite Ingot and one Nether Star now make 2, so a full Soul Forge costs about half as much.
+- **Stress test:** `./gradlew runGameTestServer` also prints what each machine costs the server.
+
 ## 2.2.0 — Mob filter, forge recipes and parallel runs
 
 **New**

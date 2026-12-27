@@ -76,6 +76,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -113,6 +115,9 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
    private static final int HARVEST_COOLDOWN = 2400;
    private static final double BEHEADING_CHANCE_PER_CARD = 0.04;
    private final Map<UUID, Long> harvestReady = new HashMap<>();
+   /** The Reaper whose attack is running right now, so its kills' loot can go straight in. Server thread only. */
+   @Nullable
+   private static ReaperBlockEntity attacking;
    public static final int BTN_OFFSET_BASE = 0;
    public static final int BTN_SIZE_BASE = 6;
    public static final int BTN_WHITELIST = 12;
@@ -319,7 +324,14 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
                   }
 
                   mob.invulnerableTime = 0;
-                  mob.hurt(mob instanceof Player ? playerSource : mobSource, baseDamage);
+                  attacking = this;
+
+                  try {
+                     mob.hurt(mob instanceof Player ? playerSource : mobSource, baseDamage);
+                  } finally {
+                     attacking = null;
+                  }
+
                   if (mob.isDeadOrDying()) {
                      this.creditCore(mob.getType());
                      if (beheading > 0) {
@@ -332,7 +344,7 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
                            Player killer = (Player)gear;
                            ItemStack gearx = ApothCompat.rollPlayerKillGear(level, mob, this.worldPosition, killer);
                            if (!gearx.isEmpty()) {
-                              mob.spawnAtLocation(gearx);
+                              this.takeOrDrop(mob, gearx);
                            }
                         }
                      }
@@ -375,7 +387,7 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
          this.harvestReady.put(animal.getUUID(), now + 2400L);
       }
 
-      animal.spawnAtLocation(drop);
+      this.takeOrDrop(animal, drop);
       if (this.harvestReady.size() > 512) {
          this.harvestReady.values().removeIf(t -> t <= now);
       }
@@ -419,8 +431,48 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
       }
 
       if (level.random.nextDouble() < Math.min(1.0, (double)cards * 0.04)) {
-         mob.spawnAtLocation(new ItemStack(head));
+         this.takeOrDrop(mob, new ItemStack(head));
       }
+   }
+
+   /** Takes the loot of a mob this Reaper just killed before it ever becomes items on the ground. */
+   public static void onDrops(LivingDropsEvent event) {
+      ReaperBlockEntity reaper = attacking;
+      if (reaper != null && reaper.magnet && !(event.getEntity() instanceof Player)) {
+         event.getDrops().removeIf(drop -> {
+            ItemStack left = reaper.take(drop.getItem());
+            drop.setItem(left);
+            return left.isEmpty();
+         });
+      }
+   }
+
+   /** Same as {@link #onDrops}, for the XP. */
+   public static void onExperience(LivingExperienceDropEvent event) {
+      ReaperBlockEntity reaper = attacking;
+      if (reaper != null && reaper.magnet && !(event.getEntity() instanceof Player) && event.getDroppedExperience() > 0) {
+         reaper.addXp(event.getDroppedExperience());
+         event.setDroppedExperience(0);
+         reaper.setChanged();
+      }
+   }
+
+   private void takeOrDrop(LivingEntity from, ItemStack stack) {
+      ItemStack left = this.magnet ? this.take(stack) : stack;
+      if (!left.isEmpty()) {
+         from.spawnAtLocation(left);
+      }
+   }
+
+   /** Stores or voids a stack by the block's filter and void rules. Returns what has to stay outside. */
+   private ItemStack take(ItemStack stack) {
+      if (!this.passesFilter(stack)) {
+         return this.canVoid() ? ItemStack.EMPTY : stack;
+      }
+
+      ItemStack left = this.insertIntoActiveSlots(stack.copy());
+      this.setChanged();
+      return this.voidWhenFull && this.hasVoidCard() ? ItemStack.EMPTY : left;
    }
 
    private void creditCore(EntityType<?> type) {
@@ -530,33 +582,19 @@ public class ReaperBlockEntity extends BlockEntity implements MenuProvider {
 
    private void collect(ServerLevel level) {
       AABB area = this.getCollectionArea();
-      boolean changed = false;
 
       for (ItemEntity itemEntity : level.getEntitiesOfClass(ItemEntity.class, area, e -> e.isAlive() && !e.getItem().isEmpty())) {
-         ItemStack stack = itemEntity.getItem();
-         if (!this.passesFilter(stack)) {
-            if (this.canVoid()) {
-               itemEntity.discard();
-            }
-         } else {
-            ItemStack remainder = this.insertIntoActiveSlots(stack.copy());
-            if (!remainder.isEmpty() && (!this.voidWhenFull || !this.hasVoidCard())) {
-               itemEntity.setItem(remainder);
-            } else {
-               itemEntity.discard();
-            }
-
-            changed = true;
+         ItemStack left = this.take(itemEntity.getItem());
+         if (left.isEmpty()) {
+            itemEntity.discard();
+         } else if (left.getCount() != itemEntity.getItem().getCount()) {
+            itemEntity.setItem(left);
          }
       }
 
       for (ExperienceOrb orb : level.getEntitiesOfClass(ExperienceOrb.class, area, Entity::isAlive)) {
          this.addXp(orbTotal(orb));
          orb.discard();
-         changed = true;
-      }
-
-      if (changed) {
          this.setChanged();
       }
    }
