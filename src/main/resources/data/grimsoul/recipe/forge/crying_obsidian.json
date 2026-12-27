@@ -1,0 +1,14 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:obsidian"
+  },
+  "count": 4,
+  "soul_steel": 0,
+  "result": {
+    "id": "minecraft:crying_obsidian",
+    "count": 4
+  },
+  "time": 200,
+  "energy": 40000
+}

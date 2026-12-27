@@ -1,0 +1,34 @@
+{
+  "parent": "grimsoul:first_card",
+  "display": {
+    "icon": {
+      "id": "grimsoul:reaper_block"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.reaper_block.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.reaper_block.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "reaper": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:reaper_block"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 40
+  }
+}

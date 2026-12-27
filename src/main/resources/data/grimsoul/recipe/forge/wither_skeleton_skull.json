@@ -1,0 +1,14 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:skeleton_skull"
+  },
+  "count": 1,
+  "soul_steel": 0,
+  "result": {
+    "id": "minecraft:wither_skeleton_skull",
+    "count": 1
+  },
+  "time": 600,
+  "energy": 200000
+}

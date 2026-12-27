@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PFP",
+    "XYX",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "F": {
+      "item": "minecraft:gold_ingot"
+    },
+    "X": {
+      "item": "minecraft:cobweb"
+    },
+    "Y": {
+      "item": "minecraft:lead"
+    }
+  },
+  "result": {
+    "id": "grimsoul:no_ai_card",
+    "count": 1
+  }
+}

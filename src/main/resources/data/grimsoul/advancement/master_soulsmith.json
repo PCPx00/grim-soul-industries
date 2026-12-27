@@ -1,0 +1,30 @@
+{
+  "parent": "grimsoul:soulsmith",
+  "display": {
+    "icon": {
+      "id": "minecraft:anvil"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.master_soulsmith.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.master_soulsmith.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "forge_crafts": {
+      "trigger": "grimsoul:count",
+      "conditions": {
+        "stat": "forge_crafts",
+        "count": 50
+      }
+    }
+  },
+  "rewards": {
+    "experience": 800
+  }
+}

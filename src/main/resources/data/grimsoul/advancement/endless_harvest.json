@@ -1,0 +1,30 @@
+{
+  "parent": "grimsoul:assembly_line",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_hoe"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.endless_harvest.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.endless_harvest.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chamber_runs": {
+      "trigger": "grimsoul:count",
+      "conditions": {
+        "stat": "chamber_runs",
+        "count": 25000
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1500
+  }
+}

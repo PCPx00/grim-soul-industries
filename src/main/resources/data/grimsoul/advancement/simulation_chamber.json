@@ -1,0 +1,34 @@
+{
+  "parent": "grimsoul:reaper_block",
+  "display": {
+    "icon": {
+      "id": "grimsoul:simulation_chamber"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.simulation_chamber.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.simulation_chamber.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "chamber": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:simulation_chamber"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 40
+  }
+}

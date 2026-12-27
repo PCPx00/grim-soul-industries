@@ -1,0 +1,239 @@
+{
+  "parent": "grimsoul:first_card",
+  "display": {
+    "icon": {
+      "id": "grimsoul:boss_core_card"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.full_deck.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.full_deck.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "speed_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:speed_card"
+            ]
+          }
+        ]
+      }
+    },
+    "range_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:range_card"
+            ]
+          }
+        ]
+      }
+    },
+    "damage_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:damage_card"
+            ]
+          }
+        ]
+      }
+    },
+    "looting_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:looting_card"
+            ]
+          }
+        ]
+      }
+    },
+    "player_kill_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:player_kill_card"
+            ]
+          }
+        ]
+      }
+    },
+    "storage_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:storage_card"
+            ]
+          }
+        ]
+      }
+    },
+    "void_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:void_card"
+            ]
+          }
+        ]
+      }
+    },
+    "fire_aspect_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:fire_aspect_card"
+            ]
+          }
+        ]
+      }
+    },
+    "beheading_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:beheading_card"
+            ]
+          }
+        ]
+      }
+    },
+    "harvest_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:harvest_card"
+            ]
+          }
+        ]
+      }
+    },
+    "count_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:count_card"
+            ]
+          }
+        ]
+      }
+    },
+    "no_player_needed_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:no_player_needed_card"
+            ]
+          }
+        ]
+      }
+    },
+    "ignore_light_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:ignore_light_card"
+            ]
+          }
+        ]
+      }
+    },
+    "ignore_spawn_conditions_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:ignore_spawn_conditions_card"
+            ]
+          }
+        ]
+      }
+    },
+    "no_ai_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:no_ai_card"
+            ]
+          }
+        ]
+      }
+    },
+    "efficiency_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:efficiency_card"
+            ]
+          }
+        ]
+      }
+    },
+    "boss_core_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:boss_core_card"
+            ]
+          }
+        ]
+      }
+    },
+    "parallel_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:parallel_card"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

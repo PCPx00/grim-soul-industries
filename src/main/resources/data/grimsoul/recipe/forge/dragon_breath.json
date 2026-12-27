@@ -1,0 +1,14 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:experience_bottle"
+  },
+  "count": 4,
+  "soul_steel": 0,
+  "result": {
+    "id": "minecraft:dragon_breath",
+    "count": 4
+  },
+  "time": 200,
+  "energy": 60000
+}

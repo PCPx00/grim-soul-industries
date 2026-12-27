@@ -1,0 +1,68 @@
+{
+  "reaper_strike": {
+    "subtitle": "subtitles.grimsoul.reaper_strike",
+    "sounds": [
+      "grimsoul:reaper_strike"
+    ]
+  },
+  "chamber_run": {
+    "subtitle": "subtitles.grimsoul.chamber_run",
+    "sounds": [
+      "grimsoul:chamber_run"
+    ]
+  },
+  "spawner_summon": {
+    "subtitle": "subtitles.grimsoul.spawner_summon",
+    "sounds": [
+      "grimsoul:spawner_summon"
+    ]
+  },
+  "forge_assemble": {
+    "subtitle": "subtitles.grimsoul.forge_assemble",
+    "sounds": [
+      "grimsoul:forge_assemble"
+    ]
+  },
+  "forge_collapse": {
+    "subtitle": "subtitles.grimsoul.forge_collapse",
+    "sounds": [
+      "grimsoul:forge_collapse"
+    ]
+  },
+  "forge_heartbeat": {
+    "subtitle": "subtitles.grimsoul.forge_heartbeat",
+    "sounds": [
+      "grimsoul:forge_heartbeat"
+    ]
+  },
+  "forge_complete": {
+    "subtitle": "subtitles.grimsoul.forge_complete",
+    "sounds": [
+      "grimsoul:forge_complete"
+    ]
+  },
+  "soul_bind": {
+    "subtitle": "subtitles.grimsoul.soul_bind",
+    "sounds": [
+      "grimsoul:soul_bind"
+    ]
+  },
+  "lantern_capture": {
+    "subtitle": "subtitles.grimsoul.lantern_capture",
+    "sounds": [
+      "grimsoul:lantern_capture"
+    ]
+  },
+  "lantern_release": {
+    "subtitle": "subtitles.grimsoul.lantern_release",
+    "sounds": [
+      "grimsoul:lantern_release"
+    ]
+  },
+  "tank_drain": {
+    "subtitle": "subtitles.grimsoul.tank_drain",
+    "sounds": [
+      "grimsoul:tank_drain"
+    ]
+  }
+}

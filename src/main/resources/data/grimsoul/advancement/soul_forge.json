@@ -1,0 +1,34 @@
+{
+  "parent": "grimsoul:forge_casing",
+  "display": {
+    "icon": {
+      "id": "grimsoul:soul_forge"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.soul_forge.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.soul_forge.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "forge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:soul_forge"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 40
+  }
+}

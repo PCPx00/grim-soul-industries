@@ -1,0 +1,34 @@
+{
+  "parent": "grimsoul:reaper_block",
+  "display": {
+    "icon": {
+      "id": "grimsoul:essence_spawner"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.essence_spawner.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.essence_spawner.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "spawner": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:essence_spawner"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 40
+  }
+}

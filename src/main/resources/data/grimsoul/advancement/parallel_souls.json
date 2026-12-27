@@ -1,0 +1,35 @@
+{
+  "parent": "grimsoul:first_run",
+  "display": {
+    "icon": {
+      "id": "grimsoul:parallel_card"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.parallel_souls.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.parallel_souls.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:parallel_card"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 200
+  }
+}

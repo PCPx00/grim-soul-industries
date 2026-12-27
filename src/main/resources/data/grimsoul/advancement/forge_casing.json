@@ -1,0 +1,34 @@
+{
+  "parent": "grimsoul:soul_steel",
+  "display": {
+    "icon": {
+      "id": "grimsoul:soul_forge_casing"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.forge_casing.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.forge_casing.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "casing": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:soul_forge_casing"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 20
+  }
+}

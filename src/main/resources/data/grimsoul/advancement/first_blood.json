@@ -1,0 +1,26 @@
+{
+  "parent": "grimsoul:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.first_blood.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.first_blood.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "rewards": {
+    "experience": 10
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "grimsoul:guide_book"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.root.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.root.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "grimsoul:textures/gui/advancements/backgrounds/grimsoul.png"
+  },
+  "criteria": {
+    "guide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:guide_book"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 10
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "grimsoul:soul_steel",
+  "display": {
+    "icon": {
+      "id": "grimsoul:data_core"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.data_core.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.data_core.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:data_core"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 20
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "parent": "grimsoul:data_core",
+  "display": {
+    "icon": {
+      "id": "grimsoul:speed_card"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.first_card.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.first_card.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "grimsoul:speed_card",
+              "grimsoul:range_card",
+              "grimsoul:damage_card",
+              "grimsoul:looting_card",
+              "grimsoul:player_kill_card",
+              "grimsoul:storage_card",
+              "grimsoul:void_card",
+              "grimsoul:fire_aspect_card",
+              "grimsoul:beheading_card",
+              "grimsoul:harvest_card",
+              "grimsoul:count_card",
+              "grimsoul:no_player_needed_card",
+              "grimsoul:ignore_light_card",
+              "grimsoul:ignore_spawn_conditions_card",
+              "grimsoul:no_ai_card",
+              "grimsoul:efficiency_card",
+              "grimsoul:boss_core_card"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 25
+  }
+}

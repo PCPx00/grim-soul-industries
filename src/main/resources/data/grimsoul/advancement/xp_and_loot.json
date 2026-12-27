@@ -1,0 +1,56 @@
+{
+  "parent": "grimsoul:reaper_block",
+  "display": {
+    "icon": {
+      "id": "grimsoul:xp_tank"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.xp_and_loot.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.xp_and_loot.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "tank": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:xp_tank"
+          }
+        ]
+      }
+    },
+    "fan": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:mob_fan"
+          }
+        ]
+      }
+    },
+    "crate": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:output_crate"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

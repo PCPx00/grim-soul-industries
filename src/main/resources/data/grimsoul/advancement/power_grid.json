@@ -1,0 +1,45 @@
+{
+  "parent": "grimsoul:soul_forge",
+  "display": {
+    "icon": {
+      "id": "grimsoul:reaper_generator"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.power_grid.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.power_grid.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "generator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:reaper_generator"
+          }
+        ]
+      }
+    },
+    "cell": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:energy_cell"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

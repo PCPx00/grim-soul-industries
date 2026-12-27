@@ -1,0 +1,14 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "tag": "minecraft:sand"
+  },
+  "count": 8,
+  "soul_steel": 0,
+  "result": {
+    "id": "minecraft:soul_sand",
+    "count": 8
+  },
+  "time": 100,
+  "energy": 8000
+}

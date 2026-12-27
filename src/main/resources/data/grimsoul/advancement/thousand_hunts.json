@@ -1,0 +1,30 @@
+{
+  "parent": "grimsoul:hundred_hunts",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.thousand_hunts.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.thousand_hunts.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kills": {
+      "trigger": "grimsoul:count",
+      "conditions": {
+        "stat": "kills",
+        "count": 1000
+      }
+    }
+  },
+  "rewards": {
+    "experience": 800
+  }
+}

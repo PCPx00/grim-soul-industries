@@ -1,0 +1,14 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:golden_apple"
+  },
+  "count": 8,
+  "soul_steel": 1,
+  "result": {
+    "id": "minecraft:enchanted_golden_apple",
+    "count": 1
+  },
+  "time": 1200,
+  "energy": 400000
+}

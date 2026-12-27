@@ -1,0 +1,30 @@
+{
+  "parent": "grimsoul:first_run",
+  "display": {
+    "icon": {
+      "id": "grimsoul:output_crate"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.assembly_line.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.assembly_line.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "chamber_runs": {
+      "trigger": "grimsoul:count",
+      "conditions": {
+        "stat": "chamber_runs",
+        "count": 1000
+      }
+    }
+  },
+  "rewards": {
+    "experience": 300
+  }
+}

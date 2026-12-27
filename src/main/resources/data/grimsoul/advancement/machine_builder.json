@@ -1,0 +1,30 @@
+{
+  "parent": "grimsoul:reaper_block",
+  "display": {
+    "icon": {
+      "id": "grimsoul:reaper_block"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.machine_builder.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.machine_builder.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "placed": {
+      "trigger": "grimsoul:count",
+      "conditions": {
+        "stat": "machines_placed",
+        "count": 25
+      }
+    }
+  },
+  "rewards": {
+    "experience": 120
+  }
+}

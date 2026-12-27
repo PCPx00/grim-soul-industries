@@ -1,0 +1,122 @@
+{
+  "parent": "grimsoul:xp_and_loot",
+  "display": {
+    "icon": {
+      "id": "grimsoul:soul_forge"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.legendary_machinist.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.legendary_machinist.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "reaper": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:reaper_block"
+          }
+        ]
+      }
+    },
+    "spawner": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:essence_spawner"
+          }
+        ]
+      }
+    },
+    "chamber": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:simulation_chamber"
+          }
+        ]
+      }
+    },
+    "generator": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:reaper_generator"
+          }
+        ]
+      }
+    },
+    "cell": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:energy_cell"
+          }
+        ]
+      }
+    },
+    "fan": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:mob_fan"
+          }
+        ]
+      }
+    },
+    "tank": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:xp_tank"
+          }
+        ]
+      }
+    },
+    "crate": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:output_crate"
+          }
+        ]
+      }
+    },
+    "forge": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "grimsoul:soul_forge"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 1000
+  }
+}

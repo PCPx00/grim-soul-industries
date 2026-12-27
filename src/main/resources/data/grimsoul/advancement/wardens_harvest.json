@@ -1,0 +1,31 @@
+{
+  "parent": "grimsoul:essence_spawner",
+  "display": {
+    "icon": {
+      "id": "minecraft:sculk_catalyst"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.wardens_harvest.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.wardens_harvest.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "warden": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:warden"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 300
+  }
+}

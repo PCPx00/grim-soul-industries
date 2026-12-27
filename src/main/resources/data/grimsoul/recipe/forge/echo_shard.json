@@ -1,0 +1,14 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:amethyst_shard"
+  },
+  "count": 16,
+  "soul_steel": 0,
+  "result": {
+    "id": "minecraft:echo_shard",
+    "count": 1
+  },
+  "time": 400,
+  "energy": 120000
+}

@@ -1,0 +1,14 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:nautilus_shell"
+  },
+  "count": 8,
+  "soul_steel": 0,
+  "result": {
+    "id": "minecraft:heart_of_the_sea",
+    "count": 1
+  },
+  "time": 400,
+  "energy": 150000
+}

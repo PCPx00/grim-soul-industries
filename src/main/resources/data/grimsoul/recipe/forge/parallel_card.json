@@ -1,0 +1,14 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "grimsoul:speed_card"
+  },
+  "count": 8,
+  "soul_steel": 1,
+  "result": {
+    "id": "grimsoul:parallel_card",
+    "count": 1
+  },
+  "time": 600,
+  "energy": 250000
+}

@@ -1,0 +1,14 @@
+{
+  "type": "grimsoul:soul_forge",
+  "ingredient": {
+    "item": "minecraft:emerald_block"
+  },
+  "count": 4,
+  "soul_steel": 0,
+  "result": {
+    "id": "minecraft:totem_of_undying",
+    "count": 1
+  },
+  "time": 600,
+  "energy": 200000
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "grimsoul:simulation_chamber",
+  "display": {
+    "icon": {
+      "id": "grimsoul:data_core"
+    },
+    "title": {
+      "translate": "grimsoul.advancement.first_run.title"
+    },
+    "description": {
+      "translate": "grimsoul.advancement.first_run.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "chamber_runs": {
+      "trigger": "grimsoul:count",
+      "conditions": {
+        "stat": "chamber_runs",
+        "count": 1
+      }
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}
