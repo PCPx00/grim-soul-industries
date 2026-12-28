@@ -1,4 +1,7 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "grimsoul:soul_wither",
+    "grimsoul:soul_warden"
+  ]
 }

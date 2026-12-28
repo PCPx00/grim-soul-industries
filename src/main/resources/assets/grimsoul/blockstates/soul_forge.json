@@ -4,49 +4,49 @@
       "model": "grimsoul:block/soul_forge_off"
     },
     "active=false,facing=north,formed=true": {
-      "model": "grimsoul:block/soul_forge_awake"
+      "model": "grimsoul:block/soul_forge_formed"
     },
     "active=true,facing=north,formed=false": {
       "model": "grimsoul:block/soul_forge_off"
     },
     "active=true,facing=north,formed=true": {
-      "model": "grimsoul:block/soul_forge"
+      "model": "grimsoul:block/soul_forge_formed"
     },
     "active=false,facing=east,formed=false": {
       "model": "grimsoul:block/soul_forge_off"
     },
     "active=false,facing=east,formed=true": {
-      "model": "grimsoul:block/soul_forge_awake"
+      "model": "grimsoul:block/soul_forge_formed"
     },
     "active=true,facing=east,formed=false": {
       "model": "grimsoul:block/soul_forge_off"
     },
     "active=true,facing=east,formed=true": {
-      "model": "grimsoul:block/soul_forge"
+      "model": "grimsoul:block/soul_forge_formed"
     },
     "active=false,facing=south,formed=false": {
       "model": "grimsoul:block/soul_forge_off"
     },
     "active=false,facing=south,formed=true": {
-      "model": "grimsoul:block/soul_forge_awake"
+      "model": "grimsoul:block/soul_forge_formed"
     },
     "active=true,facing=south,formed=false": {
       "model": "grimsoul:block/soul_forge_off"
     },
     "active=true,facing=south,formed=true": {
-      "model": "grimsoul:block/soul_forge"
+      "model": "grimsoul:block/soul_forge_formed"
     },
     "active=false,facing=west,formed=false": {
       "model": "grimsoul:block/soul_forge_off"
     },
     "active=false,facing=west,formed=true": {
-      "model": "grimsoul:block/soul_forge_awake"
+      "model": "grimsoul:block/soul_forge_formed"
     },
     "active=true,facing=west,formed=false": {
       "model": "grimsoul:block/soul_forge_off"
     },
     "active=true,facing=west,formed=true": {
-      "model": "grimsoul:block/soul_forge"
+      "model": "grimsoul:block/soul_forge_formed"
     }
   }
 }

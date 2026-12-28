@@ -53,7 +53,9 @@ Grim Soul Industries takes everything great about mob-farming mods and puts it i
 | **Reaper Soul Card** | Bind it to a mob and level it up: Hollow → Whispering → Restless → Wraithbound → Soulforged. Higher tiers succeed more often and drop more. |
 | **Reaper Virtualization Chamber** | Runs the mob's real death drops (including modded drops) with no entity in the world. Player Kill card for player-only loot like wither skeleton skulls. |
 | **Reaper Output Crate** | 54 slots of storage with void overflow so your chambers never stall. |
-| **Soul Forge** | A 3x3x3 multiblock for the endgame: spawn eggs, Boss Core and Parallel cards, soulbound items you keep when you die, rare materials, and your own [data pack recipes](docs/SOUL_FORGE_RECIPES.md). |
+| **Soul Forge** | A 3x3x3 multiblock that builds itself into one big animated machine. For the endgame: spawn eggs, Boss Core and Parallel cards, soulbound items you keep when you die, rare materials, and your own [data pack recipes](docs/SOUL_FORGE_RECIPES.md). |
+
+<p align="center"><img src="docs/gallery/17_soul_forge.jpg" alt="The finished Soul Forge at work" width="85%"></p>
 
 ### Soul Essence, rituals and gear
 
@@ -62,8 +64,8 @@ Grim Soul Industries takes everything great about mob-farming mods and puts it i
 | Feature | What it does |
 | --- | --- |
 | **Soul Essence** | Reaper Block kills fill a tank that runs the strongest Soul Forge recipes. Put the Reaper Block's back against the forge and it flows by itself. |
-| **Boss rituals** | Use a sigil on a finished Soul Forge to summon a stronger Wither or Warden, with their own drops. |
-| **Soul Scythe** | Hits groups, heals on kills and fills Soul Cards faster. Awaken it to throw a Soul Wave. |
+| **Boss rituals** | Use a sigil on a finished Soul Forge to summon a stronger Wither or Warden, with their own drops. Both have their own look, and the Warden has a boss bar. |
+| **Soul Scythe** | Hits groups, heals on kills and fills Soul Cards faster. Awakened, it glows, hits far harder, withers its targets and throws a Soul Wave. Its damage is in the config. |
 | **Soul Steel armor** | Better than netherite. The full set stops Wither and Darkness. |
 
 <p align="center"><img src="docs/gifs/h_cards.gif" alt="18 Upgrade Cards" width="100%"></p>
@@ -87,7 +89,7 @@ Speed · Range · Damage · Looting · Player Kill · Storage · Void · Fire As
 | ![](docs/gallery/01_hero_dusk.png) | ![](docs/gallery/09_macro_chambers.png) |
 | ![](docs/gallery/05_overview_day.png) | ![](docs/gallery/10_macro_generator.png) |
 | ![](docs/gallery/11_farm.jpg) | ![](docs/gallery/12_soul_essence.jpg) |
-| ![](docs/gallery/14_soul_gear.jpg) | ![](docs/gallery/16_gui_farm_stats.jpg) |
+| ![](docs/gallery/14_soul_gear.jpg) | ![](docs/gallery/18_soul_warden.jpg) |
 | ![](docs/gallery/06_gui_virtualization.png) | ![](docs/gallery/08_gui_reaper.png) |
 
 <p align="center"><img src="docs/gifs/h_info.gif" alt="Requirements & Modpacks" width="100%"></p>

@@ -1,6 +1,7 @@
 package com.xtri6.grimsoul.test;
 
 import com.xtri6.grimsoul.GrimSoul;
+import com.xtri6.grimsoul.Config;
 import com.xtri6.grimsoul.Registration;
 import com.xtri6.grimsoul.blockentity.EssenceSpawnerBlockEntity;
 import com.xtri6.grimsoul.blockentity.MobFanBlockEntity;
@@ -351,6 +352,72 @@ public class SoulTests {
       int data = player.getInventory().items.stream().filter(s -> s.getItem() instanceof DataCoreItem).mapToInt(DataCoreItem::getData).sum();
       helper.assertTrue(data == 2, "a Soul Scythe kill should give 2 data, got " + data);
       helper.succeed();
+   }
+
+   private static double stat(ItemStack stack, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute) {
+      double[] sum = new double[1];
+      stack.forEachModifier(EquipmentSlot.MAINHAND, (holder, modifier) -> {
+         if (holder.is(attribute)) {
+            sum[0] += modifier.amount();
+         }
+      });
+      return sum[0];
+   }
+
+   @GameTest(template = "empty", batch = "scythe_config")
+   public static void scytheDamageComesFromTheConfig(GameTestHelper helper) {
+      ItemStack plain = new ItemStack(Registration.SOUL_SCYTHE.get());
+      ItemStack awakened = new ItemStack(Registration.AWAKENED_SOUL_SCYTHE.get());
+      var damage = net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE;
+      helper.assertTrue(stat(plain, damage) == Config.SCYTHE_DAMAGE.get() - 1.0, "wrong scythe damage: " + stat(plain, damage));
+      double before = Config.AWAKENED_DAMAGE.get();
+      helper.assertTrue(stat(awakened, damage) == before - 1.0, "wrong awakened damage: " + stat(awakened, damage));
+      helper.assertTrue(before >= 2.0 * Config.SCYTHE_DAMAGE.get(), "the awakened scythe should be far stronger");
+      try {
+         Config.AWAKENED_DAMAGE.set(77.0);
+         helper.assertTrue(stat(awakened, damage) == 76.0, "a changed config should change the damage at once");
+      } finally {
+         Config.AWAKENED_DAMAGE.set(before);
+      }
+
+      LivingEntity husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 1, 4));
+      awakened.hurtEnemy(husk, helper.makeMockPlayer(GameType.SURVIVAL));
+      helper.assertTrue(husk.hasEffect(MobEffects.WITHER), "the awakened scythe should wither its target");
+      helper.succeed();
+   }
+
+   @GameTest(template = "empty", batch = "boss_cards")
+   public static void soulBossesCountForTheirSoulCards(GameTestHelper helper) {
+      for (SoulBoss kind : SoulBoss.values()) {
+         Mob boss = kind.type().create(helper.getLevel());
+         EntityType<?> base = kind == SoulBoss.WITHER ? EntityType.WITHER : EntityType.WARDEN;
+         helper.assertTrue(boss != null && SoulBoss.of(boss) == kind, "the entity type alone should make it a soul boss");
+         helper.assertTrue(SoulBoss.cardType(boss) == base, "a kill should count for the normal mob's card");
+         Mob old = (Mob)base.create(helper.getLevel());
+         helper.assertTrue(SoulBoss.of(old) == null, "an ordinary mob is not a soul boss");
+         old.getPersistentData().putString("grimsoul_soul_boss", kind.id());
+         helper.assertTrue(SoulBoss.of(old) == kind, "bosses from older versions should still count");
+      }
+
+      helper.succeed();
+   }
+
+   @GameTest(template = "empty", timeoutTicks = 100, batch = "forge_view")
+   public static void playersSeeWhatTheForgeIsDoing(GameTestHelper helper) {
+      SoulForgeBlockEntity forge = buildForge(helper);
+      var registries = helper.getLevel().registryAccess();
+      helper.startSequence()
+         .thenExecuteAfter(3, () -> {
+            fillEssence(forge, 8000);
+            forge.getItems().insertItem(0, new ItemStack(Items.NETHERITE_SWORD), false);
+            SoulForgeBlockEntity seen = new SoulForgeBlockEntity(forge.getBlockPos(), forge.getBlockState());
+            seen.loadWithComponents(forge.getUpdateTag(registries), registries);
+            helper.assertTrue(seen.isFormed(), "the client should know the forge is finished");
+            helper.assertTrue(seen.getShownItem().is(Items.NETHERITE_SWORD), "the client should see the item in the core");
+            helper.assertTrue(Math.abs(seen.getEssenceFill() - 0.5F) < 0.05F, "the basin should look half full, is " + seen.getEssenceFill());
+            helper.assertTrue(forge.getUpdatePacket() != null, "changes need a packet");
+         })
+         .thenSucceed();
    }
 
    @GameTest(template = "empty")

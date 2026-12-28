@@ -155,7 +155,7 @@
 			y: 4.0d
 			title: "Build a Soul Forge"
 			icon: "grimsoul:soul_forge"
-			description: ["Build the Soul Forge: a 3x3x3 cube of Soul Forge Casing with the forge in the bottom middle. Once the cube is complete it joins into one machine. Right-click it to forge items with Soul Steel."]
+			description: ["Build the Soul Forge: a 3x3x3 cube of Soul Forge Casing with the forge in the bottom middle. Once the cube is complete it builds itself into one machine. Right-click it to forge items with Soul Steel."]
 			dependencies: ["AFD9553066022A21"]
 			tasks: [
 				{
@@ -293,7 +293,7 @@
 			y: 6.0d
 			title: "Awaken the Scythe"
 			icon: "grimsoul:awakened_soul_scythe"
-			description: ["Forge the Soul Scythe with the Warden Heart. Right-click to throw a Soul Wave."]
+			description: ["Forge the Soul Scythe with the Warden Heart. It hits far harder, withers its targets, and throws a Soul Wave on right-click."]
 			dependencies: ["1E881CFAE5A29B9C"]
 			tasks: [
 				{

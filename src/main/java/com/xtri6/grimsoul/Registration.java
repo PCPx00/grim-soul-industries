@@ -26,6 +26,8 @@ import com.xtri6.grimsoul.item.ReapersLanternItem;
 import com.xtri6.grimsoul.item.SettingsCardItem;
 import com.xtri6.grimsoul.item.SoulArmorItem;
 import com.xtri6.grimsoul.item.SoulScytheItem;
+import com.xtri6.grimsoul.entity.SoulWarden;
+import com.xtri6.grimsoul.entity.SoulWither;
 import com.xtri6.grimsoul.item.SoulSigilItem;
 import com.xtri6.grimsoul.item.SoulTetherItem;
 import com.xtri6.grimsoul.item.UpgradeCardItem;
@@ -60,7 +62,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
+import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -198,6 +202,26 @@ public final class Registration {
             0.1F
          )
    );
+   public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "grimsoul");
+   public static final Supplier<EntityType<SoulWither>> SOUL_WITHER = ENTITIES.register(
+      "soul_wither",
+      () -> EntityType.Builder.<SoulWither>of(SoulWither::new, MobCategory.MONSTER)
+         .fireImmune()
+         .immuneTo(net.minecraft.world.level.block.Blocks.WITHER_ROSE)
+         .sized(0.9F, 3.5F)
+         .clientTrackingRange(10)
+         .build("grimsoul:soul_wither")
+   );
+   public static final Supplier<EntityType<SoulWarden>> SOUL_WARDEN = ENTITIES.register(
+      "soul_warden",
+      () -> EntityType.Builder.<SoulWarden>of(SoulWarden::new, MobCategory.MONSTER)
+         .sized(0.9F, 2.9F)
+         .passengerAttachments(3.15F)
+         .attach(EntityAttachment.WARDEN_CHEST, 0.0F, 1.6F, 0.0F)
+         .clientTrackingRange(16)
+         .fireImmune()
+         .build("grimsoul:soul_warden")
+   );
    public static final DeferredItem<SoulTetherItem> SOUL_TETHER = ITEMS.register("soul_tether", () -> new SoulTetherItem(props().stacksTo(1)));
    public static final DeferredItem<Item> SOUL_PLATING = ITEMS.register("soul_plating", () -> new Item(props()));
    public static final DeferredItem<Item> WITHER_HEART = ITEMS.register("wither_heart", () -> new Item(props().rarity(Rarity.EPIC).fireResistant()));
@@ -293,6 +317,7 @@ public final class Registration {
       ModSounds.SOUNDS.register(modBus);
       ATTACHMENTS.register(modBus);
       ARMOR_MATERIALS.register(modBus);
+      ENTITIES.register(modBus);
       ITEMS.register(modBus);
       BLOCK_ENTITIES.register(modBus);
       MENUS.register(modBus);

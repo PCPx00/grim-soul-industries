@@ -4,12 +4,14 @@ import com.xtri6.grimsoul.Config;
 import com.xtri6.grimsoul.Registration;
 import com.xtri6.grimsoul.blockentity.ReaperBlockEntity;
 import com.xtri6.grimsoul.client.guide.GuideScreen;
+import com.xtri6.grimsoul.client.model.ModelIds;
 import com.xtri6.grimsoul.generator.GeneratorFuel;
 import com.xtri6.grimsoul.item.DataCoreItem;
 import com.xtri6.grimsoul.item.GuideBookItem;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -21,6 +23,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -32,6 +35,7 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -54,7 +58,10 @@ public class GrimSoulClient {
       modBus.addListener(GrimSoulClient::registerClientExtensions);
       modBus.addListener(GrimSoulClient::clientSetup);
       modBus.addListener(Fx::registerModels);
+      modBus.addListener(ModelIds::register);
       NeoForge.EVENT_BUS.addListener(GrimSoulClient::addFuelTooltip);
+      NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, LegendaryTooltip::onTooltip);
+      NeoForge.EVENT_BUS.addListener(LegendaryTooltip::onColor);
       AnimClock.init();
       ReaperBlockEntity.clientClock = AnimClock::ticks;
       GuideBookItem.openScreen = () -> Minecraft.getInstance().setScreen(new GuideScreen());
@@ -127,9 +134,23 @@ public class GrimSoulClient {
             return essence;
          }
       }, Registration.ESSENCE_TYPE.get());
+      event.registerItem(new IClientItemExtensions() {
+         private ScytheRenderer renderer;
+
+         @Override
+         public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+            if (this.renderer == null) {
+               this.renderer = new ScytheRenderer();
+            }
+
+            return this.renderer;
+         }
+      }, Registration.SOUL_SCYTHE.get(), Registration.AWAKENED_SOUL_SCYTHE.get());
    }
 
    private static void registerRenderers(RegisterRenderers event) {
+      event.registerEntityRenderer(Registration.SOUL_WITHER.get(), SoulWitherRenderer::new);
+      event.registerEntityRenderer(Registration.SOUL_WARDEN.get(), SoulWardenRenderer::new);
       event.registerBlockEntityRenderer((BlockEntityType)Registration.REAPER_BLOCK_ENTITY.get(), ReaperAreaRenderer::new);
       event.registerBlockEntityRenderer((BlockEntityType)Registration.MOB_FAN_ENTITY.get(), MobFanAreaRenderer::new);
       event.registerBlockEntityRenderer((BlockEntityType)Registration.XP_TANK_ENTITY.get(), XpTankRenderer::new);

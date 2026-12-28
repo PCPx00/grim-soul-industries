@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.4.0 — A living Soul Forge, scarier bosses and a legendary scythe
+
+**New look**
+
+- **Soul Forge:** when the cube is complete, the casings tumble together, melt down and build themselves into one big machine with four arms, spinning rings and a crystal core. The arms hammer the item you are forging, the basin shows how much Soul Essence is left, and rituals make the whole machine spin up.
+- **Soulbound Wither:** three horned, fanged heads, open ribs around a burning core, a ragged shroud and a bladed tail.
+- **Soulbound Warden:** a cracked glowing face, tusks, claws, bone spikes and a red heart you can see beating. It has a boss bar now. Both bosses are a quarter bigger than the normal mobs.
+- **Soul Scythe:** a new 3D model with a shorter handle and a smooth curved blade, plus a new icon.
+- **Awakened Soul Scythe:** gold trim, floating shards and an edge that glows and pulses. Its icon pulses too, and its name shimmers.
+
+**Changed**
+
+- **The Awakened Soul Scythe is much stronger:** 30 attack damage (was 13), 1.6 attacks per second (was 1.2), a wider and harder sweep, 3 hearts per kill, 5 data per kill for Soul Cards, and Wither II on everything it hits. The Soul Wave does 30 damage (was 12), reaches 16 blocks (was 12) and is ready again after 4 seconds (was 6).
+- **The Soul Scythe** has 12 attack damage (was 10).
+
+**For modpacks**
+
+- New config sections `scythe` and `awakenedScythe`: attack damage, attack speed, sweep damage and range, healing, Soul Card data, Wither seconds, and the Soul Wave's damage, range and cooldown.
+- New boss options: `ritual.witherHealth`, `ritual.wardenHealth`, `ritual.bossDamage` and `ritual.pulseDamage`.
+- The bosses are their own mobs now, `grimsoul:soul_wither` and `grimsoul:soul_warden`, so loot tables, quests and scripts can use them. Kills still count for Wither and Warden Soul Cards. Quests that count `minecraft:wither` or `minecraft:warden` kills no longer count ritual bosses.
+- If you set the scythe values in a pack, ship the same `config/grimsoul-common.toml` to servers and players, so tooltips show the right numbers.
+
 ## 2.3.0 — Soul Essence, boss rituals and Soul gear
 
 **New**

@@ -1,8 +1,10 @@
 package com.xtri6.grimsoul.item;
 
+import com.xtri6.grimsoul.Config;
 import com.xtri6.grimsoul.ModSounds;
 import com.xtri6.grimsoul.Registration;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -11,7 +13,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -20,9 +26,11 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.SimpleTier;
 
 /** Hits every hostile mob around its target, heals on kills, and fills Soul Cards faster. Awakened, it also throws a Soul Wave. */
@@ -30,45 +38,74 @@ public class SoulScytheItem extends SwordItem {
    public static final Tier TIER = new SimpleTier(
       BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2600, 9.0F, 4.0F, 18, () -> Ingredient.of(Registration.SOUL_STEEL.get())
    );
-   private static final double WAVE_RANGE = 12.0;
-   private static final float WAVE_DAMAGE = 12.0F;
-   private static final int WAVE_COOLDOWN = 120;
    private final boolean awakened;
 
    public SoulScytheItem(boolean awakened, Properties properties) {
-      super(TIER, properties.attributes(SwordItem.createAttributes(TIER, awakened ? 8 : 5, -2.8F)));
+      super(TIER, properties);
       this.awakened = awakened;
    }
 
-   private double reach() {
-      return this.awakened ? 4.0 : 2.5;
+   public boolean isAwakened() {
+      return this.awakened;
+   }
+
+   /** Damage and speed come from the config. Anything that sets its own modifiers on the stack still wins. */
+   @Override
+   public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
+      double damage = value(this.awakened ? Config.AWAKENED_DAMAGE : Config.SCYTHE_DAMAGE);
+      double speed = value(this.awakened ? Config.AWAKENED_SPEED : Config.SCYTHE_SPEED);
+      return ItemAttributeModifiers.builder()
+         // A player without a weapon already has 1 damage and 4 attacks per second.
+         .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, damage - 1.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+         .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, speed - 4.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+         .build();
+   }
+
+   /** Other mods may ask for an item's stats before the config file is read. */
+   private static double value(ModConfigSpec.DoubleValue setting) {
+      return Config.SPEC.isLoaded() ? setting.get() : setting.getDefault();
+   }
+
+   private static int value(ModConfigSpec.IntValue setting) {
+      return Config.SPEC.isLoaded() ? setting.get() : setting.getDefault();
    }
 
    /** Soul Card data for a kill with this weapon. A normal kill gives 1. */
    public int cardData() {
-      return this.awakened ? 4 : 2;
+      return value(this.awakened ? Config.AWAKENED_CARD_DATA : Config.SCYTHE_CARD_DATA);
    }
 
    @Override
    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
       if (attacker instanceof Player player && player.level() instanceof ServerLevel level) {
-         float damage = (float)player.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.5F;
-
-         for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(this.reach(), 0.75, this.reach()))) {
-            if (mob != target && mob != player && mob instanceof Enemy && mob.isAlive()) {
-               mob.hurt(level.damageSources().playerAttack(player), damage);
+         double reach = value(this.awakened ? Config.AWAKENED_SWEEP_RANGE : Config.SCYTHE_SWEEP_RANGE);
+         float damage = (float)(player.getAttributeValue(Attributes.ATTACK_DAMAGE) * value(this.awakened ? Config.AWAKENED_SWEEP : Config.SCYTHE_SWEEP));
+         this.curse(target, player);
+         if (damage > 0.0F) {
+            for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(reach, 0.75, reach))) {
+               if (mob != target && mob != player && mob instanceof Enemy && mob.isAlive()) {
+                  mob.hurt(level.damageSources().playerAttack(player), damage);
+                  this.curse(mob, player);
+               }
             }
          }
 
-         level.sendParticles(ParticleTypes.SOUL, target.getX(), target.getY(0.5), target.getZ(), 6, this.reach() * 0.4, 0.3, this.reach() * 0.4, 0.02);
+         level.sendParticles(ParticleTypes.SOUL, target.getX(), target.getY(0.5), target.getZ(), this.awakened ? 14 : 6, reach * 0.4, 0.3, reach * 0.4, 0.02);
       }
 
       return super.hurtEnemy(stack, target, attacker);
    }
 
+   private void curse(LivingEntity mob, Player player) {
+      int seconds = this.awakened ? value(Config.AWAKENED_WITHER) : 0;
+      if (seconds > 0) {
+         mob.addEffect(new MobEffectInstance(MobEffects.WITHER, seconds * 20, 1), player);
+      }
+   }
+
    /** Called when this weapon kills something. */
    public void onKill(Player player) {
-      player.heal(this.awakened ? 3.0F : 2.0F);
+      player.heal((float)value(this.awakened ? Config.AWAKENED_HEAL : Config.SCYTHE_HEAL));
    }
 
    @Override
@@ -79,20 +116,30 @@ public class SoulScytheItem extends SwordItem {
       }
 
       if (level instanceof ServerLevel server) {
+         double range = value(Config.WAVE_RANGE);
          Vec3 eye = player.getEyePosition();
          Vec3 look = player.getLookAngle();
+         Vec3 side = new Vec3(-look.z, 0.0, look.x).normalize();
 
-         for (int i = 1; i <= (int)WAVE_RANGE; i++) {
-            Vec3 at = eye.add(look.scale(i));
-            server.sendParticles(ParticleTypes.SCULK_SOUL, at.x, at.y - 0.3, at.z, 2 + i, i * 0.12, 0.15, i * 0.12, 0.01);
+         // A widening crescent of souls, bent back at the ends like the blade.
+         for (int i = 2; i <= (int)range; i += 2) {
+            double half = 0.6 + i * 0.3;
+            int steps = 4 + i / 2;
+
+            for (int k = -steps; k <= steps; k++) {
+               double t = (double)k / steps;
+               Vec3 at = eye.add(look.scale(i - t * t * half * 0.7)).add(side.scale(t * half));
+               server.sendParticles(k % 3 == 0 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.SCULK_SOUL, at.x, at.y - 0.4, at.z, 1, 0.03, 0.05, 0.03, 0.005);
+            }
          }
 
-         for (LivingEntity mob : server.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(WAVE_RANGE))) {
+         for (LivingEntity mob : server.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(range))) {
             Vec3 to = mob.getBoundingBox().getCenter().subtract(eye);
-            boolean inFront = to.length() <= WAVE_RANGE && to.normalize().dot(look) > 0.8;
+            boolean inFront = to.length() <= range && to.normalize().dot(look) > 0.8;
             if (mob instanceof Enemy && mob.isAlive() && inFront && player.hasLineOfSight(mob)) {
-               mob.hurt(server.damageSources().indirectMagic(player, player), WAVE_DAMAGE);
+               mob.hurt(server.damageSources().indirectMagic(player, player), (float)value(Config.WAVE_DAMAGE));
                mob.knockback(0.8, -look.x, -look.z);
+               this.curse(mob, player);
             }
          }
 
@@ -100,7 +147,7 @@ public class SoulScytheItem extends SwordItem {
          stack.hurtAndBreak(2, player, LivingEntity.getSlotForHand(hand));
       }
 
-      player.getCooldowns().addCooldown(this, WAVE_COOLDOWN);
+      player.getCooldowns().addCooldown(this, value(Config.WAVE_COOLDOWN));
       return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
    }
 
@@ -111,10 +158,20 @@ public class SoulScytheItem extends SwordItem {
 
    @Override
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+      if (this.awakened) {
+         tooltip.add(Component.translatable("tooltip.grimsoul.legendary").withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
+      }
+
       tooltip.add(Component.translatable("tooltip.grimsoul.scythe.sweep").withStyle(ChatFormatting.GRAY));
       tooltip.add(Component.translatable("tooltip.grimsoul.scythe.kill", this.cardData()).withStyle(ChatFormatting.GRAY));
       if (this.awakened) {
-         tooltip.add(Component.translatable("tooltip.grimsoul.scythe.wave").withStyle(ChatFormatting.AQUA));
+         if (value(Config.AWAKENED_WITHER) > 0) {
+            tooltip.add(Component.translatable("tooltip.grimsoul.scythe.wither").withStyle(ChatFormatting.GRAY));
+         }
+
+         String cooldown = String.format(Locale.ROOT, "%.1f", value(Config.WAVE_COOLDOWN) / 20.0).replace(".0", "");
+         String damage = String.format(Locale.ROOT, "%.1f", value(Config.WAVE_DAMAGE)).replace(".0", "");
+         tooltip.add(Component.translatable("tooltip.grimsoul.scythe.wave", damage, cooldown).withStyle(ChatFormatting.AQUA));
       }
    }
 }

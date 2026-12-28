@@ -70,7 +70,9 @@ Runs the mob's real death drops, including drops other mods add, with **no entit
 The **Loot Dossier** on the chamber shows a mob's average drops, success chance and XP per kill before you run it for real.
 
 **Soul Forge**  
-An endgame workshop built as a 3x3x3 cube of Soul Forge Casing, with a shaft above the forge. Forge spawn eggs from Soulforged Soul Cards, make **Boss Core** cards from Soulforged boss cards, and make items soulbound so they stay in your inventory when you die. It also forges rare materials like Echo Shards and Totems of Undying, takes pipes on every side, and lets modpacks add recipes with a data pack.
+An endgame workshop built as a 3x3x3 cube of Soul Forge Casing, with a shaft above the forge. Finish the cube and it **builds itself into one big machine**, with four arms that hammer your item in a glowing core. Forge spawn eggs from Soulforged Soul Cards, make **Boss Core** cards from Soulforged boss cards, and make items soulbound so they stay in your inventory when you die. It also forges rare materials like Echo Shards and Totems of Undying, takes pipes on every side, and lets modpacks add recipes with a data pack.
+
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/17_soul_forge.jpg" width="900" alt="The finished Soul Forge at work" />
 
 ## Soul Essence, rituals and Soul gear
 
@@ -80,10 +82,12 @@ An endgame workshop built as a 3x3x3 cube of Soul Forge Casing, with a shaft abo
 Every mob a Reaper Block kills leaves Soul Essence. Put the Reaper Block's back against the Soul Forge and it fills by itself, or use any fluid pipe. The strongest recipes and every ritual run on it.
 
 **Boss rituals**  
-Use a **Wither Sigil** or **Warden Sigil** on a finished Soul Forge. Ten seconds later a stronger Wither or Warden answers, with a soul pulse, its own drops and 5 times the XP. Reaper Blocks can't touch it, so bring good gear.
+Use a **Wither Sigil** or **Warden Sigil** on a finished Soul Forge. Ten seconds later the **Soulbound Wither** or **Soulbound Warden** answers: bigger and meaner, with a soul pulse, its own drops and 5 times the XP. Reaper Blocks can't touch it, so bring good gear.
+
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/18_soul_warden.jpg" width="900" alt="The Soulbound Warden roaring" />
 
 **Soul Scythe**  
-Forged from a netherite sword and a Wither Heart. It hits every hostile mob around the target, heals you on kills and fills Soul Cards faster. A Warden Heart awakens it, and then it throws a **Soul Wave**.
+Forged from a netherite sword and a Wither Heart. It hits every hostile mob around the target, heals you on kills and fills Soul Cards faster. A Warden Heart awakens it into a **legendary** weapon: a pulsing blade, 30 attack damage, Wither on every hit and a **Soul Wave**. All of its numbers are in the config.
 
 **Soul Steel armor**  
 Better than netherite, always soulbound, and the full set makes you immune to Wither and Darkness.
@@ -109,7 +113,7 @@ Empty card slots show a grayed-out preview of the card they take.
 - **Charge slots:** the Generator and Energy Cell charge any FE item from other mods.
 - **Works with your tech:** any Forge Energy mod, Mekanism, Pipez, AE2, Refined Storage and plain hoppers.
 - **FTB Quests chapter:** ready to drop into a modpack, on GitHub.
-- **Fully configurable:** `config/grimsoul-common.toml`. Generator fuels are data-driven, so pack makers can add their own with a datapack.
+- **Fully configurable:** `config/grimsoul-common.toml`, including scythe damage and boss strength. Generator fuels are data-driven, so pack makers can add their own with a datapack.
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_info.gif" width="900" alt="Requirements &amp; Modpacks" />
 

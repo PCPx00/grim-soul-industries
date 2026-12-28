@@ -41,6 +41,12 @@
       "grimsoul:forge_complete"
     ]
   },
+  "forge_strike": {
+    "subtitle": "subtitles.grimsoul.forge_strike",
+    "sounds": [
+      "grimsoul:forge_strike"
+    ]
+  },
   "soul_bind": {
     "subtitle": "subtitles.grimsoul.soul_bind",
     "sounds": [

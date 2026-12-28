@@ -68,7 +68,9 @@ public class SoulForgeBlock extends MachineBlock {
 
    @Nullable
    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-      return level.isClientSide ? null : createTickerHelper(type, (BlockEntityType)Registration.SOUL_FORGE_ENTITY.get(), SoulForgeBlockEntity::serverTick);
+      return createTickerHelper(
+         type, Registration.SOUL_FORGE_ENTITY.get(), level.isClientSide ? SoulForgeBlockEntity::clientTick : SoulForgeBlockEntity::serverTick
+      );
    }
 
    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {

@@ -11,6 +11,7 @@ import com.xtri6.grimsoul.item.DataCoreItem;
 import com.xtri6.grimsoul.menu.SoulForgeMenu;
 import com.xtri6.grimsoul.ritual.SoulBoss;
 import com.xtri6.grimsoul.stats.PlayerStats;
+import java.util.Objects;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -19,8 +20,11 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.MenuProvider;
@@ -107,6 +111,16 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
    private int progress;
    private int maxProgress;
    private int status = 7;
+   /** What players near the forge see. The server sends it when it changes, at most every {@link #VIEW_INTERVAL} ticks. */
+   private static final int VIEW_INTERVAL = 4;
+   private static final int FILL_STEPS = 32;
+   private int crafts;
+   private int viewTimer;
+   private int sentView;
+   private ItemStack shownItem = ItemStack.EMPTY;
+   private float shownFill;
+   private boolean shownRitual;
+   private final ForgeAnimation animation = new ForgeAnimation();
    private final ContainerData dataAccess = new ContainerData() {
       public int get(int index) {
          return switch (index) {
@@ -141,6 +155,7 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
          be.checkStructure(level, pos);
       }
 
+      be.updateView(level, pos);
       if (be.ritual != null && level instanceof ServerLevel server) {
          be.tickRitual(server, pos);
          return;
@@ -168,6 +183,115 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
       }
 
       MachineBlock.setActive(level, pos, level.getBlockState(pos), crafting);
+   }
+
+   private void updateView(Level level, BlockPos pos) {
+      if (++this.viewTimer >= VIEW_INTERVAL && level instanceof ServerLevel server) {
+         ItemStack work = this.items.getStackInSlot(SLOT_WORK);
+         int view = Objects.hash(
+            this.formed, this.status == STATUS_CRAFTING, this.ritual, this.crafts, this.fillStep(), ItemStack.hashItemAndComponents(work)
+         );
+         if (view != this.sentView) {
+            this.sentView = view;
+            this.viewTimer = 0;
+            server.getChunkSource().blockChanged(pos);
+         }
+      }
+   }
+
+   private int fillStep() {
+      return Mth.ceil((float)this.essence.getFluidAmount() * FILL_STEPS / ESSENCE_CAPACITY);
+   }
+
+   @Override
+   public CompoundTag getUpdateTag(Provider registries) {
+      CompoundTag view = new CompoundTag();
+      view.putBoolean("Formed", this.formed);
+      view.putBoolean("Working", this.status == STATUS_CRAFTING);
+      view.putBoolean("Ritual", this.ritual != null);
+      view.putInt("Crafts", this.crafts);
+      view.putInt("Fill", this.fillStep());
+      ItemStack work = this.items.getStackInSlot(SLOT_WORK);
+      if (!work.isEmpty()) {
+         view.put("Item", work.copyWithCount(1).save(registries));
+      }
+
+      CompoundTag tag = new CompoundTag();
+      tag.put("View", view);
+      return tag;
+   }
+
+   @Override
+   public ClientboundBlockEntityDataPacket getUpdatePacket() {
+      return ClientboundBlockEntityDataPacket.create(this);
+   }
+
+   private void readView(CompoundTag view, Provider registries) {
+      this.formed = view.getBoolean("Formed");
+      this.status = view.getBoolean("Working") ? STATUS_CRAFTING : STATUS_IDLE;
+      this.shownRitual = view.getBoolean("Ritual");
+      this.shownFill = (float)view.getInt("Fill") / FILL_STEPS;
+      this.shownItem = ItemStack.parseOptional(registries, view.getCompound("Item"));
+      if (view.getInt("Crafts") > this.crafts && this.animation.isRunning()) {
+         this.animation.finishItem();
+      }
+
+      this.crafts = view.getInt("Crafts");
+   }
+
+   /** Moves the machine and adds its sparks and hammering. */
+   public static void clientTick(Level level, BlockPos pos, BlockState state, SoulForgeBlockEntity be) {
+      boolean formed = state.getValue(SoulForgeBlock.FORMED);
+      ForgeAnimation animation = be.animation;
+      animation.tick(formed && be.isForging(), formed && be.shownRitual, !be.shownItem.isEmpty());
+      if (!formed) {
+         return;
+      }
+
+      double x = pos.getX() + 0.5;
+      double y = pos.getY() + 1.9;
+      double z = pos.getZ() + 0.5;
+      RandomSource random = level.random;
+      int build = animation.buildTick();
+      if (build < 30 && build % 2 == 0) {
+         level.addParticle(ParticleTypes.REVERSE_PORTAL, x, pos.getY() + 1.2, z, random.nextGaussian() * 0.1, 0.05, random.nextGaussian() * 0.1);
+      } else if (build == ForgeAnimation.IGNITE_TICK) {
+         for (int i = 0; i < 60; i++) {
+            level.addParticle(ParticleTypes.SOUL_FIRE_FLAME, x, y, z, random.nextGaussian() * 0.16, random.nextGaussian() * 0.16, random.nextGaussian() * 0.16);
+         }
+      }
+
+      if (animation.isImpact()) {
+         level.playLocalSound(pos, ModSounds.FORGE_STRIKE.get(), SoundSource.BLOCKS, 0.35F, 0.9F + random.nextFloat() * 0.2F, false);
+
+         for (int i = 0; i < 9; i++) {
+            level.addParticle(
+               i % 3 == 0 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.ELECTRIC_SPARK, x, y, z, random.nextGaussian() * 0.12, 0.05 + random.nextDouble() * 0.1, random.nextGaussian() * 0.12
+            );
+         }
+      }
+   }
+
+   @Override
+   public void setBlockState(BlockState state) {
+      boolean before = this.getBlockState().getValue(SoulForgeBlock.FORMED);
+      super.setBlockState(state);
+      if (!before && state.getValue(SoulForgeBlock.FORMED)) {
+         this.animation.startBuild();
+      }
+   }
+
+   public ForgeAnimation getAnimation() {
+      return this.animation;
+   }
+
+   /** The item in the core, as last sent by the server. */
+   public ItemStack getShownItem() {
+      return this.shownItem;
+   }
+
+   public float getEssenceFill() {
+      return this.shownFill;
    }
 
    /** Looks the recipe up again only when a slot changed, or once a second in case data packs were reloaded. */
@@ -254,7 +378,7 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
    @Nullable
    private BlockPos summonSpot(ServerLevel level, SoulBoss boss) {
       if (boss == SoulBoss.WITHER) {
-         BlockPos above = this.worldPosition.above(5);
+         BlockPos above = this.worldPosition.above(4);
          return boss.fits(level, above) ? above : null;
       }
 
@@ -420,7 +544,7 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
 
    private void announce(Level level, BlockPos pos) {
       boolean joined = this.formed;
-      level.playSound(null, pos, joined ? ModSounds.FORGE_ASSEMBLE.get() : ModSounds.FORGE_COLLAPSE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+      level.playSound(null, pos, joined ? ModSounds.FORGE_ASSEMBLE.get() : ModSounds.FORGE_COLLAPSE.get(), SoundSource.BLOCKS, 2.0F, 1.0F);
       if (level instanceof ServerLevel server) {
          for (int dy = 0; dy <= 2; dy++) {
             for (int dx = -1; dx <= 1; dx++) {
@@ -443,7 +567,7 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
          }
 
          if (joined) {
-            server.sendParticles(ParticleTypes.END_ROD, (double)pos.getX() + 0.5, (double)pos.getY() + 2.5, (double)pos.getZ() + 0.5, 50, 1.4, 1.0, 1.4, 0.05);
+            server.sendParticles(ParticleTypes.SCULK_SOUL, (double)pos.getX() + 0.5, (double)pos.getY() + 2.5, (double)pos.getZ() + 0.5, 16, 1.4, 1.0, 1.4, 0.05);
          }
       }
 
@@ -476,6 +600,7 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
          this.items.getStackInSlot(SLOT_OUTPUT).grow(result.getCount());
       }
 
+      this.crafts++;
       level.playSound(null, pos, ModSounds.FORGE_COMPLETE.get(), SoundSource.BLOCKS, 0.8F, 1.0F);
       if (level instanceof ServerLevel server) {
          GrimSoul.bumpOwnerStat(server, this.owner, PlayerStats.FORGE_CRAFTS);
@@ -533,6 +658,11 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
 
    protected void loadAdditional(CompoundTag tag, Provider registries) {
       super.loadAdditional(tag, registries);
+      if (tag.contains("View")) {
+         this.readView(tag.getCompound("View"), registries);
+         return;
+      }
+
       this.items.deserializeNBT(registries, tag.getCompound("Items"));
       this.energy.setStored(tag.getInt("Energy"));
       this.progress = tag.getInt("Progress");

@@ -10,13 +10,13 @@
       "model": "grimsoul:block/soul_forge_casing"
     },
     "formed=true,part=0": {
-      "model": "grimsoul:block/soul_forge_casing_face"
+      "model": "grimsoul:block/soul_forge_formed"
     },
     "formed=true,part=1": {
-      "model": "grimsoul:block/soul_forge_casing_edge"
+      "model": "grimsoul:block/soul_forge_formed"
     },
     "formed=true,part=2": {
-      "model": "grimsoul:block/soul_forge_casing_corner"
+      "model": "grimsoul:block/soul_forge_formed"
     }
   }
 }

@@ -47,6 +47,23 @@ public final class Fx {
       return new Fx.GlowConsumer(buffers.getBuffer(RenderType.entityTranslucentEmissive(WHITE)));
    }
 
+   /** Light that only ever makes things brighter. Colors are premultiplied: black is invisible. */
+   public static VertexConsumer additive(MultiBufferSource buffers) {
+      return new Fx.GlowConsumer(buffers.getBuffer(RenderType.eyes(WHITE)));
+   }
+
+   /** A flat strip at z = 0 that shines in color at its first two corners and fades to nothing at the other two, seen from both sides. */
+   public static void fade(VertexConsumer c, Pose pose, float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3, float r, float g, float b) {
+      c.addVertex(pose, x0, y0, 0.0F).setColor(r, g, b, 1.0F);
+      c.addVertex(pose, x1, y1, 0.0F).setColor(r, g, b, 1.0F);
+      c.addVertex(pose, x2, y2, 0.0F).setColor(0.0F, 0.0F, 0.0F, 1.0F);
+      c.addVertex(pose, x3, y3, 0.0F).setColor(0.0F, 0.0F, 0.0F, 1.0F);
+      c.addVertex(pose, x3, y3, 0.0F).setColor(0.0F, 0.0F, 0.0F, 1.0F);
+      c.addVertex(pose, x2, y2, 0.0F).setColor(0.0F, 0.0F, 0.0F, 1.0F);
+      c.addVertex(pose, x1, y1, 0.0F).setColor(r, g, b, 1.0F);
+      c.addVertex(pose, x0, y0, 0.0F).setColor(r, g, b, 1.0F);
+   }
+
    public static int fullBright() {
       return 15728880;
    }

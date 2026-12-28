@@ -5,6 +5,8 @@ import com.xtri6.grimsoul.block.SoulForgeCasingBlock;
 import com.xtri6.grimsoul.blockentity.SimDrops;
 import com.xtri6.grimsoul.blockentity.ReaperBlockEntity;
 import com.xtri6.grimsoul.blockentity.SoulForgeBlockEntity;
+import com.xtri6.grimsoul.entity.SoulWarden;
+import com.xtri6.grimsoul.entity.SoulWither;
 import com.xtri6.grimsoul.generator.GeneratorFuel;
 import com.xtri6.grimsoul.item.DataCoreItem;
 import com.xtri6.grimsoul.item.ItemTuning;
@@ -54,6 +56,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.energy.ComponentEnergyStorage;
 import net.neoforged.neoforge.entity.PartEntity;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
@@ -76,6 +79,7 @@ public class GrimSoul {
       modBus.addListener(this::registerCapabilities);
       modBus.addListener(this::registerDataMaps);
       modBus.addListener(ItemTuning::apply);
+      modBus.addListener(this::registerAttributes);
       NeoForge.EVENT_BUS.addListener(this::onEntityInteract);
       NeoForge.EVENT_BUS.addListener(this::onLivingDeath);
       NeoForge.EVENT_BUS.addListener(this::onCountKill);
@@ -144,6 +148,11 @@ public class GrimSoul {
       if (owner != null && level.getServer().getPlayerList().getPlayer(owner) instanceof ServerPlayer player) {
          bumpStat(player, stat);
       }
+   }
+
+   private void registerAttributes(EntityAttributeCreationEvent event) {
+      event.put(Registration.SOUL_WITHER.get(), SoulWither.createAttributes().build());
+      event.put(Registration.SOUL_WARDEN.get(), SoulWarden.createAttributes().build());
    }
 
    private void registerDataMaps(RegisterDataMapTypesEvent event) {
@@ -256,7 +265,7 @@ public class GrimSoul {
 
    private void onLivingDeath(LivingDeathEvent event) {
       if (event.getSource().getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)) {
-         EntityType<?> type = event.getEntity().getType();
+         EntityType<?> type = SoulBoss.cardType(event.getEntity());
          Inventory inventory = player.getInventory();
          int data = 1;
          if (player.getMainHandItem().getItem() instanceof SoulScytheItem scythe) {

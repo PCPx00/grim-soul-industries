@@ -166,6 +166,46 @@ public final class Config {
    public static final IntValue RITUAL_ENERGY = BUILDER.comment("FE a boss ritual uses. Never more than the Soul Forge can hold.")
       .defineInRange("ritual.energy", 150000, 0, Integer.MAX_VALUE);
    public static final BooleanValue RITUALS_ENABLED = BUILDER.comment("If false, sigils do nothing.").define("ritual.enabled", true);
+   public static final DoubleValue SOUL_WITHER_HEALTH = BUILDER.comment("Soulbound Wither: health compared to a normal Wither.")
+      .defineInRange("ritual.witherHealth", 2.0, 0.1, 100.0);
+   public static final DoubleValue SOUL_WARDEN_HEALTH = BUILDER.comment("Soulbound Warden: health compared to a normal Warden.")
+      .defineInRange("ritual.wardenHealth", 1.6, 0.1, 100.0);
+   public static final DoubleValue SOUL_BOSS_DAMAGE = BUILDER.comment("Both Soulbound bosses: melee damage compared to the normal mob.")
+      .defineInRange("ritual.bossDamage", 1.25, 0.0, 100.0);
+   public static final DoubleValue SOUL_BOSS_PULSE = BUILDER.comment("Damage of the soul pulse both bosses send out every 8 seconds.")
+      .defineInRange("ritual.pulseDamage", 5.0, 0.0, 1000.0);
+   public static final DoubleValue SCYTHE_DAMAGE = BUILDER.comment("Soul Scythe: attack damage shown on the item. A netherite sword has 8.")
+      .defineInRange("scythe.damage", 12.0, 1.0, 2000.0);
+   public static final DoubleValue SCYTHE_SPEED = BUILDER.comment("Soul Scythe: attacks per second. A sword has 1.6.")
+      .defineInRange("scythe.attackSpeed", 1.2, 0.1, 20.0);
+   public static final DoubleValue SCYTHE_SWEEP = BUILDER.comment("Soul Scythe: part of the attack damage that mobs around the target take. 0 turns it off.")
+      .defineInRange("scythe.sweepDamage", 0.5, 0.0, 10.0);
+   public static final DoubleValue SCYTHE_SWEEP_RANGE = BUILDER.comment("Soul Scythe: how many blocks around the target the sweep reaches.")
+      .defineInRange("scythe.sweepRange", 2.5, 0.0, 16.0);
+   public static final DoubleValue SCYTHE_HEAL = BUILDER.comment("Soul Scythe: health a kill gives back. 2 is one heart.")
+      .defineInRange("scythe.healPerKill", 2.0, 0.0, 1000.0);
+   public static final IntValue SCYTHE_CARD_DATA = BUILDER.comment("Soul Scythe: Soul Card data per kill. Other weapons give 1.")
+      .defineInRange("scythe.cardData", 2, 1, 1000);
+   public static final DoubleValue AWAKENED_DAMAGE = BUILDER.comment("Awakened Soul Scythe: attack damage shown on the item.")
+      .defineInRange("awakenedScythe.damage", 30.0, 1.0, 2000.0);
+   public static final DoubleValue AWAKENED_SPEED = BUILDER.comment("Awakened Soul Scythe: attacks per second.")
+      .defineInRange("awakenedScythe.attackSpeed", 1.6, 0.1, 20.0);
+   public static final DoubleValue AWAKENED_SWEEP = BUILDER.comment("Awakened Soul Scythe: part of the attack damage that mobs around the target take.")
+      .defineInRange("awakenedScythe.sweepDamage", 0.75, 0.0, 10.0);
+   public static final DoubleValue AWAKENED_SWEEP_RANGE = BUILDER.comment("Awakened Soul Scythe: how many blocks around the target the sweep reaches.")
+      .defineInRange("awakenedScythe.sweepRange", 5.0, 0.0, 16.0);
+   public static final DoubleValue AWAKENED_HEAL = BUILDER.comment("Awakened Soul Scythe: health a kill gives back. 2 is one heart.")
+      .defineInRange("awakenedScythe.healPerKill", 6.0, 0.0, 1000.0);
+   public static final IntValue AWAKENED_CARD_DATA = BUILDER.comment("Awakened Soul Scythe: Soul Card data per kill.")
+      .defineInRange("awakenedScythe.cardData", 5, 1, 1000);
+   public static final IntValue AWAKENED_WITHER = BUILDER.comment("Awakened Soul Scythe: seconds of Wither II on everything it hits. 0 turns it off.")
+      .defineInRange("awakenedScythe.witherSeconds", 4, 0, 600);
+   public static final DoubleValue WAVE_DAMAGE = BUILDER.comment("Awakened Soul Scythe: damage of the Soul Wave.")
+      .defineInRange("awakenedScythe.waveDamage", 30.0, 0.0, 2000.0);
+   public static final DoubleValue WAVE_RANGE = BUILDER.comment("Awakened Soul Scythe: how many blocks the Soul Wave reaches.")
+      .defineInRange("awakenedScythe.waveRange", 16.0, 1.0, 48.0);
+   public static final IntValue WAVE_COOLDOWN = BUILDER.comment("Awakened Soul Scythe: ticks between Soul Waves. 20 ticks are one second.")
+      .defineInRange("awakenedScythe.waveCooldown", 80, 0, 72000);
    public static final BooleanValue FORGE_EGG_ENABLED = BUILDER.comment("If false, the Soul Forge won't make spawn eggs from Soulforged cores.")
       .define("soulForge.eggEnabled", true);
    public static final BooleanValue FORGE_BOSS_ENABLED = BUILDER.comment("If false, the Soul Forge won't make Boss Core cards.")
