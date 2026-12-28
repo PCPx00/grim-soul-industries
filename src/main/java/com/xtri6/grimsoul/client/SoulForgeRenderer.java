@@ -46,7 +46,7 @@ public class SoulForgeRenderer implements BlockEntityRenderer<SoulForgeBlockEnti
       ModelPart root = context.bakeLayer(ModelIds.SOUL_FORGE);
 
       for (String name : new String[]{
-         "plinth", "step", "side_module", "foot", "basin", "arm_lower", "arm_mid", "arm_upper", "claw", "gear", "gear_tooth",
+         "plinth", "step", "side_module", "foot", "basin", "arm_lower", "arm_mid", "arm_upper", "claw", "gear", "gear_tooth", "gear_axle", "gear_mount",
          "ring_0", "ring_1", "ring_2", "ring_3", "small_ring", "crown", "shard_0", "shard_1", "shard_2", "shard_3", "heart"
       }) {
          this.parts.put(name, root.getChild(name));
@@ -155,16 +155,29 @@ public class SoulForgeRenderer implements BlockEntityRenderer<SoulForgeBlockEnti
          move(poses, 0.0F, 2.0F, 21.5F - 12.0F * (1.0F - easeOut(slide)));
          this.draw(p, "side_module", power * (0.65F + 0.35F * Mth.sin(f.age * (0.1F + 0.25F * f.heat) + k * 1.6F)));
          poses.popPose();
-         float gear = pop(f.build, 28.0F + k * 2.0F, 9.0F);
+         // The brackets grow out of the machine first, then the gear snaps onto its axle between them.
+         float mount = pop(f.build, 25.0F + k * 2.0F, 7.0F);
+         if (mount > 0.01F) {
+            poses.pushPose();
+            move(poses, 0.0F, 7.0F, 20.0F);
+            poses.scale(1.0F, mount, 1.0F);
+            this.draw(p, "gear_mount", power);
+            poses.popPose();
+         }
+
+         float gear = pop(f.build, 30.0F + k * 2.0F, 9.0F);
          if (gear > 0.01F) {
-            move(poses, 0.0F, 14.0F, 20.0F);
+            move(poses, 0.0F, 16.0F, 20.0F);
             poses.scale(gear, gear, gear);
             poses.mulPose(Axis.ZP.rotationDegrees((k % 2 == 0 ? 1.0F : -1.0F) * f.spin * 1.5F));
             this.draw(p, "gear", power);
+            this.draw(p, "gear_axle", power);
 
             for (int tooth = 0; tooth < 3; tooth++) {
                poses.pushPose();
                poses.mulPose(Axis.ZP.rotationDegrees(60.0F * tooth + 15.0F));
+               // A hair thicker each time, so the overlapping bars never flicker.
+               poses.scale(1.0F, 1.0F, 1.0F + 0.03F * tooth);
                this.draw(p, "gear_tooth", power);
                poses.popPose();
             }

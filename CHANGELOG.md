@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1 — Soul Forge gears
+
+- The four gears on the finished Soul Forge no longer float. Each one turns on an axle between two brackets that stand on the machine, and has a solid disc behind its teeth.
+- Fixed faint flickering stripes at the base of the machine's arms.
+
 ## 2.4.0 — A living Soul Forge, scarier bosses and a legendary scythe
 
 **New look**
