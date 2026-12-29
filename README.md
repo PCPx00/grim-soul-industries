@@ -1,10 +1,10 @@
 <p align="center"><img src="docs/gifs/hero.gif" width="100%" alt="Grim Soul Industries" /></p>
 
 <p align="center">
-  <img src="docs/gifs/badge_neoforge.gif" width="24%" alt="NeoForge 1.21.1" />
-  <img src="docs/gifs/badge_machines.gif" width="24%" alt="9 machines" />
-  <img src="docs/gifs/badge_cards.gif" width="24%" alt="18 cards" />
-  <img src="docs/gifs/badge_tiers.gif" width="24%" alt="2 soul bosses" />
+  <img src="docs/gifs/badge_neoforge.gif" width="48%" alt="NeoForge 1.21.1" />
+  <img src="docs/gifs/badge_machines.gif" width="48%" alt="9 machines" />
+  <img src="docs/gifs/badge_cards.gif" width="48%" alt="18 cards" />
+  <img src="docs/gifs/badge_tiers.gif" width="48%" alt="2 soul bosses" />
 </p>
 
 <p align="center">
