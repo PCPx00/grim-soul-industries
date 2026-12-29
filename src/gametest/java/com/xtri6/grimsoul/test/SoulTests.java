@@ -458,6 +458,19 @@ public class SoulTests {
    }
 
    @GameTest(template = "empty")
+   public static void soulArmorTakesNoTrim(GameTestHelper helper) {
+      ItemStack chest = new ItemStack(Registration.SOUL_CHESTPLATE.get());
+      helper.assertFalse(chest.is(net.minecraft.tags.ItemTags.TRIMMABLE_ARMOR), "Soul Steel armor must not be trimmable");
+      var access = helper.getLevel().registryAccess();
+      var material = access.registryOrThrow(net.minecraft.core.registries.Registries.TRIM_MATERIAL).holders().findFirst().orElseThrow();
+      var pattern = access.registryOrThrow(net.minecraft.core.registries.Registries.TRIM_PATTERN).holders().findFirst().orElseThrow();
+      chest.set(net.minecraft.core.component.DataComponents.TRIM, new net.minecraft.world.item.armortrim.ArmorTrim(material, pattern));
+      chest.inventoryTick(helper.getLevel(), helper.spawn(net.minecraft.world.entity.EntityType.HUSK, 1, 2, 1), 38, false);
+      helper.assertFalse(chest.has(net.minecraft.core.component.DataComponents.TRIM), "an old trim must come off");
+      helper.succeed();
+   }
+
+   @GameTest(template = "empty")
    public static void fullSoulArmorStopsWitherAndDarkness(GameTestHelper helper) {
       LivingEntity husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 1, 4));
       husk.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Registration.SOUL_HELMET.get()));

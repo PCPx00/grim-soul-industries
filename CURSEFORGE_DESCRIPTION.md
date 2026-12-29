@@ -91,7 +91,7 @@ Both are a quarter bigger than normal, send out a soul pulse every 8 seconds and
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/13_ritual.jpg" width="900" alt="The Soulbound Wither above the forge" />
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/18_soul_warden.jpg" width="900" alt="The Soulbound Warden roaring" />
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/18_soul_warden.jpg" width="900" alt="The Soulbound Warden facing a player in Soul Steel armor" />
 
 **Soul Scythe**  
 A netherite sword and a Wither Heart make the scythe. A Warden Heart awakens it.
@@ -105,7 +105,7 @@ A netherite sword and a Wither Heart make the scythe. A Warden Heart awakens it.
 | **Soul Card data per kill** | 2 | **5** |
 | **Special** | | **Wither on every hit, and a Soul Wave on right-click** |
 
-**Soul Steel armor** · Better than netherite and always soulbound. The full set stops Wither and Darkness.
+**Soul Steel armor** · A horned hood with a skull mask, an open ribcage around a burning soul, spiked shoulders and a torn coat, all glowing in the dark. Better than netherite and always soulbound. The full set stops Wither and Darkness.
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/14_soul_gear.jpg" width="900" alt="Soul Steel armor and the Awakened Soul Scythe" />
 

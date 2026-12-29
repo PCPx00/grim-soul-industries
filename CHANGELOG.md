@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.4 — Soul Steel armor, remade
+
+- **Soul Steel armor** is now a real 3D set in dark purple: a horned hood with a skull mask and burning eyes, an open ribcage around a soul core, spiked shoulders, clawed gauntlets, bone knees, clawed boots and a torn coat that moves when you walk. The eyes, core, cracks and coat edges glow in the dark and pulse. It looks the same on armor stands and on mobs that wear it.
+- New glowing, animated icons for all four armor pieces, Soul Steel, Soul Plating, the Soul Tether, the Wither Heart and Warden Heart (both beat) and both sigils.
+- Smithing trims no longer fit the new 3D armor, so Soul Steel armor can't be trimmed anymore. A trim you already put on it comes off.
+
 ## 2.4.3 — New logo
 
 - A new logo and description in the mod list.

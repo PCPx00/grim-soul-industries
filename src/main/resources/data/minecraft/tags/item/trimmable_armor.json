@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "grimsoul:soul_helmet",
+    "grimsoul:soul_chestplate",
+    "grimsoul:soul_leggings",
+    "grimsoul:soul_boots"
+  ]
+}

@@ -9,6 +9,11 @@ import com.xtri6.grimsoul.generator.GeneratorFuel;
 import com.xtri6.grimsoul.item.DataCoreItem;
 import com.xtri6.grimsoul.item.GuideBookItem;
 import java.util.Locale;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -59,6 +64,7 @@ public class GrimSoulClient {
       modBus.addListener(GrimSoulClient::clientSetup);
       modBus.addListener(Fx::registerModels);
       modBus.addListener(ModelIds::register);
+      modBus.addListener(EntityRenderersEvent.AddLayers.class, SoulArmorGlowLayer::addTo);
       NeoForge.EVENT_BUS.addListener(GrimSoulClient::addFuelTooltip);
       NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, LegendaryTooltip::onTooltip);
       NeoForge.EVENT_BUS.addListener(LegendaryTooltip::onColor);
@@ -146,6 +152,18 @@ public class GrimSoulClient {
             return this.renderer;
          }
       }, Registration.SOUL_SCYTHE.get(), Registration.AWAKENED_SOUL_SCYTHE.get());
+      event.registerItem(new IClientItemExtensions() {
+         @Override
+         public HumanoidModel<?> getHumanoidArmorModel(LivingEntity wearer, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
+            SoulArmorModel model = SoulArmorModel.get(slot);
+            if (model == null) {
+               return original;
+            }
+
+            model.hang(original, wearer);
+            return model;
+         }
+      }, Registration.SOUL_HELMET.get(), Registration.SOUL_CHESTPLATE.get(), Registration.SOUL_LEGGINGS.get(), Registration.SOUL_BOOTS.get());
    }
 
    private static void registerRenderers(RegisterRenderers event) {
