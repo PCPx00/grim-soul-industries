@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.3 — New logo
+
+- A new logo and description in the mod list.
+- New banners, pictures and text on GitHub, CurseForge and Modrinth.
+
 ## 2.4.2 — Bug fixes
 
 - Mobs that die from the Awakened Soul Scythe's Wither effect now fill Soul Cards and heal you, like any other scythe kill. Before, the effect could steal your kill.

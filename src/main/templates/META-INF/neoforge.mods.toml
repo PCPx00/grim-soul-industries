@@ -7,11 +7,14 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 logoFile="grimsoul_logo.png"
+logoBlur=false
 authors="xTri6"
 credits="Made by xTri6 for the Nine Craft modpack."
 description='''
-Mob farming from early game to endgame: the Reaper Block, Reaper's Lantern, Spawner, Generator,
-Energy Cell, Soul Cards and the Virtualization Chamber, all in one mod.
+Kill. Capture. Spawn. Virtualize. Then forge what's left of their souls.
+
+A complete mob-farming tech line: laser grinders, spawners, power from mob drops, virtual farms with no
+mobs in the world, a Soul Forge that builds itself, two soul bosses and a legendary scythe.
 '''
 
 [[dependencies.${mod_id}]]

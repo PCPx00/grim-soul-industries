@@ -1,131 +1,145 @@
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/hero.gif" width="1000" alt="Grim Soul Industries" />
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/badge_neoforge.gif" width="240" alt="NeoForge 1.21.1" /> <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/badge_machines.gif" width="240" alt="9 machines" /> <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/badge_cards.gif" width="240" alt="18 cards" /> <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/badge_tiers.gif" width="240" alt="5 soul tiers" />
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/badge_neoforge.gif" width="215" alt="NeoForge 1.21.1" /> <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/badge_machines.gif" width="215" alt="9 machines" /> <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/badge_cards.gif" width="215" alt="18 cards" /> <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/badge_tiers.gif" width="215" alt="2 soul bosses" />
 
-[<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/b_download.gif" width="270" alt="Download" />](https://www.curseforge.com/minecraft/mc-mods/grim-soul-industries/files) [<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/b_github.gif" width="270" alt="Source code" />](https://github.com/PCPx00/grim-soul-industries) [<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/b_issues.gif" width="270" alt="Report a bug" />](https://github.com/PCPx00/grim-soul-industries/issues)
+[<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/b_download.gif" width="290" alt="Download" />](https://www.curseforge.com/minecraft/mc-mods/grim-soul-industries/files) [<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/b_github.gif" width="290" alt="Source code" />](https://github.com/PCPx00/grim-soul-industries) [<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/b_issues.gif" width="290" alt="Report a bug" />](https://github.com/PCPx00/grim-soul-industries/issues)
 
-**Kill. Capture. Spawn. Virtualize.**
+**Kill. Capture. Spawn. Virtualize. Then forge what's left of their souls.**
 
-**Grim Soul Industries** is a complete mob-farming tech line for **NeoForge 1.21.1**. It starts with a laser grinder you can build on day one and ends with a farm that has no mobs in it at all.
+**Grim Soul Industries** is a complete mob-farming tech line for **NeoForge 1.21.1**. You start with one machine that shoots purple lasers at mobs. You end with a farm that has no mobs in it at all, a living forge that builds itself, and two bosses that really don't like you.
 
-You fire purple lasers with the **Reaper Block**, catch any creature in a **Reaper's Lantern** and spawn it on demand with the **Reaper Spawner**. The **Reaper Generator** burns the drops for power. At the end, the **Reaper Virtualization Chamber** replaces the whole farm. It rolls a mob's *real* loot table, modded drops included, and **never spawns a single entity**.
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/forge_build.gif" width="900" alt="The Soul Forge building itself" />
 
-One mod, one look, one progression path. No lag and no messy cobbled-together farms.
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_new.gif" width="900" alt="What's new in 2.4" />
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/showcase_chambers.gif" width="600" alt="Virtualization Chambers in action" />
+- **The Soul Forge is alive.** Place the last casing and the cube tumbles together, melts down and builds itself into one huge machine. Four arms hammer whatever you put in it.
+- **Two real bosses.** The Soulbound Wither and the Soulbound Warden have their own looks, their own attack and their own loot.
+- **A legendary scythe.** The Awakened Soul Scythe glows, pulses, withers everything it hits and throws a wave of souls.
+- **Made for modpacks.** Scythe damage, boss health and nearly everything else is in the config.
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_tier1.gif" width="900" alt="Tier I - Reaping" />
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_tier1.gif" width="900" alt="Tier I: Reaping" />
 
 **Reaper Block**  
-The heart of the line. It fires visible purple lasers at every mob in its work area.
+The heart of every farm. It fires lasers at each mob in its work area and picks up the drops.
 
-- **Targets:** Hostile, Friendly, Players or All, with a searchable mob filter, an item filter and a void list.
-- **Storage:** up to 54 slots, auto-eject on any side and a magnet you can switch on or off.
-- **Farm stats:** kills, items and XP per hour, and its most killed mobs.
-- **Safe to place:** it starts **off** and **hostile-only**, so it never zaps you.
+- Aim it at hostile mobs, friendly mobs, players or everything, with a searchable mob filter.
+- Holds up to 54 slots, with an item filter, a void list, a magnet and auto-eject on any side.
+- Shows kills, items and XP per hour, and which mobs die the most.
+- Starts switched **off** and set to hostile mobs only, so it never surprises you.
 
-**Reaper's Lantern**  
-Right-click a mob to trap its soul inside. Right-click a block to let it out.
+**Reaper's Lantern** · Right-click a mob to trap it. Right-click a block to let it out.
 
-**Reaper Fan**  
-Pushes mobs into your kill zone. The push area is adjustable.
+**Reaper Fan** · Blows mobs into your kill zone. You decide how far and how wide.
 
-**Reaper XP Tank**  
-Stores experience as Liquid Experience (20 mB = 1 XP) and pulls in nearby orbs. Works with pipes and AE2.
+**Reaper XP Tank** · Pulls in XP orbs and stores them as a liquid. Works with pipes and AE2.
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_tier2.gif" width="900" alt="Tier II - Spawning &amp; Power" />
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_tier2.gif" width="900" alt="Tier II: Spawning and Power" />
 
 **Reaper Spawner**  
-Spawns any mob you've captured.
-
-- It charges FE up to each spawn, so slow setups still work, they just wait.
-- Pauses at **30 of its own mobs** by default, and only spawns on solid ground.
-- **Adjustable spawn area:** move and resize it on every axis, down to a single block, to spawn mobs exactly where you want them.
-- Cards can make it ignore light or skip every spawn rule, and the **No AI** card makes spawned mobs stand still and never attack.
+Spawns any mob you've caught, up to 20 at a time, in an area you can shrink down to a single block. Low on power? It simply waits until it has enough. Cards can make it ignore light or spawn rules, and the **No AI** card makes mobs stand still and never fight back.
 
 **Reaper Generator**  
-Turns mob drops into FE, from rotten flesh all the way up to nether stars. It has per-side item and energy settings, pass-through lets a farm's whole output run through it, and a **charge slot** tops up your FE tools and gear.
+Burns mob drops for power, from rotten flesh to nether stars. Let your whole farm's loot run through it and it takes only what it can burn.
 
 **Reaper Energy Cell**  
-**10,000,000 FE** of storage with per-side In / Out / Off and its own **charge slot**. It keeps its charge when you break it, so a picked-up cell doubles as a **portable battery**.
+Stores **10,000,000 FE** and keeps its charge when you break it, so it's also a battery you can carry.
 
-**Soul Tether**  
-Links Spawners and Fans to a Reaper Block, so the whole farm shares one work area. Move the Reaper's area and they follow.
+**Soul Tether** · Links Spawners and Fans to one Reaper Block. Move the Reaper's area and they all follow.
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_tier3.gif" width="900" alt="Tier III - Virtualization" />
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/11_farm.jpg" width="900" alt="A Reaper Block farm feeding a Soul Forge" />
+
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_tier3.gif" width="900" alt="Tier III: Virtualization" />
 
 **Reaper Soul Card**  
-Bind it to a mob and grow it through five ranks:
+Bind it to a mob, then kill that mob to raise the card through five ranks. Higher ranks succeed more often and drop more.
 
-> **Hollow → Whispering → Restless → Wraithbound → Soulforged**
-
-Each rank makes chamber runs succeed more often, and the higher ranks add Looting and a chance of double drops. Reaching *Soulforged* takes real effort.
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/soul_ranks.png" width="900" alt="Hollow, Whispering, Restless, Wraithbound, Soulforged" />
 
 **Reaper Virtualization Chamber**  
-Runs the mob's real death drops, including drops other mods add, with **no entity in the world**. Add the **Player Kill** card for player-only loot like wither skeleton skulls and blaze rods.
+Runs a mob's **real** drops, including drops that other mods add, without spawning anything. That means no lag. Its Loot Dossier shows average drops, success chance and XP before you start.
 
-**Reaper Output Crate**  
-54 slots with void overflow, so your chambers never stall.
+**Reaper Output Crate** · 54 slots that void what doesn't fit, so your chambers never stop.
 
-The **Loot Dossier** on the chamber shows a mob's average drops, success chance and XP per kill before you run it for real.
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/15_chambers.jpg" width="900" alt="Virtualization Chambers at dusk" />
 
-**Soul Forge**  
-An endgame workshop built as a 3x3x3 cube of Soul Forge Casing, with a shaft above the forge. Finish the cube and it **builds itself into one big machine**, with four arms that hammer your item in a glowing core. Forge spawn eggs from Soulforged Soul Cards, make **Boss Core** cards from Soulforged boss cards, and make items soulbound so they stay in your inventory when you die. It also forges rare materials like Echo Shards and Totems of Undying, takes pipes on every side, and lets modpacks add recipes with a data pack.
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_forge.gif" width="900" alt="Tier IV: The Soul Forge" />
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/17_soul_forge.jpg" width="900" alt="The finished Soul Forge at work" />
+Build a 3x3x3 cube of Soul Forge Casing around the forge, leave the shaft above it open, and watch it assemble itself. In its core you can make:
 
-## Soul Essence, rituals and Soul gear
+- **Spawn eggs** from Soulforged Soul Cards
+- **Boss Core** and **Parallel** cards
+- **Soulbound** gear that stays with you when you die
+- Echo Shards, Totems of Undying and other rare things
+- Anything you add yourself with a [data pack](https://github.com/PCPx00/grim-soul-industries/blob/main/docs/SOUL_FORGE_RECIPES.md)
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/13_ritual.jpg" width="900" alt="A boss ritual at the Soul Forge" />
+It runs on power and **Soul Essence**, which every Reaper Block kill leaves behind. Put the Reaper Block's back against the forge and it fills by itself. Pipes fit on every side.
 
-**Soul Essence**  
-Every mob a Reaper Block kills leaves Soul Essence. Put the Reaper Block's back against the Soul Forge and it fills by itself, or use any fluid pipe. The strongest recipes and every ritual run on it.
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/17_soul_forge.jpg" width="900" alt="The Soul Forge at work" />
+
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_rituals.gif" width="900" alt="Rituals and Soul Gear" />
 
 **Boss rituals**  
-Use a **Wither Sigil** or **Warden Sigil** on a finished Soul Forge. Ten seconds later the **Soulbound Wither** or **Soulbound Warden** answers: bigger and meaner, with a soul pulse, its own drops and 5 times the XP. Reaper Blocks can't touch it, so bring good gear.
+Use a **Wither Sigil** or a **Warden Sigil** on a finished forge. Ten seconds later, something answers.
+
+| | Soulbound Wither | Soulbound Warden |
+| --- | --- | --- |
+| **Health** | 600 | 800 |
+| **Looks like** | Three horned heads around a burning core | Tusks, claws and a heart you can see beating |
+| **Drops** | Wither Heart, extra Nether Stars | Warden Heart, Echo Shards |
+
+Both are a quarter bigger than normal, send out a soul pulse every 8 seconds and give 5 times the XP. Reaper Blocks can't touch them. You'll have to do it yourself.
+
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/13_ritual.jpg" width="900" alt="The Soulbound Wither above the forge" />
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/18_soul_warden.jpg" width="900" alt="The Soulbound Warden roaring" />
 
 **Soul Scythe**  
-Forged from a netherite sword and a Wither Heart. It hits every hostile mob around the target, heals you on kills and fills Soul Cards faster. A Warden Heart awakens it into a **legendary** weapon: a pulsing blade, 30 attack damage, Wither on every hit and a **Soul Wave**. All of its numbers are in the config.
+A netherite sword and a Wither Heart make the scythe. A Warden Heart awakens it.
 
-**Soul Steel armor**  
-Better than netherite, always soulbound, and the full set makes you immune to Wither and Darkness.
+| | Soul Scythe | Awakened Soul Scythe |
+| --- | --- | --- |
+| **Damage** | 12 | **30** |
+| **Attacks per second** | 1.2 | **1.6** |
+| **Hits mobs around the target** | 50% damage | **75% damage** |
+| **Heals per kill** | 1 heart | **3 hearts** |
+| **Soul Card data per kill** | 2 | **5** |
+| **Special** | | **Wither on every hit, and a Soul Wave on right-click** |
+
+**Soul Steel armor** · Better than netherite and always soulbound. The full set stops Wither and Darkness.
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/14_soul_gear.jpg" width="900" alt="Soul Steel armor and the Awakened Soul Scythe" />
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_cards.gif" width="900" alt="18 Upgrade Cards" />
 
-Every card has its own hand-made art and a per-machine limit.
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/cards.png" width="900" alt="Speed, Range, Damage, Looting, Player Kill, Storage, Void, Fire Aspect, Beheading, Harvest, Count, Efficiency, No Player Needed, Ignore Light, Ignore Spawn Conditions, No AI, Boss Core and Parallel" />
 
-Speed · Range · Damage · Looting · Player Kill · Storage · Void · Fire Aspect · Beheading · Harvest · Count · No Player Needed · Ignore Light · Ignore Spawn Conditions · No AI · Efficiency · Boss Core · Parallel
+Empty slots show a faint picture of the card that goes there, so you never have to guess.
 
-Empty card slots show a grayed-out preview of the card they take.
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_polish.gif" width="900" alt="Extras" />
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_polish.gif" width="900" alt="Polish &amp; Features" />
-
-- **Layered 3D machines with animations:** floating soul crystals, spinning fan blades, soul rings, energy arcs and hologram scans. They look great with shaders.
-- **Three GUI styles:** *Reaper* (light gray and purple), *Vanilla* and *Dark*. Switch with one click from any machine screen.
-- **Grim Soul Codex:** an in-game guide book with every machine, card and recipe, from the basics to Virtualization. Every player gets one on first join.
-- **33 advancements:** a Grim Soul tab with counters for kills, placements, virtual kills, forge crafts and rituals, plus four legendary challenges: Wither Bane, Warden's Harvest, Dragon's Heir and Legendary Machinist.
-- **Its own sounds**, with subtitles.
+- **Grim Soul Codex:** a guide book with every machine, card and recipe. Everyone gets one when they first join.
+- **33 advancements,** including four legendary ones that take real work.
+- **Three screen styles:** Reaper, Vanilla and Dark. Switch with one click.
 - **Five languages:** English, Spanish, Brazilian Portuguese, German and French, guide book included.
-- **Charge slots:** the Generator and Energy Cell charge any FE item from other mods.
-- **Works with your tech:** any Forge Energy mod, Mekanism, Pipez, AE2, Refined Storage and plain hoppers.
-- **FTB Quests chapter:** ready to drop into a modpack, on GitHub.
-- **Fully configurable:** `config/grimsoul-common.toml`, including scythe damage and boss strength. Generator fuels are data-driven, so pack makers can add their own with a datapack.
+- **Custom sounds** with subtitles, and animated 3D machines that look great with shaders.
+- **Plays well with others:** anything that uses Forge Energy, plus Mekanism, Pipez, AE2, Refined Storage and plain hoppers.
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_info.gif" width="900" alt="Requirements &amp; Modpacks" />
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_info.gif" width="900" alt="Requirements and Modpacks" />
 
-- Minecraft **1.21.1**, NeoForge **21.1.0+**
-- Needed on **both client and server**.
+- Minecraft **1.21.1** with NeoForge **21.1.0** or newer
+- Install it on **both the client and the server**
 
-**Yes, you can use it in your modpack** on CurseForge or Modrinth. A credit link back here is appreciated.
+**Making a modpack?** Go ahead, on CurseForge or Modrinth. A link back here is appreciated.
 
-Grim Soul Industries was made for, and first shipped in, the **Nine Craft** modpack. 💜
+- Settings are in `config/grimsoul-common.toml`. Ship the same file to servers and players.
+- Generator fuels and Soul Forge recipes can be changed with a data pack.
+- There's a ready-made [FTB Quests chapter](https://github.com/PCPx00/grim-soul-industries/tree/main/ftbquests).
+- For quests and scripts, the bosses are `grimsoul:soul_wither` and `grimsoul:soul_warden`.
 
-Found a bug or have an idea? [Open an issue on GitHub](https://github.com/PCPx00/grim-soul-industries/issues).
+Made for the **Nine Craft** modpack, where it first shipped.
 
-© 2026 xTri6. All Rights Reserved. You're free to play it, record it, stream it and put it in modpacks. Please don't re-upload the jar or reuse the code or art elsewhere. Full terms are on the License page.
+Found a bug or have an idea? [Tell me on GitHub](https://github.com/PCPx00/grim-soul-industries/issues).
+
+© 2026 xTri6. All Rights Reserved. Play it, record it, stream it and put it in modpacks. Please don't re-upload the jar or reuse the code or art. Full terms are on the License page.
 
 *Not affiliated with Mojang Studios or Microsoft.*
