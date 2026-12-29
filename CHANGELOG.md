@@ -1,21 +1,11 @@
 # Changelog
 
-## 2.4.5 — Readable logo
-
-- New block lettering on the logo in the mod list. No more letters running into each other.
-- Same lettering on every banner and button on GitHub, CurseForge and Modrinth, plus a Discord banner.
-
 ## 2.4.4 — Soul Steel armor, remade
 
 - **Soul Steel armor** is now a real 3D set in dark purple: a horned hood with a skull mask and burning eyes, an open ribcage around a soul core, spiked shoulders, clawed gauntlets, bone knees, clawed boots and a torn coat that moves when you walk. The eyes, core, cracks and coat edges glow in the dark and pulse. It looks the same on armor stands and on mobs that wear it.
 - New glowing, animated icons for all four armor pieces, Soul Steel, Soul Plating, the Soul Tether, the Wither Heart and Warden Heart (both beat) and both sigils.
 - The sigils no longer have the enchantment shimmer, which hid their art. They glow on their own now.
 - Smithing trims no longer fit the new 3D armor, so Soul Steel armor can't be trimmed anymore. A trim you already put on it comes off.
-
-## 2.4.3 — New logo
-
-- A new logo and description in the mod list.
-- New banners, pictures and text on GitHub, CurseForge and Modrinth.
 
 ## 2.4.2 — Bug fixes
 
@@ -85,7 +75,6 @@
 
 - **Reaper Block, less lag:** loot, heads, harvested items and XP from its own kills go straight inside. They no longer land on the ground first. Filters and void rules work the same.
 - **Soul Steel:** one Netherite Ingot and one Nether Star now make 2, so a full Soul Forge costs about half as much.
-- **Stress test:** `./gradlew runGameTestServer` also prints what each machine costs the server.
 
 ## 2.2.0 — Mob filter, forge recipes and parallel runs
 
