@@ -118,6 +118,8 @@ A netherite sword and a Wither Heart make the scythe. A Warden Heart awakens it.
 
 <p align="center"><img src="docs/gallery/14_soul_gear.jpg" width="85%" alt="Soul Steel armor and the Awakened Soul Scythe" /></p>
 
+<p align="center"><img src="docs/gallery/19_soul_items.gif" width="85%" alt="Soul Steel armor, Soul Steel, Soul Plating, boss hearts, sigils and the Soul Tether" /></p>
+
 <p align="center"><img src="docs/gifs/h_cards.gif" width="100%" alt="18 Upgrade Cards" /></p>
 
 <p align="center"><img src="docs/cards.png" width="85%" alt="Speed, Range, Damage, Looting, Player Kill, Storage, Void, Fire Aspect, Beheading, Harvest, Count, Efficiency, No Player Needed, Ignore Light, Ignore Spawn Conditions, No AI, Boss Core and Parallel" /></p>
@@ -141,6 +143,7 @@ Empty slots show a faint picture of the card that goes there, so you never have 
 | ![](docs/gallery/12_soul_essence.jpg) | ![](docs/gallery/03_scythe_dusk.jpg) |
 | ![](docs/gallery/06_gui_virtualization.png) | ![](docs/gallery/08_gui_reaper.png) |
 | ![](docs/gallery/07_gui_generator.png) | ![](docs/gallery/16_gui_farm_stats.jpg) |
+| ![](docs/gallery/20_soul_armor_night.jpg) | ![](docs/gallery/21_soul_armor_back.jpg) |
 
 <p align="center"><img src="docs/gifs/h_info.gif" width="100%" alt="Requirements and Modpacks" /></p>
 

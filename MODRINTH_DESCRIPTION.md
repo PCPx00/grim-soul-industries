@@ -109,6 +109,8 @@ A netherite sword and a Wither Heart make the scythe. A Warden Heart awakens it.
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/14_soul_gear.jpg" width="900" alt="Soul Steel armor and the Awakened Soul Scythe" />
 
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gallery/19_soul_items.gif" width="900" alt="Soul Steel armor, Soul Steel, Soul Plating, boss hearts, sigils and the Soul Tether" />
+
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_cards.gif" width="900" alt="18 Upgrade Cards" />
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/cards.png" width="900" alt="Speed, Range, Damage, Looting, Player Kill, Storage, Void, Fire Aspect, Beheading, Harvest, Count, Efficiency, No Player Needed, Ignore Light, Ignore Spawn Conditions, No AI, Boss Core and Parallel" />
