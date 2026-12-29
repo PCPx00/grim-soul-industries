@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Con
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -60,7 +61,7 @@ public class SoulForgeRenderer implements BlockEntityRenderer<SoulForgeBlockEnti
 
       ForgeAnimation animation = be.getAnimation();
       Frame frame = new Frame(animation, partialTick);
-      int light = LevelRenderer.getLightColor(be.getLevel(), be.getBlockPos().above(3));
+      int light = brightest(be);
       poses.pushPose();
       poses.translate(0.5F, 0.0F, 0.5F);
       if (frame.build < 30.0F) {
@@ -76,6 +77,21 @@ public class SoulForgeRenderer implements BlockEntityRenderer<SoulForgeBlockEnti
       this.item(be, frame, poses, buffers);
       this.lights(frame, poses, Fx.additive(buffers));
       poses.popPose();
+   }
+
+   /** The machine's own blocks can be dark, and so can a ceiling right on top of it, so look all around for light. */
+   private static int brightest(SoulForgeBlockEntity be) {
+      BlockPos pos = be.getBlockPos();
+      int block = 7;
+      int sky = 0;
+
+      for (BlockPos spot : new BlockPos[]{pos.above(), pos.above(3), pos.offset(2, 1, 0), pos.offset(-2, 1, 0), pos.offset(0, 1, 2), pos.offset(0, 1, -2)}) {
+         int light = LevelRenderer.getLightColor(be.getLevel(), spot);
+         block = Math.max(block, LightTexture.block(light));
+         sky = Math.max(sky, LightTexture.sky(light));
+      }
+
+      return LightTexture.pack(block, sky);
    }
 
    /** The 25 casings tumble into the middle, melt down, and become the machine. */
@@ -239,6 +255,7 @@ public class SoulForgeRenderer implements BlockEntityRenderer<SoulForgeBlockEnti
             poses.mulPose(Axis.ZP.rotationDegrees(30.0F * i + f.spin * 0.7F));
             move(poses, 0.0F, 11.0F + 26.0F * far + 1.5F * f.rite, 0.0F);
             poses.mulPose(Axis.XP.rotationDegrees(280.0F * far));
+            poses.scale(1.0F, 1.0F, 1.0F + 0.02F * (i % 2)); // neighbors overlap, so they must not be flush
             this.draw(p, "ring_" + i % 4, power * (0.6F + 0.4F * Mth.sin(f.age * 0.16F - i * 0.52F)));
             poses.popPose();
          }
@@ -254,6 +271,7 @@ public class SoulForgeRenderer implements BlockEntityRenderer<SoulForgeBlockEnti
             poses.mulPose(Axis.XP.rotationDegrees(20.0F + 10.0F * Mth.sin(f.age * 0.04F + 2.0F)));
             poses.mulPose(Axis.ZP.rotationDegrees(40.0F * i - f.spin * 1.1F));
             move(poses, 0.0F, 7.6F + 22.0F * far, 0.0F);
+            poses.scale(1.0F, 1.0F, 1.0F + 0.02F * (i % 3));
             this.draw(p, "small_ring", power * 0.85F);
             poses.popPose();
          }

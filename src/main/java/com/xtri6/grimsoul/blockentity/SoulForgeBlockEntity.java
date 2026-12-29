@@ -637,6 +637,11 @@ public class SoulForgeBlockEntity extends BlockEntity implements MenuProvider {
       for (int i = 0; i < this.items.getSlots(); i++) {
          Containers.dropItemStack(level, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ(), this.items.getStackInSlot(i).copy());
       }
+
+      if (this.ritual != null) {
+         Containers.dropItemStack(level, (double)pos.getX(), (double)pos.getY(), (double)pos.getZ(), this.ritual.sigil());
+         this.ritual = null;
+      }
    }
 
    protected void saveAdditional(CompoundTag tag, Provider registries) {

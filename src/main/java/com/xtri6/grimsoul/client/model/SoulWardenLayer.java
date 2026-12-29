@@ -38,14 +38,14 @@ public final class SoulWardenLayer {
          "left_ribcage",
          CubeListBuilder.create()
             .texOffs(192, 0).mirror()
-            .addBox(-7.0F, -11.0F, -0.1F, 9.0F, 21.0F, 0.0F, new CubeDeformation(0.05F)).mirror(false),
+            .addBox(-7.0F, -11.0F, -0.1F, 9.0F, 21.0F, 0.0F, new CubeDeformation(0.09F)).mirror(false),
          PartPose.offset(7.0F, -2.0F, -4.0F)
       );
       bodyPart.addOrReplaceChild(
          "back_spike_0",
          CubeListBuilder.create()
             .texOffs(178, 40)
-            .addBox(-2.0F, -6.05F, -2.0F, 4.0F, 6.05F, 4.0F)
+            .addBox(-2.0F, -6.05F, -2.0F, 4.0F, 6.05F, 4.0F, new CubeDeformation(0.03F))
             .texOffs(38, 62)
             .addBox(-1.0F, -11.0F, -1.0F, 2.0F, 4.95F, 2.0F),
          PartPose.offsetAndRotation(0.0F, -11.0F, 6.0F, -1.0821F, 0.0F, 0.0F)
@@ -63,7 +63,7 @@ public final class SoulWardenLayer {
          "back_spike_2",
          CubeListBuilder.create()
             .texOffs(88, 49)
-            .addBox(-2.0F, -6.05F, -2.0F, 4.0F, 6.05F, 4.0F)
+            .addBox(-2.0F, -6.05F, -2.0F, 4.0F, 6.05F, 4.0F, new CubeDeformation(0.03F))
             .texOffs(46, 62)
             .addBox(-1.0F, -11.0F, -1.0F, 2.0F, 4.95F, 2.0F),
          PartPose.offsetAndRotation(0.0F, -1.0F, 6.0F, -0.8378F, 0.0F, 0.0F)
@@ -72,7 +72,7 @@ public final class SoulWardenLayer {
          "back_spike_3",
          CubeListBuilder.create()
             .texOffs(134, 56)
-            .addBox(-2.0F, -4.4F, -2.0F, 4.0F, 4.4F, 4.0F)
+            .addBox(-2.0F, -4.4F, -2.0F, 4.0F, 4.4F, 4.0F, new CubeDeformation(0.06F))
             .texOffs(198, 64)
             .addBox(-1.0F, -8.0F, -1.0F, 2.0F, 3.6F, 2.0F),
          PartPose.offsetAndRotation(0.0F, 4.0F, 6.0F, -0.6981F, 0.0F, 0.0F)
@@ -197,7 +197,7 @@ public final class SoulWardenLayer {
             .texOffs(0, 0)
             .addBox(-4.0F, 0.0F, -4.0F, 8.0F, 28.0F, 8.0F)
             .texOffs(64, 32)
-            .addBox(-5.0F, -1.5F, -5.0F, 10.0F, 7.0F, 10.0F)
+            .addBox(-5.0F, -1.5F, -5.0F, 10.0F, 7.0F, 10.0F, new CubeDeformation(0.05F))
             .texOffs(210, 0)
             .addBox(-4.6F, 17.0F, -4.6F, 9.2F, 9.0F, 9.2F),
          PartPose.offset(-13.0F, -13.0F, 1.0F)
@@ -269,7 +269,7 @@ public final class SoulWardenLayer {
             .texOffs(32, 0)
             .addBox(-4.0F, 0.0F, -4.0F, 8.0F, 28.0F, 8.0F)
             .texOffs(0, 36)
-            .addBox(-5.0F, -1.5F, -5.0F, 10.0F, 7.0F, 10.0F)
+            .addBox(-5.0F, -1.5F, -5.0F, 10.0F, 7.0F, 10.0F, new CubeDeformation(0.05F))
             .texOffs(210, 19)
             .addBox(-4.6F, 17.0F, -4.6F, 9.2F, 9.0F, 9.2F),
          PartPose.offset(13.0F, -13.0F, 1.0F)
@@ -341,7 +341,7 @@ public final class SoulWardenLayer {
             .texOffs(174, 21)
             .addBox(-3.1F, 0.0F, -3.0F, 6.0F, 13.0F, 6.0F)
             .texOffs(104, 45)
-            .addBox(-3.6F, 9.0F, -3.6F, 7.0F, 4.0F, 7.2F)
+            .addBox(-3.6F, 9.0F, -3.6F, 7.0F, 4.0F, 7.2F, new CubeDeformation(0.05F))
             .texOffs(198, 70)
             .addBox(-2.5F, 11.0F, -6.0F, 1.2F, 2.0F, 2.6F)
             .texOffs(208, 70)
@@ -356,7 +356,7 @@ public final class SoulWardenLayer {
             .texOffs(122, 26)
             .addBox(-2.9F, 0.0F, -3.0F, 6.0F, 13.0F, 6.0F)
             .texOffs(0, 53)
-            .addBox(-3.4F, 9.0F, -3.6F, 7.0F, 4.0F, 7.2F)
+            .addBox(-3.4F, 9.0F, -3.6F, 7.0F, 4.0F, 7.2F, new CubeDeformation(0.05F))
             .texOffs(0, 71)
             .addBox(-2.7F, 11.0F, -6.0F, 1.2F, 2.0F, 2.6F)
             .texOffs(10, 71)

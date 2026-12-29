@@ -1,6 +1,7 @@
 package com.xtri6.grimsoul.client.model;
 
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -43,7 +44,7 @@ public final class SoulScytheLayer {
          "shaft_2",
          CubeListBuilder.create()
             .texOffs(8, 0)
-            .addBox(-0.75F, -0.3F, -0.75F, 1.5F, 6.2F, 1.5F),
+            .addBox(-0.75F, -0.3F, -0.75F, 1.5F, 6.2F, 1.5F, new CubeDeformation(0.02F)),
          PartPose.offsetAndRotation(0.0F, 5.4F, 0.0F, 0.0F, 0.0F, 0.1222F)
       );
       shaft0Part.addOrReplaceChild(
@@ -110,9 +111,9 @@ public final class SoulScytheLayer {
          "edge_1",
          CubeListBuilder.create()
             .texOffs(100, 9)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.0984F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.0984F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(106, 9)
-            .addBox(-0.2F, 0.05F, -0.388F, 1.0984F, 0.3F, 0.776F),
+            .addBox(-0.2F, 0.05F, -0.388F, 1.0984F, 0.3F, 0.776F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -4.2991F, 0.0F, 0.0F, 0.0F, -0.0614F)
       );
       PartDefinition blade2Part = blade1Part.addOrReplaceChild(
@@ -146,9 +147,9 @@ public final class SoulScytheLayer {
          "edge_3",
          CubeListBuilder.create()
             .texOffs(24, 10)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.1235F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.1235F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(30, 10)
-            .addBox(-0.2F, 0.05F, -0.364F, 1.1235F, 0.4373F, 0.728F),
+            .addBox(-0.2F, 0.05F, -0.364F, 1.1235F, 0.4373F, 0.728F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -4.3603F, 0.0F, 0.0F, 0.0F, 0.1699F)
       );
       PartDefinition blade4Part = blade3Part.addOrReplaceChild(
@@ -182,9 +183,9 @@ public final class SoulScytheLayer {
          "edge_5",
          CubeListBuilder.create()
             .texOffs(16, 11)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.2084F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.2084F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(76, 11)
-            .addBox(-0.2F, 0.05F, -0.34F, 1.2084F, 0.5669F, 0.68F),
+            .addBox(-0.2F, 0.05F, -0.34F, 1.2084F, 0.5669F, 0.68F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -4.049F, 0.0F, 0.0F, 0.0F, 0.314F)
       );
       PartDefinition blade6Part = blade5Part.addOrReplaceChild(
@@ -218,9 +219,9 @@ public final class SoulScytheLayer {
          "edge_7",
          CubeListBuilder.create()
             .texOffs(118, 11)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.2748F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.2748F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(0, 12)
-            .addBox(-0.2F, 0.05F, -0.316F, 1.2748F, 0.5869F, 0.632F),
+            .addBox(-0.2F, 0.05F, -0.316F, 1.2748F, 0.5869F, 0.632F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -3.5264F, 0.0F, 0.0F, 0.0F, 0.3147F)
       );
       PartDefinition blade8Part = blade7Part.addOrReplaceChild(
@@ -254,9 +255,9 @@ public final class SoulScytheLayer {
          "edge_9",
          CubeListBuilder.create()
             .texOffs(40, 12)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.3512F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.3512F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(46, 12)
-            .addBox(-0.2F, 0.05F, -0.292F, 1.3512F, 0.6157F, 0.584F),
+            .addBox(-0.2F, 0.05F, -0.292F, 1.3512F, 0.6157F, 0.584F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -2.9503F, 0.0F, 0.0F, 0.0F, 0.3221F)
       );
       PartDefinition blade10Part = blade9Part.addOrReplaceChild(
@@ -290,9 +291,9 @@ public final class SoulScytheLayer {
          "edge_11",
          CubeListBuilder.create()
             .texOffs(82, 12)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.4468F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.4468F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(88, 12)
-            .addBox(-0.2F, 0.05F, -0.268F, 1.4468F, 0.6648F, 0.536F),
+            .addBox(-0.2F, 0.05F, -0.268F, 1.4468F, 0.6648F, 0.536F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -2.2945F, 0.0F, 0.0F, 0.0F, 0.3447F)
       );
       PartDefinition blade12Part = blade11Part.addOrReplaceChild(
@@ -326,9 +327,9 @@ public final class SoulScytheLayer {
          "edge_13",
          CubeListBuilder.create()
             .texOffs(112, 13)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.6004F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.6004F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(118, 13)
-            .addBox(-0.2F, 0.05F, -0.244F, 1.6004F, 0.7825F, 0.488F),
+            .addBox(-0.2F, 0.05F, -0.244F, 1.6004F, 0.7825F, 0.488F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -1.493F, 0.0F, 0.0F, 0.0F, 0.4181F)
       );
       PartDefinition blade14Part = blade13Part.addOrReplaceChild(
@@ -362,9 +363,9 @@ public final class SoulScytheLayer {
          "edge_15",
          CubeListBuilder.create()
             .texOffs(42, 14)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.4216F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.4216F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(48, 14)
-            .addBox(-0.2F, 0.05F, -0.22F, 1.4216F, 0.6894F, 0.44F),
+            .addBox(-0.2F, 0.05F, -0.22F, 1.4216F, 0.6894F, 0.44F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -0.7F, 0.0F, 0.0F, 0.0F, 0.3838F)
       );
       PartDefinition hook0Part = collarPart.addOrReplaceChild(

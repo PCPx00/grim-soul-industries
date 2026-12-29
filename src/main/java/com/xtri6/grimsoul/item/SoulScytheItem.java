@@ -5,14 +5,18 @@ import com.xtri6.grimsoul.ModSounds;
 import com.xtri6.grimsoul.Registration;
 import java.util.List;
 import java.util.Locale;
+import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -80,6 +84,9 @@ public class SoulScytheItem extends SwordItem {
       if (attacker instanceof Player player && player.level() instanceof ServerLevel level) {
          double reach = value(this.awakened ? Config.AWAKENED_SWEEP_RANGE : Config.SCYTHE_SWEEP_RANGE);
          float damage = (float)(player.getAttributeValue(Attributes.ATTACK_DAMAGE) * value(this.awakened ? Config.AWAKENED_SWEEP : Config.SCYTHE_SWEEP));
+         // A half-ready swing is as weak for the mobs around as it is for the target.
+         float ready = player.getAttackStrengthScale(0.5F);
+         damage *= 0.2F + ready * ready * 0.8F;
          this.curse(target, player);
          if (damage > 0.0F) {
             for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(reach, 0.75, reach))) {
@@ -101,6 +108,21 @@ public class SoulScytheItem extends SwordItem {
       if (seconds > 0) {
          mob.addEffect(new MobEffectInstance(MobEffects.WITHER, seconds * 20, 1), player);
       }
+   }
+
+   /** The player to credit for a death: whoever dealt the last hit, or whoever's Awakened Scythe withered the mob away. */
+   @Nullable
+   public static ServerPlayer killer(LivingEntity mob, DamageSource source) {
+      if (source.getEntity() instanceof ServerPlayer player) {
+         return player;
+      }
+
+      return source.is(DamageTypes.WITHER)
+            && mob.getKillCredit() instanceof ServerPlayer player
+            && player.getMainHandItem().getItem() instanceof SoulScytheItem scythe
+            && scythe.awakened
+         ? player
+         : null;
    }
 
    /** Called when this weapon kills something. */

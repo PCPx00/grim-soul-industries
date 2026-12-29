@@ -208,7 +208,7 @@ public final class SoulWitherLayer {
          "spine_3",
          CubeListBuilder.create()
             .texOffs(12, 38)
-            .addBox(-1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 3.2F)
+            .addBox(-1.0F, -1.0F, 0.0F, 2.0F, 2.0F, 3.2F, new CubeDeformation(0.03F))
             .texOffs(60, 51)
             .addBox(-0.5F, -0.5F, 4.0F, 1.0F, 1.0F, 3.0F),
          PartPose.offsetAndRotation(1.5F, 8.7F, 2.6F, -0.9774F, 0.0F, 0.0F)
@@ -224,7 +224,7 @@ public final class SoulWitherLayer {
          "tail",
          CubeListBuilder.create()
             .texOffs(68, 13)
-            .addBox(0.0F, 0.0F, 0.0F, 3.0F, 6.0F, 3.0F),
+            .addBox(0.0F, 0.0F, 0.0F, 3.0F, 6.0F, 3.0F, new CubeDeformation(0.04F)),
          PartPose.offsetAndRotation(-2.0F, 16.7F, 1.5F, 0.8325F, 0.0F, 0.0F)
       );
       PartDefinition tailMidPart = tailPart.addOrReplaceChild(
@@ -318,7 +318,7 @@ public final class SoulWitherLayer {
          "brow_l",
          CubeListBuilder.create()
             .texOffs(0, 53)
-            .addBox(-2.3F, -1.0F, -0.9F, 4.6F, 1.6F, 1.4F),
+            .addBox(-2.3F, -1.0F, -0.9F, 4.6F, 1.6F, 1.4F, new CubeDeformation(0.03F)),
          PartPose.offsetAndRotation(2.1F, -1.6F, -4.0F, 0.0F, 0.0F, -0.4189F)
       );
       PartDefinition hornLaPart = centerHeadPart.addOrReplaceChild(

@@ -1,5 +1,7 @@
 package com.xtri6.grimsoul.test;
 
+import com.xtri6.grimsoul.item.SoulScytheItem;
+import net.minecraft.world.InteractionHand;
 import com.xtri6.grimsoul.GrimSoul;
 import com.xtri6.grimsoul.Config;
 import com.xtri6.grimsoul.Registration;
@@ -383,6 +385,41 @@ public class SoulTests {
       LivingEntity husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 1, 4));
       awakened.hurtEnemy(husk, helper.makeMockPlayer(GameType.SURVIVAL));
       helper.assertTrue(husk.hasEffect(MobEffects.WITHER), "the awakened scythe should wither its target");
+      helper.succeed();
+   }
+
+   @GameTest(template = "empty")
+   public static void breakingTheForgeDuringARitualGivesTheSigilBack(GameTestHelper helper) {
+      SoulForgeBlockEntity forge = buildForge(helper);
+      helper.startSequence()
+         .thenExecuteAfter(3, () -> {
+            fillEssence(forge, 16000);
+            for (int i = 0; i < 200; i++) {
+               forge.getEnergyHandler().receiveEnergy(1000000, false);
+            }
+
+            helper.assertTrue(forge.startRitual(SoulBoss.WITHER) == null, "the ritual should start");
+         })
+         .thenExecuteAfter(5, () -> helper.getLevel().destroyBlock(forge.getBlockPos(), false))
+         .thenExecuteAfter(2, () -> {
+            long sigils = helper.getEntities(EntityType.ITEM).stream().filter(i -> i.getItem().is(Registration.WITHER_SIGIL.get())).count();
+            helper.assertTrue(sigils == 1, "exactly one sigil should come back, found " + sigils);
+         })
+         .thenSucceed();
+   }
+
+   @GameTest(template = "empty")
+   public static void witheredKillsStillCountForTheAwakenedScythe(GameTestHelper helper) {
+      var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(helper.getLevel());
+      LivingEntity husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 1, 4));
+      var wither = helper.getLevel().damageSources().wither();
+      husk.setLastHurtByPlayer(player);
+      player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registration.SOUL_SCYTHE.get()));
+      helper.assertTrue(SoulScytheItem.killer(husk, wither) == null, "only the awakened scythe withers");
+      player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registration.AWAKENED_SOUL_SCYTHE.get()));
+      helper.assertTrue(SoulScytheItem.killer(husk, wither) == player, "a mob that withers away should count as the player's kill");
+      helper.assertTrue(SoulScytheItem.killer(husk, helper.getLevel().damageSources().lava()) == null, "lava kills are not the scythe's");
+      player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
       helper.succeed();
    }
 

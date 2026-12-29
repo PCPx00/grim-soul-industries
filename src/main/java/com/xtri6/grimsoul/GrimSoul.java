@@ -264,7 +264,8 @@ public class GrimSoul {
    }
 
    private void onLivingDeath(LivingDeathEvent event) {
-      if (event.getSource().getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)) {
+      ServerPlayer player = SoulScytheItem.killer(event.getEntity(), event.getSource());
+      if (player != null && !(player instanceof FakePlayer)) {
          EntityType<?> type = SoulBoss.cardType(event.getEntity());
          Inventory inventory = player.getInventory();
          int data = 1;

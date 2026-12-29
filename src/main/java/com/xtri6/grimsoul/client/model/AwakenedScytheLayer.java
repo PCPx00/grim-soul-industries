@@ -44,7 +44,7 @@ public final class AwakenedScytheLayer {
          "shaft_2",
          CubeListBuilder.create()
             .texOffs(8, 0)
-            .addBox(-0.75F, -0.3F, -0.75F, 1.5F, 6.2F, 1.5F),
+            .addBox(-0.75F, -0.3F, -0.75F, 1.5F, 6.2F, 1.5F, new CubeDeformation(0.02F)),
          PartPose.offsetAndRotation(0.0F, 5.4F, 0.0F, 0.0F, 0.0F, 0.1222F)
       );
       shaft0Part.addOrReplaceChild(
@@ -115,9 +115,9 @@ public final class AwakenedScytheLayer {
          "edge_1",
          CubeListBuilder.create()
             .texOffs(112, 10)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.1208F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.1208F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(16, 11)
-            .addBox(-0.2F, 0.05F, -0.388F, 1.1208F, 0.3F, 0.776F),
+            .addBox(-0.2F, 0.05F, -0.388F, 1.1208F, 0.3F, 0.776F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -5.138F, 0.0F, 0.0F, 0.0F, -0.0714F)
       );
       PartDefinition blade2Part = blade1Part.addOrReplaceChild(
@@ -153,9 +153,9 @@ public final class AwakenedScytheLayer {
          "edge_3",
          CubeListBuilder.create()
             .texOffs(68, 12)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.1527F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.1527F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(74, 12)
-            .addBox(-0.2F, 0.05F, -0.364F, 1.1527F, 0.4632F, 0.728F),
+            .addBox(-0.2F, 0.05F, -0.364F, 1.1527F, 0.4632F, 0.728F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -5.211F, 0.0F, 0.0F, 0.0F, 0.1965F)
       );
       blade3Part.addOrReplaceChild(
@@ -202,9 +202,9 @@ public final class AwakenedScytheLayer {
          "edge_5",
          CubeListBuilder.create()
             .texOffs(104, 12)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.2594F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.2594F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(110, 12)
-            .addBox(-0.2F, 0.05F, -0.34F, 1.2594F, 0.6142F, 0.68F),
+            .addBox(-0.2F, 0.05F, -0.34F, 1.2594F, 0.6142F, 0.68F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -4.839F, 0.0F, 0.0F, 0.0F, 0.3571F)
       );
       PartDefinition blade6Part = blade5Part.addOrReplaceChild(
@@ -249,9 +249,9 @@ public final class AwakenedScytheLayer {
          "edge_7",
          CubeListBuilder.create()
             .texOffs(28, 13)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.3387F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.3387F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(34, 13)
-            .addBox(-0.2F, 0.05F, -0.316F, 1.3387F, 0.6381F, 0.632F),
+            .addBox(-0.2F, 0.05F, -0.316F, 1.3387F, 0.6381F, 0.632F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -4.2144F, 0.0F, 0.0F, 0.0F, 0.3545F)
       );
       PartDefinition blade8Part = blade7Part.addOrReplaceChild(
@@ -289,9 +289,9 @@ public final class AwakenedScytheLayer {
          "edge_9",
          CubeListBuilder.create()
             .texOffs(64, 14)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.4303F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.4303F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(70, 14)
-            .addBox(-0.2F, 0.05F, -0.292F, 1.4303F, 0.6723F, 0.584F),
+            .addBox(-0.2F, 0.05F, -0.292F, 1.4303F, 0.6723F, 0.584F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -3.526F, 0.0F, 0.0F, 0.0F, 0.3596F)
       );
       blade9Part.addOrReplaceChild(
@@ -336,9 +336,9 @@ public final class AwakenedScytheLayer {
          "edge_11",
          CubeListBuilder.create()
             .texOffs(100, 14)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.5456F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.5456F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(106, 14)
-            .addBox(-0.2F, 0.05F, -0.268F, 1.5456F, 0.73F, 0.536F),
+            .addBox(-0.2F, 0.05F, -0.268F, 1.5456F, 0.73F, 0.536F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -2.7422F, 0.0F, 0.0F, 0.0F, 0.381F)
       );
       PartDefinition blade12Part = blade11Part.addOrReplaceChild(
@@ -374,9 +374,9 @@ public final class AwakenedScytheLayer {
          "edge_13",
          CubeListBuilder.create()
             .texOffs(34, 15)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.733F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.733F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(40, 15)
-            .addBox(-0.2F, 0.05F, -0.244F, 1.733F, 0.8665F, 0.488F),
+            .addBox(-0.2F, 0.05F, -0.244F, 1.733F, 0.8665F, 0.488F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -1.7843F, 0.0F, 0.0F, 0.0F, 0.456F)
       );
       PartDefinition blade14Part = blade13Part.addOrReplaceChild(
@@ -410,9 +410,9 @@ public final class AwakenedScytheLayer {
          "edge_15",
          CubeListBuilder.create()
             .texOffs(70, 16)
-            .addBox(-0.2F, -0.6F, -0.2F, 1.5112F, 0.95F, 0.4F)
+            .addBox(-0.2F, -0.6F, -0.2F, 1.5112F, 0.95F, 0.4F, new CubeDeformation(0.015F))
             .texOffs(76, 16)
-            .addBox(-0.2F, 0.05F, -0.22F, 1.5112F, 0.6939F, 0.44F),
+            .addBox(-0.2F, 0.05F, -0.22F, 1.5112F, 0.6939F, 0.44F, new CubeDeformation(0.012F)),
          PartPose.offsetAndRotation(0.0F, -0.7F, 0.0F, 0.0F, 0.0F, 0.3541F)
       );
       PartDefinition hook0Part = collarPart.addOrReplaceChild(

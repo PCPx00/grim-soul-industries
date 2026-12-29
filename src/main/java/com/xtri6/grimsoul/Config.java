@@ -166,9 +166,9 @@ public final class Config {
    public static final IntValue RITUAL_ENERGY = BUILDER.comment("FE a boss ritual uses. Never more than the Soul Forge can hold.")
       .defineInRange("ritual.energy", 150000, 0, Integer.MAX_VALUE);
    public static final BooleanValue RITUALS_ENABLED = BUILDER.comment("If false, sigils do nothing.").define("ritual.enabled", true);
-   public static final DoubleValue SOUL_WITHER_HEALTH = BUILDER.comment("Soulbound Wither: health compared to a normal Wither.")
+   public static final DoubleValue SOUL_WITHER_HEALTH = BUILDER.comment("Soulbound Wither: health compared to a normal Wither. Minecraft itself stops at 1024 health.")
       .defineInRange("ritual.witherHealth", 2.0, 0.1, 100.0);
-   public static final DoubleValue SOUL_WARDEN_HEALTH = BUILDER.comment("Soulbound Warden: health compared to a normal Warden.")
+   public static final DoubleValue SOUL_WARDEN_HEALTH = BUILDER.comment("Soulbound Warden: health compared to a normal Warden. Minecraft itself stops at 1024 health.")
       .defineInRange("ritual.wardenHealth", 1.6, 0.1, 100.0);
    public static final DoubleValue SOUL_BOSS_DAMAGE = BUILDER.comment("Both Soulbound bosses: melee damage compared to the normal mob.")
       .defineInRange("ritual.bossDamage", 1.25, 0.0, 100.0);
