@@ -53,11 +53,6 @@ public class SoulSigilItem extends Item {
    }
 
    @Override
-   public boolean isFoil(ItemStack stack) {
-      return true;
-   }
-
-   @Override
    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
       tooltip.add(Component.translatable("tooltip.grimsoul.sigil", Component.translatable("entity.grimsoul.soul_" + this.boss.get().id())).withStyle(ChatFormatting.GRAY));
       tooltip.add(
