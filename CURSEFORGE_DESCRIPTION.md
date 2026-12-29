@@ -8,6 +8,8 @@
 
 **Grim Soul Industries** is a complete mob-farming tech line for **NeoForge 1.21.1**. You start with one machine that shoots purple lasers at mobs. You end with a farm that has no mobs in it at all, a living forge that builds itself, and two bosses that really don't like you.
 
+[<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/discord.gif" width="900" alt="Join the Discord for help, news and ideas" />](https://discord.gg/p8vhxBYG4X)
+
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/forge_build.gif" width="900" alt="The Soul Forge building itself" />
 
 <img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_new.gif" width="900" alt="What's new in 2.4" />
@@ -126,7 +128,7 @@ Empty slots show a faint picture of the card that goes there, so you never have 
 - **Custom sounds** with subtitles, and animated 3D machines that look great with shaders.
 - **Plays well with others:** anything that uses Forge Energy, plus Mekanism, Pipez, AE2, Refined Storage and plain hoppers.
 
-<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_info.gif" width="900" alt="Requirements and Modpacks" />
+<img src="https://raw.githubusercontent.com/PCPx00/grim-soul-industries/main/docs/gifs/h_info.gif" width="900" alt="Setup and Modpacks" />
 
 - Minecraft **1.21.1** with NeoForge **21.1.0** or newer
 - Install it on **both the client and the server**
